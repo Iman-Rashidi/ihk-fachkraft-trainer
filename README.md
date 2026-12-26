@@ -17,6 +17,7 @@ Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for 
 - **Kundengespräch** — professional answers to customer objections
 - **Timed Exam Simulator** — full mock exam per Prüfungsbereich with official time, scored out of 100 points with IHK grade and weighted share, plus a timed written exam (**امتحان کتبی زمان‌دار / Schriftliche Prüfung**). The 20 multiple-choice questions in 15 minutes are learning training only: the real IHK written exam uses **ungebundene schriftliche Aufgaben** (open written tasks, free German answers), not multiple choice
 - **Time-based preparation dashboard** — countdown to registration deadline 1 February 2027 and written exam 27–28 April 2027, dated study phases, today's mission and recommended session length, weekly plan, timed-practice progression (untimed → 10 min/chapter → 60-min written exam → full section timing 60/90/90/60/30) and readiness % per Prüfungsbereich
+- **Interactive greeting header** — live clock `HH:MM:SS`, Persian and German date, time-based greeting for Iman (صبح بخیر/Guten Morgen, روز بخیر/Guten Tag, عصر بخیر/Guten Abend, شب بخیر/Gute Nacht), today's mission with start button and daily streak; clock updates every second and greeting/date/mission every minute
 - **Daily 10**, mistake notebook, XP, level and streak
 - First aid 5W, fire procedure, situational behaviour and WiSo basics
 

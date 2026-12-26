@@ -422,6 +422,7 @@ function openTodayLesson(autoplay=false){
 function renderNav(){
   $("#mainNav").innerHTML = MODES.map(([id,icon])=>`<button type="button" data-mode="${id}" class="${id==="sections"?"teach-nav":""} ${id===currentMode?"active":""}" ${id==="sections"?`aria-label="🎓 آموزش مرحله‌به‌مرحله / Lernen Schritt für Schritt"`:""}>${id==="sections"?"":icon+" "}${esc(t(id))}</button>`).join("");
   $$("#mainNav button").forEach(b=>b.onclick=()=>go(b.dataset.mode));
+  if(typeof updateGreetingHeader==="function")updateGreetingHeader();
 }
 function go(mode){
   currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer); stopAutoplay(false); stopVoice();
@@ -484,6 +485,56 @@ function todayMission(){
   ][d];
   return {...plan,minutes,left};
 }
+
+/* ---------- Interactive greeting header: live clock, FA/DE date, mission, streak ---------- */
+let greetingMinuteKey="";
+function greetingForHour(hour){
+  if(hour>=5&&hour<11)return {icon:"🌅",fa:"صبح بخیر",de:"Guten Morgen"};
+  if(hour>=11&&hour<17)return {icon:"☀️",fa:"روز بخیر",de:"Guten Tag"};
+  if(hour>=17&&hour<22)return {icon:"🌇",fa:"عصر بخیر",de:"Guten Abend"};
+  return {icon:"🌙",fa:"شب بخیر",de:"Gute Nacht"};
+}
+function updateGreetingClock(now=new Date()){
+  const clock=$("#greetingClock");
+  if(clock)clock.textContent=now.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+}
+function updateGreetingHeader(now=new Date()){
+  const root=$("#greetingHeader");
+  if(!root)return;
+  updateGreetingClock(now);
+  const greeting=greetingForHour(now.getHours());
+  const mission=todayMission();
+  const dateFa=now.toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const dateDe=now.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  $("#greetingIcon").textContent=greeting.icon;
+  $("#greetingTitle").textContent=lang==="fa"?`${greeting.fa}، ایمان ♛`:`${greeting.de}, Iman ♛`;
+  $("#greetingSubtitle").textContent=lang==="fa"?`${greeting.de}, Iman ♛`:`${greeting.fa}، ایمان ♛`;
+  $("#greetingSubtitle").dir=lang==="fa"?"ltr":"rtl";
+  $("#greetingSubtitle").className=lang==="fa"?"de":"fa";
+  $("#greetingDate").innerHTML=lang==="fa"
+    ? `${esc(dateFa)}<span class="de" dir="ltr">${esc(dateDe)}</span>`
+    : `<span class="de" dir="ltr">${esc(dateDe)}</span><span>${esc(dateFa)}</span>`;
+  $("#greetingClockLabel").textContent=lang==="fa"?"ساعت زنده · Live-Uhr":"Live-Uhr · ساعت زنده";
+  $("#greetingMission").innerHTML=lang==="fa"
+    ? `🎯 <b>مأموریت امروز (${mission.minutes} دقیقه):</b> ${esc(mission.fa)}<span class="de" dir="ltr">Heutige Mission: ${esc(mission.de)}</span>`
+    : `🎯 <b>Heutige Mission (${mission.minutes} Minuten):</b> <span class="de" dir="ltr">${esc(mission.de)}</span><span>مأموریت امروز: ${esc(mission.fa)}</span>`;
+  $("#greetingStreak").innerHTML=lang==="fa"
+    ? `🔥 <b>${state.streak||0} روز پیاپی</b><span class="de" dir="ltr">${state.streak||0} Tage Serie</span>`
+    : `🔥 <b>${state.streak||0} Tage Serie</b><span>${state.streak||0} روز پیاپی</span>`;
+  const btn=$("#greetingMissionBtn");
+  btn.textContent=lang==="fa"?"▶️ شروع مأموریت امروز":"▶️ Heutige Mission starten";
+  btn.onclick=()=>mission.mode==="written"?startWriting(true):go(mission.mode);
+  greetingMinuteKey=now.toDateString()+" "+now.getHours()+":"+now.getMinutes();
+}
+function tickGreetingHeader(){
+  const now=new Date();
+  updateGreetingClock(now);
+  const key=now.toDateString()+" "+now.getHours()+":"+now.getMinutes();
+  if(key!==greetingMinuteKey)updateGreetingHeader(now);
+}
+setInterval(tickGreetingHeader,1000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateGreetingHeader();});
+
 function timePlanPanel(){
   const reg=daysUntil(EXAM_DATES.registration),exam=daysUntil(EXAM_DATES.writtenStart);
   const {phases,current}=studyPhase(),today=todayMission(),now=new Date();
