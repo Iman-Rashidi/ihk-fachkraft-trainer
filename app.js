@@ -7,14 +7,14 @@ const sample = (arr,n,excludeId) => shuffle(arr.filter(x=>x.id!==excludeId)).sli
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 const I18N = {
-  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",daily:"۱۰ سؤال امروز",
+  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",muster:"نمونه سؤالات",daily:"۱۰ سؤال امروز",
   start:"شروع",next:"بعدی",back:"بازگشت",correct:"درست است",wrong:"اشتباه شد",answer:"پاسخ",explain:"توضیح",keywords:"کلمات کلیدی آلمانی",score:"امتیاز",progress:"پیشرفت",reset:"پیشرفت پاک شود؟",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"یادگیری داستانی و قدرتمند برای آزمون Fachkraft für Schutz und Sicherheit؛ جرم را پیدا کن، قانون را تشخیص بده، جمله آلمانی امتحان را بساز و هر روز قوی‌تر شو.",
   level:"سطح",xp:"XP",streak:"روز پیاپی",accuracy:"دقت",answered:"پاسخ داده‌شده",mastered:"کارت مسلط",mistakeCount:"اشتباه ثبت‌شده",
   choose:"گزینه درست را انتخاب کن",finished:"تمام شد",again:"دوباره تمرین کن",show:"نمایش پاسخ",known:"بلدم",hard:"سخت بود",unknown:"بلد نیستم",
   copy:"کپی متن آلمانی",check:"بررسی کن",build:"ساختن متن",time:"زمان",question:"سؤال",of:"از"},
-  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",daily:"Tägliche 10",
+  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",muster:"Musterfragen",daily:"Tägliche 10",
   start:"Start",next:"Weiter",back:"Zurück",correct:"Richtig",wrong:"Nicht richtig",answer:"Antwort",explain:"Erklärung",keywords:"Deutsche Schlüsselwörter",score:"Punkte",progress:"Fortschritt",reset:"Fortschritt löschen?",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"Starkes, storybasiertes Training für die IHK-Prüfung Fachkraft für Schutz und Sicherheit: Straftaten erkennen, Rechtsgrundlagen anwenden und prüfungssichere deutsche Sätze formulieren.",
@@ -25,7 +25,7 @@ const I18N = {
 
 const MODES = [
   ["dashboard","♛"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
-  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["mistakes","📓"]
+  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["muster","📝"],["mistakes","📓"]
 ];
 
 let state = loadState();
@@ -38,9 +38,12 @@ let writingSession = null;
 let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[]};}
+function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},musterQuestions:[]};}
 function loadState(){
-  try{return {...defaultState(), ...(JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}"))};}
+  try{const loaded=JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}");const merged={...defaultState(),...loaded};
+    merged.categories=loaded.categories||{};merged.history=Array.isArray(loaded.history)?loaded.history:[];
+    merged.planChecks=loaded.planChecks||{};merged.reminder={...defaultState().reminder,...(loaded.reminder||{})};
+    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];return merged;}
   catch(e){return defaultState();}
 }
 function saveState(){state.lang=lang;localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
@@ -56,14 +59,34 @@ function touchDay(){
   }
   state.days[d]=(state.days[d]||0)+1;
 }
+function categoryOf(mode,item){
+  if(item&&item.category)return item.category;
+  const task=item&&WRITING_TASKS.find(x=>x.id===item.id);
+  if(task)return task.area||"writing";
+  if(item&&String(item.id||"").startsWith("grammar-"))return "grammar";
+  return mode||"mixed";
+}
+function keywordsOf(item){
+  if(!item)return "";
+  if(item.keywords)return item.keywords;
+  const task=WRITING_TASKS.find(x=>x.id===item.id);
+  return task?task.keywords:"";
+}
 function record(mode, ok, item, chosen, opts={}){
   touchDay();
+  const category=categoryOf(mode,item), keywords=keywordsOf(item);
   state.answered++; if(ok){state.correct++; state.xp+=12;}
   state.modes[mode]=state.modes[mode]||{answered:0,correct:0};
   state.modes[mode].answered++; if(ok)state.modes[mode].correct++;
+  state.categories=state.categories||{};
+  state.categories[category]=state.categories[category]||{answered:0,correct:0};
+  state.categories[category].answered++; if(ok)state.categories[category].correct++;
+  state.history=Array.isArray(state.history)?state.history:[];
+  state.history.push({d:todayKey(),mode,category,ok:!!ok,id:item&&item.id||"",keywords});
+  state.history=state.history.slice(-1500);
   if(item && item.id && !opts.skipSrs) scheduleSrs(item.id, ok?2:0);
   if(!ok && item){
-    const m={id:item.id||item.promptFa||Math.random().toString(36),mode,prompt:item.promptFa||item.clue||item.qFa||"",promptDe:item.promptDe||item.clueDe||item.q||item.scenarioDe||"",answer:item.answerText||item.answer||"",chosen:chosen||"",at:new Date().toISOString()};
+    const m={id:item.id||item.promptFa||Math.random().toString(36),mode,category,keywords,prompt:item.promptFa||item.clue||item.qFa||"",promptDe:item.promptDe||item.clueDe||item.q||item.scenarioDe||"",answer:item.answerText||item.answer||"",chosen:chosen||"",at:new Date().toISOString()};
     state.mistakes=[m,...state.mistakes.filter(x=>x.id!==m.id)].slice(0,120);
   }
   saveState();
@@ -124,15 +147,15 @@ function go(mode){
   const views={dashboard:renderDashboard,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),cards:renderCards,sentence:renderSentence,konzept:renderKonzept,
-    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,mistakes:renderMistakes};
+    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,muster:renderMusterHome,mistakes:renderMistakes};
   (views[mode]||renderDashboard)();
   $("#view").focus({preventScroll:true}); window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function dashboardCards(){
   const desc={
-    fa:{daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن."},
-    de:{daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler."}
+    fa:{daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح."},
+    de:{daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur."}
   }[lang];
   return MODES.filter(([id])=>id!=="dashboard").map(([id,icon])=>`
     <article class="card mode-card">
@@ -244,10 +267,14 @@ function renderDashboard(){
         <button class="ghost-btn big-btn" onclick="go('writing')">✍️ ${t("writing")}</button>
         <button class="ghost-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button>
         <button class="gold-btn big-btn" onclick="startWriting(true)">✍️⏱️ امتحان کتبی زمان‌دار / Schriftliche Prüfung</button>
+        <button class="ghost-btn big-btn" onclick="go('stats')">📊 ${t("stats")}</button>
+        <button class="ghost-btn big-btn" onclick="go('grammar')">📚 ${t("grammar")}</button>
+        <button class="ghost-btn big-btn" onclick="go('vocab')">🗣️ ${t("vocab")}</button>
       </div>
       ${(state.badges||[]).length?`<div class="badges">${state.badges.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`:""}
     </div>
   </section>
+  ${reminderBanner()}
   <section class="stats">
     <div class="stat glass"><strong>${state.answered}</strong><span>${t("answered")}</span></div>
     <div class="stat glass"><strong>${acc}%</strong><span>${t("accuracy")}</span></div>
@@ -1187,4 +1214,600 @@ function cardVisual(card,compact=false){
       <span class="de" dir="ltr" lang="de">Merkbild: ${esc(captionDe)}</span>
     </figcaption>
   </figure>`;
+}
+
+/* ---------- Reminder, registered plan, success chart, weakness repair ---------- */
+function practicedToday(){return !!(state.days&&state.days[todayKey()]);}
+function reminderBanner(){
+  const done=practicedToday(), time=(state.reminder&&state.reminder.time)||"19:30";
+  return `<section class="panel glass reminder-panel">
+    <h3>🔔 ${lang==="fa"?"یادآوری تمرین روزانه":"Tägliche Übungserinnerung"} · <span class="de" dir="ltr">Tägliche Erinnerung</span></h3>
+    <p>${done?(lang==="fa"?"✅ امروز تمرین کردی؛ آتش روزانه‌ات روشن است. فردا ساعت "+esc(time)+" دوباره برگرد.":"✅ Heute hast du schon geübt. Komm morgen um "+esc(time)+" wieder.")
+      :(lang==="fa"?"🔥 امروز هنوز تمرین نکردی. فقط ۱۰ سؤال؛ پنج دقیقه کافی است تا زنجیره‌ات قطع نشود.":"🔥 Heute hast du noch nicht geübt. Nur 10 Fragen, fünf Minuten reichen.")}</p>
+    <div class="actions">
+      <button class="gold-btn big-btn" onclick="go('daily')">🔥 ${t("daily")}</button>
+      <label class="reminder-time">${lang==="fa"?"ساعت یادآوری":"Erinnerungszeit"} <input type="time" id="reminderTime" value="${esc(time)}"></label>
+      <button class="ghost-btn big-btn" onclick="saveReminderTime()">💾 ${lang==="fa"?"ثبت ساعت":"Zeit speichern"}</button>
+      <button class="ghost-btn big-btn" onclick="enableNotifications()">🔔 ${lang==="fa"?"اجازه اعلان مرورگر":"Browser-Benachrichtigung erlauben"}</button>
+      <button class="ghost-btn big-btn" onclick="downloadIcs()">📅 ${lang==="fa"?"دانلود یادآوری تقویم (.ics)":"Kalendererinnerung (.ics) herunterladen"}</button>
+    </div>
+    <p class="small">${lang==="fa"?"توجه: GitHub Pages وقتی صفحه بسته است نمی‌تواند اعلان بفرستد؛ اعلان مرورگر فقط وقتی صفحه باز است کار می‌کند. برای یادآوری واقعی روزانه، فایل تقویم را در تقویم گوشی اضافه کن.":"Hinweis: GitHub Pages kann keine Benachrichtigung senden, wenn die Seite geschlossen ist. Die Browser-Benachrichtigung funktioniert nur bei geöffneter Seite. Für eine echte tägliche Erinnerung die .ics-Datei in den Handy-Kalender importieren."}</p>
+    <div id="reminderMsg"></div>
+  </section>`;
+}
+function saveReminderTime(){
+  const v=$("#reminderTime")?.value||"19:30";
+  state.reminder={...(state.reminder||{}),time:v};saveState();
+  const el=$("#reminderMsg");if(el)el.innerHTML=`<p class="feedback good">✅ ${lang==="fa"?"ساعت یادآوری ثبت شد:":"Erinnerungszeit gespeichert:"} <b dir="ltr">${esc(v)}</b></p>`;
+}
+async function enableNotifications(){
+  saveReminderTime();
+  const el=$("#reminderMsg");
+  if(!("Notification" in window)){if(el)el.innerHTML=`<p class="feedback bad">❌ ${lang==="fa"?"این مرورگر اعلان را پشتیبانی نمی‌کند؛ فایل تقویم را دانلود کن.":"Dieser Browser unterstützt keine Benachrichtigungen; lade die Kalenderdatei herunter."}</p>`;return;}
+  const perm=await Notification.requestPermission();
+  state.reminder={...(state.reminder||{}),enabled:perm==="granted"};saveState();
+  if(perm==="granted"){
+    new Notification("Iman Rashidi IHK Fachkraft Trainer",{body:lang==="fa"?"یادآوری فعال شد. هر روز فقط ۱۰ سؤال!":"Erinnerung aktiv. Jeden Tag nur 10 Fragen!"});
+    if(el)el.innerHTML=`<p class="feedback good">✅ ${lang==="fa"?"اعلان مرورگر فعال شد؛ وقتی صفحه باز باشد در ساعت انتخابی یادآوری می‌کنم.":"Browser-Benachrichtigung aktiv; bei geöffneter Seite erinnere ich zur gewählten Zeit."}</p>`;
+  }else if(el)el.innerHTML=`<p class="feedback bad">⚠️ ${lang==="fa"?"اجازه اعلان داده نشد؛ فایل تقویم بهترین راه است.":"Keine Erlaubnis; die Kalenderdatei ist der beste Weg."}</p>`;
+}
+setInterval(()=>{
+  const r=state.reminder||{};if(!r.enabled||!("Notification" in window)||Notification.permission!=="granted")return;
+  const now=new Date(),hhmm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  if(hhmm===(r.time||"19:30")&&r.lastNotified!==todayKey()&&!practicedToday()){
+    state.reminder.lastNotified=todayKey();saveState();
+    new Notification("🔥 IHK Fachkraft Trainer",{body:lang==="fa"?"وقت ۱۰ سؤال امروز است؛ فقط پنج دقیقه!":"Zeit für deine täglichen 10 Fragen; nur fünf Minuten!"});
+  }
+},60000);
+function downloadIcs(){
+  saveReminderTime();
+  const [h,m]=((state.reminder&&state.reminder.time)||"19:30").split(":").map(Number);
+  const d=new Date();d.setHours(h||19,m||30,0,0);
+  const fmt=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const end=new Date(d.getTime()+30*60000);
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Iman Rashidi IHK Fachkraft Trainer//FA-DE//","BEGIN:VEVENT",
+    "UID:ihk-trainer-daily-"+Date.now()+"@iman-rashidi.github.io","DTSTAMP:"+fmt(new Date()),
+    "DTSTART:"+fmt(d),"DTEND:"+fmt(end),"RRULE:FREQ=DAILY;UNTIL=20270428T235959Z",
+    "SUMMARY:🔥 IHK Fachkraft Trainer – 10 Fragen / ۱۰ سؤال امروز",
+    "DESCRIPTION:Daily practice: https://iman-rashidi.github.io/ihk-fachkraft-trainer/",
+    "BEGIN:VALARM","TRIGGER:-PT0M","ACTION:DISPLAY","DESCRIPTION:IHK Fachkraft Trainer","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download="iman-rashidi-ihk-trainer-daily-reminder.ics";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+const PLAN_TASKS=[
+  {id:"p1",phase:0,fa:"ثبت‌نام IHK تا ۱ فوریه ۲۰۲۷ و پرداخت/پیگیری فرم",de:"IHK-Anmeldung bis 1. Februar 2027"},
+  {id:"p2",phase:0,fa:"فرمول‌ها: TRS، خطر، طرح امنیتی، 5W",de:"Formeln: TRS, Gefahr, Konzept, 5W"},
+  {id:"p3",phase:0,fa:"فلش‌کارت روزانه و واژگان پایه",de:"Täglich Lernkarten und Basiswortschatz"},
+  {id:"p4",phase:0,fa:"نردبان جمله‌سازی: کلمات ساده تا جمله امتحانی",de:"Satzbau-Leiter: einfache Wörter bis Prüfungssatz"},
+  {id:"p5",phase:1,fa:"BGB و StGB با داستان و جدول",de:"BGB und StGB mit Geschichten"},
+  {id:"p6",phase:1,fa:"Rechtfertigungsgründe و دام‌های امتحان",de:"Rechtfertigungsgründe und Prüfungsfallen"},
+  {id:"p7",phase:1,fa:"رفتار موقعیتی و کاهش تنش",de:"Situatives Verhalten und Deeskalation"},
+  {id:"p8",phase:1,fa:"هفته‌ای یک امتحان کتبی ۶۰ دقیقه‌ای",de:"Wöchentlich schriftliche Prüfung, 60 Minuten"},
+  {id:"p9",phase:2,fa:"طرح امنیتی: ریسک، نیرو، TOP، هزینه",de:"Sicherheitskonzept: Risiko, Personal, TOP, Kosten"},
+  {id:"p10",phase:2,fa:"گفت‌وگوی مشتری و اعتراض‌ها",de:"Kundengespräch und Einwände"},
+  {id:"p11",phase:2,fa:"WiSo: قرارداد، حقوق، بیمه اجتماعی",de:"WiSo: Vertrag, Lohn, Sozialversicherung"},
+  {id:"p12",phase:2,fa:"نمونه سؤالات و تصحیح اشتباه‌ها",de:"Musterfragen und Fehlerkorrektur"},
+  {id:"p13",phase:3,fa:"امتحان آزمایشی با زمان کامل هر بخش",de:"Probeprüfung mit voller Bereichszeit"},
+  {id:"p14",phase:3,fa:"رفع نقطه‌ضعف‌ها از نمودار پیشرفت",de:"Schwächen aus der Fortschrittskurve beheben"},
+  {id:"p15",phase:3,fa:"مرور فاصله‌دار کارت‌های سررسیدشده",de:"Fällige Karten mit Abstand wiederholen"},
+  {id:"p16",phase:3,fa:"هفته آخر: مرور سبک و خواب کافی",de:"Letzte Woche: leichte Wiederholung, genug Schlaf"}
+];
+function togglePlan(id,checked){state.planChecks=state.planChecks||{};state.planChecks[id]=!!checked;saveState();renderStats();}
+function planPanel(){
+  const {phases,current}=studyPhase();
+  const done=PLAN_TASKS.filter(x=>state.planChecks&&state.planChecks[x.id]).length;
+  const pct=Math.round(done/PLAN_TASKS.length*100);
+  const fmt=d=>d.toLocaleDateString(lang==="fa"?"fa-IR":"de-DE",{day:"numeric",month:"long",year:"numeric"});
+  return `<section class="panel glass">
+    <h3>🗓️✅ ${lang==="fa"?"برنامه مطالعه ثبت‌شده":"Registrierter Lernplan"} · <span class="de" dir="ltr">Lernplan mit Häkchen</span></h3>
+    <p>${lang==="fa"?"هر کار را که انجام دادی تیک بزن؛ در همین مرورگر ذخیره می‌شود.":"Hake erledigte Aufgaben ab; gespeichert in diesem Browser."} <b>${done}/${PLAN_TASKS.length} · ${pct}%</b></p>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    ${phases.slice(0,4).map((ph,i)=>`<h4>${ph.id===current.id?"🔥":"⬜"} ${esc(lang==="fa"?ph.fa:ph.de)} <span class="small">${fmt(ph.from)} – ${fmt(ph.to)}</span></h4>
+      <div class="list">${PLAN_TASKS.filter(x=>x.phase===i).map(x=>`<label class="plan-task"><input type="checkbox" ${state.planChecks&&state.planChecks[x.id]?"checked":""} onchange="togglePlan('${x.id}',this.checked)">
+        <span>${esc(lang==="fa"?x.fa:x.de)}<br><span class="small ${lang==="fa"?"de":""}" ${lang==="fa"?'dir="ltr"':""}>${esc(lang==="fa"?x.de:x.fa)}</span></span></label>`).join("")}</div>`).join("")}
+  </section>`;
+}
+function statsRows(obj){
+  return Object.entries(obj||{}).map(([id,v])=>({id,answered:v.answered||0,correct:v.correct||0,wrong:(v.answered||0)-(v.correct||0),
+    pct:v.answered?Math.round(v.correct/v.answered*100):0})).sort((a,b)=>b.answered-a.answered);
+}
+function categoryLabel(id){
+  const map={stgb:"StGB جرم‌ها",bgb:"BGB مدنی",recht:"Rechtfertigung دلیل موجه",owi:"Ordnungswidrigkeit تخلف اداری",story:"Story داستان موقعیتی",situation:"Situation رفتار موقعیتی",konzept:"Konzept طرح امنیتی",kunde:"Kunde مشتری",wiso:"WiSo اقتصاد و اجتماع",grammar:"Grammatik گرامر",vocab:"Wortschatz واژگان",writing:"Schreiben نوشتن",cards:"Lernkarten فلش‌کارت",daily:"Daily روزانه",exam:"Prüfung امتحان",sentence:"Satzbau جمله‌سازی",muster:"Musterfragen نمونه سؤالات",mixed:"Gemischt ترکیبی"};
+  return map[id]||id;
+}
+function dailySeries(days=14){
+  const out=[],hist=state.history||[];
+  for(let i=days-1;i>=0;i--){
+    const d=new Date(Date.now()-i*86400000).toISOString().slice(0,10);
+    const rows=hist.filter(x=>x.d===d),ok=rows.filter(x=>x.ok).length;
+    out.push({d,n:rows.length,ok,pct:rows.length?Math.round(ok/rows.length*100):null});
+  }
+  return out;
+}
+function successChart(){
+  const series=dailySeries(14),cats=statsRows(state.categories).filter(x=>x.answered>0);
+  const W=720,H=240,pad=38,pts=series.map((x,i)=>{
+    const px=pad+i*(W-2*pad)/13,py=x.pct===null?null:H-pad-(x.pct/100)*(H-2*pad);return {...x,px,py};
+  });
+  const line=pts.filter(x=>x.py!==null).map(x=>x.px+","+x.py).join(" ");
+  return `<section class="panel glass">
+    <h3>📈 ${lang==="fa"?"نمودار موفقیت":"Erfolgskurve"} · <span class="de" dir="ltr">Tägliche Trefferquote</span></h3>
+    ${series.some(x=>x.n)?`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily success chart">
+      ${[0,50,100].map(v=>{const y=H-pad-(v/100)*(H-2*pad);return `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" class="chart-grid"/><text x="4" y="${y+5}" class="chart-text">${v}%</text>`;}).join("")}
+      ${line?`<polyline points="${line}" class="chart-line"/>`:""}
+      ${pts.map(x=>x.py===null?"":`<circle cx="${x.px}" cy="${x.py}" r="6" class="chart-dot"><title>${x.d}: ${x.ok}/${x.n} = ${x.pct}%</title></circle>
+        <text x="${x.px}" y="${H-10}" text-anchor="middle" class="chart-text">${x.d.slice(5)}</text>
+        <text x="${x.px}" y="${x.py-12}" text-anchor="middle" class="chart-value">${x.pct}%</text>`).join("")}
+    </svg>`:`<p>${lang==="fa"?"هنوز داده‌ای نیست؛ امروز ۱۰ سؤال بزن تا منحنی موفقیتت شروع شود.":"Noch keine Daten; mache heute 10 Fragen, dann startet deine Erfolgskurve."}</p>`}
+    <h4>📊 ${lang==="fa"?"درصد موفقیت هر دسته":"Trefferquote pro Kategorie"}</h4>
+    ${cats.length?cats.map(c=>`<div class="bar-row"><span>${esc(categoryLabel(c.id))}</span><div class="progress"><i style="width:${c.pct}%"></i></div><b>${c.pct}%</b><span class="small">✅ ${c.correct} · ❌ ${c.wrong}</span></div>`).join("")
+      :`<p class="small">${lang==="fa"?"بعد از اولین تمرین، دسته‌ها اینجا نمودار می‌شوند.":"Nach dem ersten Training erscheinen hier die Kategorien."}</p>`}
+  </section>`;
+}
+function weaknessData(){
+  const cats=statsRows(state.categories).filter(x=>x.answered>=2).sort((a,b)=>a.pct-b.pct||b.answered-a.answered);
+  const kw={};
+  (state.history||[]).filter(x=>!x.ok&&x.keywords).forEach(x=>String(x.keywords).split(",").map(k=>k.trim()).filter(Boolean).forEach(k=>kw[k]=(kw[k]||0)+1));
+  (state.mistakes||[]).forEach(m=>String(m.keywords||"").split(",").map(k=>k.trim()).filter(Boolean).forEach(k=>kw[k]=(kw[k]||0)+1));
+  const keywords=Object.entries(kw).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const cal=state.calibration||{},sure=cal.sure||{n:0,ok:0},guess=cal.guess||{n:0,ok:0};
+  const patterns=[];
+  if(sure.n>=3&&sure.ok/sure.n<0.7)patterns.push(lang==="fa"?"⚠️ دام اعتمادبه‌نفس: چند بار مطمئن بودی ولی اشتباه شد؛ قبل از جواب، کلمه کلیدی قانون را چک کن.":"⚠️ Sicher, aber oft falsch: Vor der Antwort das Schlüsselwort prüfen.");
+  if(guess.n>=3)patterns.push(lang==="fa"?"🎲 حدس زیاد است؛ اول فلش‌کارت و واژگان همان دسته را تمرین کن.":"🎲 Viel Raten: zuerst Lernkarten und Wortschatz dieser Kategorie üben.");
+  if((state.mistakes||[]).length>=10)patterns.push(lang==="fa"?"📓 دفتر اشتباه‌ها پر شده؛ امروز فقط اشتباه‌ها را تکرار کن.":"📓 Viele gespeicherte Fehler: heute nur Fehler wiederholen.");
+  if(!patterns.length)patterns.push(lang==="fa"?"🌱 الگوی خطرناکی دیده نمی‌شود؛ ادامه بده و داده جمع کن.":"🌱 Kein gefährliches Muster sichtbar; weiter üben und Daten sammeln.");
+  return {cats,keywords,patterns};
+}
+function repairDrill(category){
+  const map={stgb:()=>startQuiz("story",tagCategory(shuffle(CRIMES).slice(0,12).map(crimeQuestion),"stgb")),
+    bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
+    owi:()=>startQuiz("owi",owiQuestions()),story:()=>startQuiz("story",storyQuestions()),
+    situation:()=>startQuiz("story",storyQuestions()),wiso:()=>startQuiz("exam",wisoQuestions()),
+    grammar:()=>go("grammar"),vocab:()=>go("vocab"),writing:()=>go("writing"),konzept:()=>go("konzept"),
+    kunde:()=>go("kunde"),cards:()=>go("cards"),sentence:()=>go("sentence"),muster:()=>go("muster")};
+  (map[category]||(()=>go("mistakes")))();
+}
+function weaknessPanel(){
+  const w=weaknessData();
+  return `<section class="panel glass">
+    <h3>🎯🔧 ${lang==="fa"?"نقطه‌ضعف‌ها و رفع ایراد":"Schwächen finden und beheben"}</h3>
+    ${w.cats.length?w.cats.slice(0,5).map(c=>`<article class="mistake">
+      <b>${c.pct<50?"🔴":c.pct<75?"🟠":"🟢"} ${esc(categoryLabel(c.id))} · ${c.pct}%</b>
+      <p class="small">✅ ${c.correct} ${lang==="fa"?"درست":"richtig"} · ❌ ${c.wrong} ${lang==="fa"?"غلط":"falsch"} · ${c.answered} ${lang==="fa"?"پاسخ":"Antworten"}</p>
+      <div class="progress"><i style="width:${c.pct}%"></i></div>
+      <button class="gold-btn big-btn" onclick="repairDrill('${esc(c.id)}')">🔧 ${lang==="fa"?"تمرین رفع همین ضعف":"Genau diese Schwäche trainieren"}</button>
+    </article>`).join(""):`<p>${lang==="fa"?"هنوز داده کافی نیست؛ حداقل در هر دسته ۲ سؤال بزن تا نقطه‌ضعف پیدا شود.":"Noch zu wenig Daten; mindestens 2 Fragen pro Kategorie beantworten."}</p>`}
+    <h4>🗝️ ${lang==="fa"?"کلمات کلیدیِ بیشتر اشتباه‌شده":"Häufig verpasste Schlüsselwörter"}</h4>
+    <div class="keywords" dir="ltr">${w.keywords.length?w.keywords.map(([k,n])=>`<span>${esc(k)} ×${n}</span>`).join(""):"<span>—</span>"}</div>
+    <h4>🧠 ${lang==="fa"?"الگوی اشتباه تو":"Dein Fehlermuster"}</h4>
+    ${w.patterns.map(x=>`<p>${esc(x)}</p>`).join("")}
+    <div class="actions">
+      <button class="ghost-btn big-btn" onclick="go('mistakes')">📓 ${t("mistakes")}</button>
+      <button class="ghost-btn big-btn" onclick="go('cards')">🃏 ${t("cards")}</button>
+      <button class="ghost-btn big-btn" onclick="go('vocab')">🗣️ ${t("vocab")}</button>
+      <button class="ghost-btn big-btn" onclick="go('grammar')">📚 ${t("grammar")}</button>
+    </div>
+  </section>`;
+}
+function countsTable(title,obj,labelFn){
+  const rows=statsRows(obj);
+  return `<section class="panel glass"><h3>${title}</h3>
+  ${rows.length?`<div class="table-wrap"><table class="stats-table"><thead><tr>
+    <th>${lang==="fa"?"بخش":"Bereich"}</th><th>✅ ${lang==="fa"?"درست":"Richtig"}</th><th>❌ ${lang==="fa"?"غلط":"Falsch"}</th><th>%</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td>${esc(labelFn(r.id))}</td><td>${r.correct}</td><td>${r.wrong}</td><td><b>${r.pct}%</b></td></tr>`).join("")}</tbody></table></div>`
+    :`<p class="small">${lang==="fa"?"هنوز پاسخی ثبت نشده است.":"Noch keine Antworten gespeichert."}</p>`}</section>`;
+}
+function renderStats(){
+  const acc=state.answered?Math.round(state.correct/state.answered*100):0;
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">📊 ${t("stats")}</div>
+    <h2>${lang==="fa"?"موفقیتت را ببین، ضعفت را پیدا کن، رفعش کن":"Erfolg sehen, Schwäche finden, beheben"}</h2>
+    <p>${lang==="fa"?"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت، درست و غلط هر بخش و تمرین هدفمند رفع ضعف.":"Tägliche Erinnerung, registrierter Lernplan, Erfolgskurve, richtig/falsch pro Bereich und gezieltes Schwächen-Training."}</p>
+  </section>
+  <section class="stats">
+    <div class="stat glass"><strong>${state.answered}</strong><span>${t("answered")}</span></div>
+    <div class="stat glass"><strong>${state.correct}</strong><span>✅ ${lang==="fa"?"درست":"Richtig"}</span></div>
+    <div class="stat glass"><strong>${Math.max(0,state.answered-state.correct)}</strong><span>❌ ${lang==="fa"?"غلط":"Falsch"}</span></div>
+    <div class="stat glass"><strong>${acc}%</strong><span>${t("accuracy")}</span></div>
+    <div class="stat glass"><strong>🔥 ${state.streak||0}</strong><span>${t("streak")}</span></div>
+  </section>
+  ${reminderBanner()}
+  ${successChart()}
+  ${weaknessPanel()}
+  ${planPanel()}
+  ${countsTable("🧩 "+(lang==="fa"?"درست و غلط هر حالت تمرین":"Richtig und falsch pro Modus"),state.modes,id=>t(id)==id?categoryLabel(id):t(id))}
+  ${countsTable("🏷️ "+(lang==="fa"?"درست و غلط هر دسته":"Richtig und falsch pro Kategorie"),state.categories,categoryLabel)}`;
+}
+
+/* ---------- German grammar + sentence ladder for Persian speakers ---------- */
+const SENTENCE_LADDER=[
+  {words:"Abstand · halten",short:"Ich halte Abstand.",fa:"فاصله را حفظ می‌کنم.",exam:"Ich halte Abstand und spreche ruhig mit der Person.",examFa:"فاصله را حفظ می‌کنم و آرام با فرد صحبت می‌کنم."},
+  {words:"ruhig · sprechen",short:"Ich spreche ruhig.",fa:"آرام صحبت می‌کنم.",exam:"Ich spreche ruhig und höre der Person zu.",examFa:"آرام صحبت می‌کنم و به حرف فرد گوش می‌دهم."},
+  {words:"Polizei · alarmieren",short:"Ich alarmiere die Polizei.",fa:"به پلیس خبر می‌دهم.",exam:"Bei Gefahr alarmiere ich sofort die Polizei.",examFa:"هنگام خطر فوراً به پلیس خبر می‌دهم."},
+  {words:"Vorfall · dokumentieren",short:"Ich dokumentiere den Vorfall.",fa:"حادثه را ثبت می‌کنم.",exam:"Danach dokumentiere ich den Vorfall genau.",examFa:"بعد حادثه را دقیق ثبت می‌کنم."},
+  {words:"Personen · schützen",short:"Ich schütze die Personen.",fa:"از افراد محافظت می‌کنم.",exam:"Zuerst schütze ich die Personen und halte Abstand.",examFa:"اول از افراد محافظت می‌کنم و فاصله می‌گیرم."},
+  {words:"Hilfe · rufen",short:"Ich rufe Hilfe.",fa:"کمک می‌خواهم.",exam:"Ich rufe Hilfe und informiere den Vorgesetzten.",examFa:"کمک می‌خواهم و سرپرست را خبر می‌کنم."},
+  {words:"Tür · schließen",short:"Ich schließe die Tür.",fa:"در را می‌بندم.",exam:"Ich schließe die Tür und kontrolliere den Bereich.",examFa:"در را می‌بندم و محدوده را کنترل می‌کنم."},
+  {words:"Bereich · kontrollieren",short:"Ich kontrolliere den Bereich.",fa:"محدوده را کنترل می‌کنم.",exam:"Ich kontrolliere den Bereich und dokumentiere alles.",examFa:"محدوده را کنترل می‌کنم و همه‌چیز را ثبت می‌کنم."}
+];
+const GRAMMAR_LESSONS=[
+ {id:"grammar-ladder",icon:"🪜",titleFa:"نردبان جمله‌سازی از کلمات ساده",titleDe:"Satzbau-Leiter mit einfachen Wörtern",
+  storyFa:"داستان: نگهبان تازه‌کار فقط چهار کلمه بلد است: Abstand، ruhig، Polizei، dokumentieren. اول جمله کوتاه می‌سازد، بعد جمله امتحانی. تو هم همین‌طور بالا می‌روی.",
+  storyDe:"Geschichte: Die neue Sicherheitskraft kennt nur vier Wörter: Abstand, ruhig, Polizei, dokumentieren. Zuerst ein kurzer Satz, dann der Prüfungssatz.",
+  ruleFa:"فرمول طلایی: Ich + فعل + بقیه جمله. فعل همیشه جای دوم است. جمله کوتاهِ درست، بهتر از جمله بلندِ غلط است.",
+  ruleDe:"Goldene Formel: Ich + Verb + Rest. Das Verb steht an Position 2. Ein kurzer richtiger Satz ist besser als ein langer falscher.",
+  examples:SENTENCE_LADDER.slice(0,4).map(x=>[x.words+" → "+x.short,x.fa+" | امتحانی: "+x.exam]),
+  exerciseFa:"با کلمات ساده بنویس: فاصله می‌گیرم. آرام صحبت می‌کنم. به پلیس خبر می‌دهم. حادثه را ثبت می‌کنم.",
+  exerciseDe:"Schreibe mit einfachen Wörtern: Abstand halten, ruhig sprechen, Polizei alarmieren, Vorfall dokumentieren.",
+  keywords:["halte abstand","spreche ruhig","alarmiere die polizei","dokumentiere den vorfall"],
+  model:"Ich halte Abstand. Ich spreche ruhig. Ich alarmiere die Polizei. Ich dokumentiere den Vorfall.",
+  modelFa:"فاصله می‌گیرم. آرام صحبت می‌کنم. به پلیس خبر می‌دهم. حادثه را ثبت می‌کنم."},
+ {id:"grammar-v2",icon:"🧱",titleFa:"ترتیب کلمات و جای فعل",titleDe:"Wortstellung und Verbposition",
+  storyFa:"در فارسی فعل آخر می‌آید، ولی در آلمانی فعل مثل نگهبان وسط جمله می‌ایستد: جای دوم.",
+  storyDe:"Im Persischen steht das Verb am Ende, im Deutschen steht es wie eine Wache in der Mitte: Position 2.",
+  ruleFa:"امروز من پلیس را خبر می‌کنم = Heute alarmiere ich die Polizei. وقتی Heute اول بیاید، فعل دوم و Ich سوم است.",
+  ruleDe:"Heute alarmiere ich die Polizei. Steht Heute zuerst, ist das Verb Position 2 und ich Position 3.",
+  examples:[["Ich alarmiere die Polizei.","من به پلیس خبر می‌دهم."],["Heute alarmiere ich die Polizei.","امروز به پلیس خبر می‌دهم."],["Danach dokumentiere ich den Vorfall.","بعد حادثه را ثبت می‌کنم."]],
+  exerciseFa:"بنویس: بعد حادثه را ثبت می‌کنم. اول از افراد محافظت می‌کنم.",
+  exerciseDe:"Schreibe: Danach den Vorfall dokumentieren. Zuerst die Personen schützen.",
+  keywords:["danach dokumentiere ich","zuerst schutze ich"],
+  model:"Danach dokumentiere ich den Vorfall. Zuerst schütze ich die Personen.",
+  modelFa:"بعد حادثه را ثبت می‌کنم. اول از افراد محافظت می‌کنم."},
+ {id:"grammar-modal",icon:"🛠️",titleFa:"فعل‌های کمکی: باید، می‌توانم، اجازه دارم",titleDe:"Modalverben: müssen, können, dürfen",
+  storyFa:"نگهبان باید فاصله بگیرد، می‌تواند کمک بخواهد، ولی اجازه ندارد کیف را بدون رضایت بگردد.",
+  storyDe:"Die Sicherheitskraft muss Abstand halten, kann Hilfe rufen, darf aber die Tasche nicht ohne Einwilligung durchsuchen.",
+  ruleFa:"فعل کمکی جای دوم، فعل اصلی آخر جمله به صورت مصدر: Ich muss Abstand halten.",
+  ruleDe:"Modalverb Position 2, Hauptverb als Infinitiv am Ende: Ich muss Abstand halten.",
+  examples:[["Ich muss Abstand halten.","باید فاصله بگیرم."],["Ich kann Hilfe rufen.","می‌توانم کمک بخواهم."],["Ich darf die Tasche nicht ohne Einwilligung durchsuchen.","اجازه ندارم کیف را بدون رضایت بگردم."]],
+  exerciseFa:"بنویس: باید آرام صحبت کنم. اجازه ندارم کیف را بدون رضایت بگردم.",
+  exerciseDe:"Schreibe: ruhig sprechen müssen; Tasche ohne Einwilligung nicht durchsuchen dürfen.",
+  keywords:["muss ruhig sprechen","darf die tasche nicht","ohne einwilligung","durchsuchen"],
+  model:"Ich muss ruhig sprechen. Ich darf die Tasche nicht ohne Einwilligung durchsuchen.",
+  modelFa:"باید آرام صحبت کنم. اجازه ندارم کیف را بدون رضایت بگردم."},
+ {id:"grammar-weil",icon:"🔗",titleFa:"جمله چون: weil و dass",titleDe:"Nebensatz mit weil und dass",
+  storyFa:"وقتی آماده شدی، دلیل را اضافه کن. در جمله weil، فعل به آخر می‌رود؛ مثل فارسی!",
+  storyDe:"Wenn du bereit bist, füge den Grund hinzu. Im weil-Satz geht das Verb ans Ende.",
+  ruleFa:"Ich alarmiere die Polizei, weil die Person gefährlich ist. فعل ist آخر جمله آمد.",
+  ruleDe:"Ich alarmiere die Polizei, weil die Person gefährlich ist. Das Verb steht am Ende.",
+  examples:[["Ich halte Abstand, weil die Person aggressiv ist.","فاصله می‌گیرم، چون فرد پرخاشگر است."],["Ich dokumentiere alles, weil der Bericht wichtig ist.","همه‌چیز را ثبت می‌کنم، چون گزارش مهم است."]],
+  exerciseFa:"بنویس: به پلیس خبر می‌دهم، چون فرد خطرناک است.",
+  exerciseDe:"Schreibe: Polizei alarmieren, weil die Person gefährlich ist.",
+  keywords:["alarmiere die polizei","weil die person gefahrlich ist"],
+  model:"Ich alarmiere die Polizei, weil die Person gefährlich ist.",
+  modelFa:"به پلیس خبر می‌دهم، چون فرد خطرناک است."},
+ {id:"grammar-passive",icon:"🏭",titleFa:"جمله مجهول برای گزارش",titleDe:"Passiv für Berichte",
+  storyFa:"در گزارش مهم نیست چه کسی در را بست؛ مهم این است که در بسته شد.",
+  storyDe:"Im Bericht ist nicht wichtig, wer die Tür schloss; wichtig ist: Die Tür wurde geschlossen.",
+  ruleFa:"wird/wurde + فعل سوم: Die Tür wird geschlossen. Der Vorfall wurde dokumentiert.",
+  ruleDe:"wird/wurde + Partizip II: Die Tür wird geschlossen. Der Vorfall wurde dokumentiert.",
+  examples:[["Die Tür wird geschlossen.","در بسته می‌شود."],["Der Bereich wird kontrolliert.","محدوده کنترل می‌شود."],["Der Vorfall wurde dokumentiert.","حادثه ثبت شد."]],
+  exerciseFa:"بنویس: محدوده کنترل می‌شود. حادثه ثبت شد.",
+  exerciseDe:"Schreibe: Bereich kontrolliert werden; Vorfall dokumentiert wurde.",
+  keywords:["bereich wird kontrolliert","vorfall wurde dokumentiert"],
+  model:"Der Bereich wird kontrolliert. Der Vorfall wurde dokumentiert.",
+  modelFa:"محدوده کنترل می‌شود. حادثه ثبت شد."},
+ {id:"grammar-konjunktiv",icon:"🤝",titleFa:"مودبانه با مشتری: Konjunktiv II",titleDe:"Höflich mit Kunden: Konjunktiv II",
+  storyFa:"به مشتری نمی‌گویی «باید پول بدهی!»؛ مودبانه می‌گویی: «پیشنهاد ما می‌تواند امنیت را بیشتر کند.»",
+  storyDe:"Zum Kunden sagt man nicht hart, sondern höflich: Unser Konzept könnte die Sicherheit verbessern.",
+  ruleFa:"könnte = می‌توانست/می‌تواند مودبانه، würde = می‌خواست/پیشنهاد مودبانه، wäre = می‌بود.",
+  ruleDe:"könnte, würde und wäre machen Sätze höflich und professionell.",
+  examples:[["Unser Konzept könnte die Sicherheit verbessern.","طرح ما می‌تواند امنیت را بهتر کند."],["Ich würde zwei Sicherheitskräfte empfehlen.","دو نگهبان پیشنهاد می‌کنم."],["Das wäre für Sie sicherer.","این برای شما امن‌تر می‌بود."]],
+  exerciseFa:"مودبانه بنویس: دو نگهبان پیشنهاد می‌کنم. طرح ما می‌تواند امنیت را بهتر کند.",
+  exerciseDe:"Höflich schreiben: zwei Sicherheitskräfte empfehlen; Konzept Sicherheit verbessern können.",
+  keywords:["wurde zwei sicherheitskrafte empfehlen","konnte die sicherheit verbessern"],
+  model:"Ich würde zwei Sicherheitskräfte empfehlen. Unser Konzept könnte die Sicherheit verbessern.",
+  modelFa:"دو نگهبان پیشنهاد می‌کنم. طرح ما می‌تواند امنیت را بهتر کند."},
+ {id:"grammar-separable",icon:"✂️",titleFa:"فعل‌های جداشدنی",titleDe:"Trennbare Verben",
+  storyFa:"بعضی فعل‌ها دو تکه‌اند: تکه اول فعل اصلی وسط جمله، پیشوند آخر جمله می‌رود.",
+  storyDe:"Manche Verben sind zweiteilig: Der Vorsatz geht ans Satzende.",
+  ruleFa:"anrufen: Ich rufe die Polizei an. feststellen: Ich stelle den Verstoß fest.",
+  ruleDe:"anrufen: Ich rufe die Polizei an. feststellen: Ich stelle den Verstoß fest.",
+  examples:[["Ich rufe die Polizei an.","به پلیس زنگ می‌زنم."],["Ich stelle den Verstoß fest.","تخلف را مشخص/ثبت می‌کنم."],["Ich informiere den Vorgesetzten.","سرپرست را خبر می‌کنم."]],
+  exerciseFa:"بنویس: به پلیس زنگ می‌زنم. تخلف را ثبت می‌کنم و سرپرست را خبر می‌کنم.",
+  exerciseDe:"Schreibe: Polizei anrufen; Verstoß feststellen; Vorgesetzten informieren.",
+  keywords:["rufe die polizei an","stelle den verstoss fest","informiere den vorgesetzten"],
+  model:"Ich rufe die Polizei an. Ich stelle den Verstoß fest und informiere den Vorgesetzten.",
+  modelFa:"به پلیس زنگ می‌زنم. تخلف را ثبت می‌کنم و سرپرست را خبر می‌کنم."},
+ {id:"grammar-templates",icon:"♛",titleFa:"قالب‌های آماده جمله امتحانی",titleDe:"Prüfungssatz-Vorlagen",
+  storyFa:"در امتحان لازم نیست شاعر شوی؛ چهار قالب ساده و درست، نمره می‌آورد.",
+  storyDe:"In der Prüfung musst du kein Dichter sein; vier einfache richtige Vorlagen bringen Punkte.",
+  ruleFa:"قالب: Zuerst ... Dann ... Danach ... Am Ende ... و برای قانون: Das ist ... nach § ... .",
+  ruleDe:"Vorlage: Zuerst ... Dann ... Danach ... Am Ende ... Recht: Das ist ... nach § ... .",
+  examples:[["Zuerst schütze ich die Personen.","اول از افراد محافظت می‌کنم."],["Dann alarmiere ich die Polizei.","بعد به پلیس خبر می‌دهم."],["Am Ende dokumentiere ich den Vorfall.","در پایان حادثه را ثبت می‌کنم."],["Das ist Hausfriedensbruch nach § 123 StGB.","این ورود غیرمجاز طبق ماده ۱۲۳ است."]],
+  exerciseFa:"با قالب بنویس: اول از افراد محافظت می‌کنم. بعد به پلیس خبر می‌دهم. در پایان حادثه را ثبت می‌کنم.",
+  exerciseDe:"Mit Vorlage schreiben: zuerst Personen schützen, dann Polizei alarmieren, am Ende Vorfall dokumentieren.",
+  keywords:["zuerst schutze ich","dann alarmiere ich","am ende dokumentiere ich"],
+  model:"Zuerst schütze ich die Personen. Dann alarmiere ich die Polizei. Am Ende dokumentiere ich den Vorfall.",
+  modelFa:"اول از افراد محافظت می‌کنم. بعد به پلیس خبر می‌دهم. در پایان حادثه را ثبت می‌کنم."}
+];
+let grammarSession=null;
+function renderGrammarHome(){
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">📚 ${t("grammar")}</div>
+    <h2>${lang==="fa"?"از کلمات ساده، جمله خوب و قابل فهم بساز":"Aus einfachen Wörtern gute, klare Prüfungssätze bauen"}</h2>
+    <p>${lang==="fa"?"نردبان جمله‌سازی: کلمه ساده ← جمله کوتاه ← جمله امتحانی. جمله کوتاهِ درست در امتحان نمره می‌آورد؛ جمله چون‌دار را فقط وقتی آماده‌ای اضافه کن.":"Satzbau-Leiter: einfaches Wort → kurzer Satz → Prüfungssatz. Kurze richtige Sätze bringen Punkte; weil-Sätze erst, wenn du bereit bist."}</p>
+    <div class="formula" dir="ltr"><span>Ich halte Abstand.</span><b>→</b><span>Ich spreche ruhig.</span><b>→</b><span>Ich alarmiere die Polizei.</span><b>→</b><span>Ich dokumentiere den Vorfall.</span></div>
+  </section>
+  <section class="panel glass"><h3>🪜 ${lang==="fa"?"نردبان جمله‌سازی":"Satzbau-Leiter"}</h3>
+    <div class="list">${SENTENCE_LADDER.map((x,i)=>`<article class="mistake">
+      <b>${i+1}. <span class="de" dir="ltr">${esc(x.words)}</span></b>
+      <p class="sentence de" dir="ltr">🇩🇪 ${esc(x.short)}</p><p>🇮🇷 ${esc(x.fa)}</p>
+      <p class="small">♛ ${lang==="fa"?"جمله امتحانی":"Prüfungssatz"}: <span class="de" dir="ltr">${esc(x.exam)}</span><br>🇮🇷 ${esc(x.examFa)}</p>
+    </article>`).join("")}</div>
+  </section>
+  <section class="grid">${GRAMMAR_LESSONS.map((l,i)=>`<article class="card mode-card">
+    <div class="mode-icon">${l.icon}</div><h3>${esc(lang==="fa"?l.titleFa:l.titleDe)}</h3>
+    <p class="small ${lang==="fa"?"de":""}" ${lang==="fa"?'dir="ltr"':""}>${esc(lang==="fa"?l.titleDe:l.titleFa)}</p>
+    <p>${esc(lang==="fa"?l.storyFa:l.storyDe)}</p>
+    <div class="small">${lang==="fa"?"بهترین نمره":"Beste Punktzahl"}: ${(state.grammar&&state.grammar.scores&&state.grammar.scores[l.id])||0}%</div>
+    <button class="gold-btn big-btn" onclick="startGrammar(${i})">${t("start")}</button>
+  </article>`).join("")}</section>`;
+}
+function startGrammar(index){
+  grammarSession={lesson:GRAMMAR_LESSONS[index],index,submitted:false};
+  const l=grammarSession.lesson;
+  $("#view").innerHTML=`<section class="panel glass writing-panel">
+    <div class="mode-head"><div><span class="badge">${l.icon} ${t("grammar")}</span><h2>${esc(lang==="fa"?l.titleFa:l.titleDe)}</h2></div>
+    <button class="ghost-btn big-btn" onclick="renderGrammarHome()">↩ ${lang==="fa"?"همه درس‌ها":"Alle Lektionen"}</button></div>
+    <div class="story-box">🎬 ${esc(lang==="fa"?l.storyFa:l.storyDe)}<br><span class="small ${lang==="fa"?"de":""}" ${lang==="fa"?'dir="ltr"':""}>${esc(lang==="fa"?l.storyDe:l.storyFa)}</span></div>
+    <div class="feedback"><h4>🧩 ${lang==="fa"?"قانون ساده":"Einfache Regel"}</h4>
+      <p>${esc(lang==="fa"?l.ruleFa:l.ruleDe)}</p>
+      <p class="small ${lang==="fa"?"de":""}" ${lang==="fa"?'dir="ltr"':""}>${esc(lang==="fa"?l.ruleDe:l.ruleFa)}</p></div>
+    <h4>📌 ${lang==="fa"?"مثال‌های داستانی":"Beispiele"}</h4>
+    <div class="list">${l.examples.map(([de,fa])=>`<article class="mistake"><p class="sentence de" dir="ltr">🇩🇪 ${esc(de)}</p><p>🇮🇷 ${esc(fa)}</p></article>`).join("")}</div>
+    <h4>✍️ ${lang==="fa"?"حالا تو بنویس":"Jetzt schreibst du"}</h4>
+    ${bilingualQuestion(l.exerciseFa,l.exerciseDe)}
+    <label for="grammarAnswer">🇩🇪 ${lang==="fa"?"جواب آلمانی تو":"Deine deutsche Antwort"}</label>
+    <textarea id="grammarAnswer" class="de writing-answer" dir="ltr" lang="de" placeholder="Ich ..."></textarea>
+    <div class="actions"><button class="gold-btn big-btn" onclick="submitGrammar()">✅ ${t("check")}</button></div>
+    <div id="grammarCorrection"></div>
+  </section>`;
+  setTimeout(()=>$("#grammarAnswer")?.focus(),50);
+}
+function submitGrammar(){
+  if(!grammarSession||grammarSession.submitted)return;
+  grammarSession.submitted=true;
+  const l=grammarSession.lesson,text=$("#grammarAnswer")?.value||"";
+  const norm=normalizeDe(text);
+  const checks=l.keywords.map(k=>({label:k,ok:norm.includes(normalizeDe(k))}));
+  const score=Math.round(checks.filter(x=>x.ok).length/Math.max(1,checks.length)*100);
+  const ok=score>=60;
+  state.grammar=state.grammar||{attempts:0,correct:0,scores:{}};
+  state.grammar.attempts++;if(ok)state.grammar.correct++;
+  state.grammar.scores[l.id]=Math.max(state.grammar.scores[l.id]||0,score);
+  record("grammar",ok,{id:l.id,category:"grammar",keywords:l.keywords.join(", "),promptFa:l.exerciseFa,promptDe:l.exerciseDe,answerText:l.model},text.slice(0,240),{skipSrs:true});
+  $("#grammarCorrection").innerHTML=`<div class="feedback ${ok?"good":"bad"} writing-correction">
+    <h4>${ok?"✅":"🌱"} ${score}% · ${ok?(lang==="fa"?"آفرین؛ جمله‌ات ساده، درست و قابل فهم است.":"Stark; dein Satz ist einfach, richtig und verständlich."):(lang==="fa"?"نزدیک شدی؛ تکه‌های جاافتاده را ببین و دوباره بنویس.":"Fast; sieh dir die fehlenden Teile an und schreibe es noch einmal.")}</h4>
+    <p><b>${lang==="fa"?"درست نوشتی":"Richtig"}:</b></p>
+    <div class="keywords" dir="ltr">${checks.filter(x=>x.ok).map(x=>`<span class="kw-ok">✓ ${esc(x.label)}</span>`).join("")||"<span>—</span>"}</div>
+    <p><b>${lang==="fa"?"جا افتاد":"Fehlt noch"}:</b></p>
+    <div class="keywords" dir="ltr">${checks.filter(x=>!x.ok).map(x=>`<span class="kw-miss">✗ ${esc(x.label)}</span>`).join("")||"<span>🎉 —</span>"}</div>
+    <h4>♛ ${lang==="fa"?"جمله درست نمونه":"Mustersatz"}</h4>
+    <div class="sentence de" dir="ltr">🇩🇪 ${esc(l.model)}</div><p>🇮🇷 ${esc(l.modelFa)}</p>
+    <div class="actions">
+      <button class="gold-btn big-btn" onclick="startGrammar(${grammarSession.index})">↺ ${lang==="fa"?"دوباره بنویس":"Noch einmal schreiben"}</button>
+      ${grammarSession.index+1<GRAMMAR_LESSONS.length?`<button class="ghost-btn big-btn" onclick="startGrammar(${grammarSession.index+1})">${t("next")} →</button>`:""}
+      <button class="ghost-btn big-btn" onclick="renderGrammarHome()">📚 ${lang==="fa"?"همه درس‌ها":"Alle Lektionen"}</button>
+    </div></div>`;
+  $("#grammarCorrection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- Exam vocabulary: words + sentences, search, cards, quiz, SRS ---------- */
+const VOCAB_GROUPS=[
+ {id:"law",fa:"قانون",de:"Recht",icon:"⚖️"},
+ {id:"danger",fa:"خطر",de:"Gefahr",icon:"⚠️"},
+ {id:"action",fa:"اقدام نگهبان",de:"Maßnahme",icon:"🛡️"},
+ {id:"doc",fa:"ثبت و گزارش",de:"Dokumentation",icon:"📋"},
+ {id:"concept",fa:"طرح امنیتی",de:"Sicherheitskonzept",icon:"🏰"},
+ {id:"customer",fa:"مشتری",de:"Kunde",icon:"🤝"},
+ {id:"wiso",fa:"اقتصاد و اجتماع",de:"WiSo",icon:"💶"}
+];
+const VOCAB=[
+ ["law","die Straftat","جرم","Das ist eine Straftat.","این یک جرم است."],
+ ["law","der Tatbestand","عناصر جرم","Der Tatbestand ist erfüllt.","عناصر جرم کامل است."],
+ ["law","die Rechtswidrigkeit","غیرقانونی بودن","Die Tat ist rechtswidrig.","عمل غیرقانونی است."],
+ ["law","die Schuld","مسئولیت کیفری","Das Kind hat keine Schuld.","کودک مسئولیت کیفری ندارد."],
+ ["law","die Notwehr","دفاع مشروع","Das ist Notwehr nach § 32 StGB.","این دفاع مشروع طبق ماده ۳۲ است."],
+ ["law","der gegenwärtige Angriff","حمله فعلی","Der Angriff ist gegenwärtig.","حمله همین حالا در حال انجام است."],
+ ["law","das Hausrecht","حق صاحب ملک","Ich übe das Hausrecht aus.","حق صاحب ملک را اجرا می‌کنم."],
+ ["law","die Einwilligung","رضایت","Ich brauche die Einwilligung.","به رضایت نیاز دارم."],
+ ["law","die vorläufige Festnahme","بازداشت موقت توسط مردم","Ich nehme den Täter vorläufig fest.","مجرم را موقتاً نگه می‌دارم."],
+ ["law","der Besitz","تصرف/در اختیار داشتن","Die Tasche ist in meinem Besitz.","کیف در اختیار من است."],
+ ["law","das Eigentum","مالکیت","Das ist Eigentum der Firma.","این مال شرکت است."],
+ ["law","die Ordnungswidrigkeit","تخلف اداری","Das ist eine Ordnungswidrigkeit.","این تخلف اداری است."],
+ ["danger","die Gefahr","خطر","Es besteht eine Gefahr.","خطر وجود دارد."],
+ ["danger","die Gefährdung","به خطر افتادن","Die Gefährdung ist hoch.","میزان خطر بالاست."],
+ ["danger","der Täter","مجرم","Der Täter läuft weg.","مجرم فرار می‌کند."],
+ ["danger","die Waffe","سلاح","Der Mann hat eine Waffe.","مرد سلاح دارد."],
+ ["danger","das Feuer","آتش","Es gibt ein Feuer im Lager.","در انبار آتش هست."],
+ ["danger","der Rauch","دود","Ich sehe Rauch.","دود می‌بینم."],
+ ["danger","verletzt","زخمی","Die Person ist verletzt.","فرد زخمی است."],
+ ["danger","bewusstlos","بیهوش","Der Mann ist bewusstlos.","مرد بیهوش است."],
+ ["danger","aggressiv","پرخاشگر","Die Person ist aggressiv.","فرد پرخاشگر است."],
+ ["danger","verdächtig","مشکوک","Die Tasche ist verdächtig.","کیف مشکوک است."],
+ ["action","Abstand halten","فاصله گرفتن","Ich halte Abstand.","فاصله می‌گیرم."],
+ ["action","ruhig sprechen","آرام صحبت کردن","Ich spreche ruhig.","آرام صحبت می‌کنم."],
+ ["action","deeskalieren","آرام‌سازی تنش","Ich deeskaliere die Situation.","موقعیت را آرام می‌کنم."],
+ ["action","die Polizei alarmieren","به پلیس خبر دادن","Ich alarmiere die Polizei.","به پلیس خبر می‌دهم."],
+ ["action","Hilfe rufen","کمک خواستن","Ich rufe Hilfe.","کمک می‌خواهم."],
+ ["action","Personen schützen","از افراد محافظت کردن","Ich schütze die Personen.","از افراد محافظت می‌کنم."],
+ ["action","den Bereich kontrollieren","محدوده را کنترل کردن","Ich kontrolliere den Bereich.","محدوده را کنترل می‌کنم."],
+ ["action","die Tür schließen","در را بستن","Ich schließe die Tür.","در را می‌بندم."],
+ ["action","evakuieren","تخلیه کردن","Wir evakuieren das Gebäude.","ساختمان را تخلیه می‌کنیم."],
+ ["action","Erste Hilfe leisten","کمک اولیه دادن","Ich leiste Erste Hilfe.","کمک اولیه می‌دهم."],
+ ["doc","den Vorfall dokumentieren","حادثه را ثبت کردن","Ich dokumentiere den Vorfall.","حادثه را ثبت می‌کنم."],
+ ["doc","der Bericht","گزارش","Ich schreibe den Bericht.","گزارش را می‌نویسم."],
+ ["doc","den Vorgesetzten informieren","سرپرست را خبر کردن","Ich informiere den Vorgesetzten.","سرپرست را خبر می‌کنم."],
+ ["doc","feststellen","مشخص/ثبت کردن","Ich stelle den Verstoß fest.","تخلف را ثبت می‌کنم."],
+ ["doc","der Zeuge","شاهد","Der Zeuge sieht alles.","شاهد همه‌چیز را می‌بیند."],
+ ["doc","die Uhrzeit","ساعت/زمان","Ich notiere die Uhrzeit.","زمان را یادداشت می‌کنم."],
+ ["doc","genau","دقیق","Ich dokumentiere alles genau.","همه‌چیز را دقیق ثبت می‌کنم."],
+ ["concept","das Schutzziel","هدف حفاظت","Das Schutzziel ist die Sicherheit der Personen.","هدف حفاظت، امنیت افراد است."],
+ ["concept","die Risikoanalyse","تحلیل خطر","Ich mache eine Risikoanalyse.","تحلیل خطر انجام می‌دهم."],
+ ["concept","die Maßnahme","اقدام","Die Maßnahme ist ein Kontrollgang.","اقدام، گشت کنترل است."],
+ ["concept","technisch","فنی","Technische Maßnahmen sind Kameras und Schlösser.","اقدامات فنی دوربین و قفل هستند."],
+ ["concept","organisatorisch","سازمانی","Organisatorische Maßnahmen sind Regeln und Pläne.","اقدامات سازمانی قانون و برنامه هستند."],
+ ["concept","personell","پرسنلی/انسانی","Personelle Maßnahmen sind Sicherheitskräfte.","اقدامات پرسنلی نیروهای امنیتی هستند."],
+ ["concept","die Kosten","هزینه‌ها","Die Kosten sind klar und fair.","هزینه‌ها روشن و منصفانه‌اند."],
+ ["concept","das Angebot","پیشنهاد قیمت","Ich erstelle ein Angebot.","پیشنهاد قیمت تهیه می‌کنم."],
+ ["customer","der Kunde","مشتری","Der Kunde braucht Sicherheit.","مشتری به امنیت نیاز دارد."],
+ ["customer","der Bedarf","نیاز","Ich frage nach dem Bedarf.","درباره نیاز می‌پرسم."],
+ ["customer","der Nutzen","فایده","Der Nutzen ist mehr Sicherheit.","فایده‌اش امنیت بیشتر است."],
+ ["customer","der Einwand","اعتراض","Ich höre den Einwand ruhig an.","اعتراض را آرام گوش می‌دهم."],
+ ["customer","empfehlen","پیشنهاد کردن","Ich würde zwei Sicherheitskräfte empfehlen.","دو نگهبان پیشنهاد می‌کنم."],
+ ["customer","zuverlässig","قابل اعتماد","Wir sind zuverlässig.","ما قابل اعتماد هستیم."],
+ ["wiso","der Arbeitsvertrag","قرارداد کار","Der Arbeitsvertrag ist wichtig.","قرارداد کار مهم است."],
+ ["wiso","das Gehalt","حقوق","Das Gehalt kommt jeden Monat.","حقوق هر ماه می‌آید."],
+ ["wiso","brutto und netto","ناخالص و خالص","Brutto ist vor Abzügen, netto ist danach.","ناخالص قبل از کسورات و خالص بعد از آن است."],
+ ["wiso","die Sozialversicherung","بیمه اجتماعی","Die Sozialversicherung schützt Arbeitnehmer.","بیمه اجتماعی از کارمندان محافظت می‌کند."],
+ ["wiso","die Kündigung","اخراج/فسخ قرارداد","Die Kündigung muss schriftlich sein.","فسخ باید کتبی باشد."],
+ ["wiso","der Betriebsrat","شورای کارکنان","Der Betriebsrat vertritt die Arbeitnehmer.","شورای کارکنان نماینده کارمندان است."],
+ ["wiso","der Tarifvertrag","قرارداد تعرفه‌ای","Der Tarifvertrag regelt Lohn und Arbeitszeit.","قرارداد تعرفه‌ای حقوق و ساعت کار را تنظیم می‌کند."]
+].map((x,i)=>({id:"vocab-"+i,group:x[0],word:x[1],fa:x[2],sentence:x[3],sentenceFa:x[4]}));
+let vocabSession=null;
+function vocabGroupLabel(id){const g=VOCAB_GROUPS.find(x=>x.id===id);return g?g.icon+" "+(lang==="fa"?g.fa:g.de):id;}
+function renderVocabHome(){
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">🗣️ ${t("vocab")}</div>
+    <h2>${lang==="fa"?"کلمات و جمله‌های مهم امتحان":"Wichtige Prüfungswörter und Sätze"}</h2>
+    <p>${lang==="fa"?"کلمه آلمانی، معنی فارسی، جمله ساده امتحانی و ترجمه‌اش. جست‌وجو کن، فلش‌کارت بزن یا آزمون بده؛ اشتباه‌ها با تکرار هوشمند برمی‌گردند.":"Deutsches Wort, persische Bedeutung, einfacher Prüfungssatz und Übersetzung. Suche, lerne mit Karten oder mache ein Quiz; Fehler kommen mit SRS zurück."}</p>
+    <div class="actions">
+      <button class="gold-btn big-btn" onclick="startVocabCards()">🃏 ${lang==="fa"?"فلش‌کارت واژگان":"Wortschatz-Karten"}</button>
+      <button class="ghost-btn big-btn" onclick="startVocabQuiz()">🎯 ${lang==="fa"?"آزمون واژگان":"Wortschatz-Quiz"}</button>
+    </div>
+  </section>
+  <section class="panel glass">
+    <label for="vocabSearch">🔎 ${lang==="fa"?"جست‌وجو فارسی یا آلمانی":"Suche Persisch oder Deutsch"}</label>
+    <input type="text" id="vocabSearch" placeholder="Polizei / پلیس / Gefahr / خطر" oninput="drawVocabList()">
+    <div class="chips">${VOCAB_GROUPS.map(g=>`<button class="chip" onclick="filterVocab('${g.id}')">${g.icon} ${esc(lang==="fa"?g.fa:g.de)}</button>`).join("")}
+    <button class="chip" onclick="filterVocab('all')">♛ ${lang==="fa"?"همه":"Alle"}</button></div>
+    <div id="vocabList"></div>
+  </section>`;
+  vocabSession={filter:"all"};
+  drawVocabList();
+}
+function filterVocab(group){vocabSession={filter:group};drawVocabList();}
+function drawVocabList(){
+  const q=normalizeDe($("#vocabSearch")?.value||""),filter=(vocabSession&&vocabSession.filter)||"all";
+  const rows=VOCAB.filter(v=>(filter==="all"||v.group===filter)&&
+    (!q||normalizeDe(v.word+" "+v.sentence).includes(q)||v.fa.includes($("#vocabSearch")?.value||"")||v.sentenceFa.includes($("#vocabSearch")?.value||"")));
+  $("#vocabList").innerHTML=`<p class="small">${rows.length} ${lang==="fa"?"کلمه":"Wörter"}</p><div class="list">
+    ${rows.map(v=>`<article class="mistake">
+      <span class="badge">${esc(vocabGroupLabel(v.group))}</span>
+      <h3 class="de" dir="ltr">🇩🇪 ${esc(v.word)}</h3><p>🇮🇷 ${esc(v.fa)}</p>
+      <div class="sentence de" dir="ltr">${esc(v.sentence)}</div><p>${esc(v.sentenceFa)}</p>
+      <p class="small">📅 ${lang==="fa"?"مرور بعدی":"Nächste Wiederholung"}: ${esc(dueLabel(state.srs[v.id]?.due))}</p>
+    </article>`).join("")||`<p>${lang==="fa"?"چیزی پیدا نشد.":"Nichts gefunden."}</p>`}</div>`;
+}
+function startVocabCards(){
+  const due=VOCAB.filter(v=>state.srs[v.id]&&state.srs[v.id].due<=Date.now());
+  const fresh=VOCAB.filter(v=>!state.srs[v.id]);
+  vocabSession={mode:"cards",items:shuffle([...due,...fresh,...VOCAB]).filter((v,i,a)=>a.findIndex(x=>x.id===v.id)===i).slice(0,20),index:0,flipped:false};
+  renderVocabCard();
+}
+function renderVocabCard(){
+  const s=vocabSession,v=s.items[s.index];
+  if(!v){$("#view").innerHTML=`<section class="hero glass center"><h2>🏆 ${t("finished")}</h2><div class="actions center-actions"><button class="gold-btn big-btn" onclick="startVocabCards()">${t("again")}</button><button class="ghost-btn big-btn" onclick="renderVocabHome()">🗣️ ${t("vocab")}</button></div></section>`;return;}
+  $("#view").innerHTML=`<section class="panel glass">
+    <div class="mode-head"><div><span class="badge">🃏 ${t("vocab")} · ${esc(vocabGroupLabel(v.group))}</span><h2>${s.index+1} ${t("of")} ${s.items.length}</h2></div></div>
+    <div class="flashcard">
+      <div class="big de" dir="ltr">🇩🇪 ${esc(v.word)}</div>
+      ${s.flipped?`<p>🇮🇷 ${esc(v.fa)}</p><div class="sentence de" dir="ltr">${esc(v.sentence)}</div><p>${esc(v.sentenceFa)}</p>`:`<p class="small">${lang==="fa"?"اول معنی و جمله را از حافظه بگو.":"Sage zuerst Bedeutung und Satz aus dem Gedächtnis."}</p>`}
+    </div>
+    ${s.flipped?`<div class="actions center-actions">
+      <button class="gold-btn big-btn" onclick="gradeVocab(2)">✅ ${t("known")}</button>
+      <button class="ghost-btn big-btn" onclick="gradeVocab(1)">🤔 ${t("hard")}</button>
+      <button class="ghost-btn big-btn" onclick="gradeVocab(0)">❌ ${t("unknown")}</button></div>`
+      :`<div class="actions center-actions"><button class="gold-btn big-btn" onclick="vocabSession.flipped=true;renderVocabCard()">👁️ ${t("show")}</button></div>`}
+  </section>`;
+}
+function gradeVocab(g){
+  const v=vocabSession.items[vocabSession.index];
+  scheduleSrs(v.id,g);
+  record("vocab",g===2,{id:v.id,category:"vocab",keywords:v.word,promptFa:"معنی این کلمه چیست؟ "+v.word,promptDe:"Was bedeutet: "+v.word,answerText:v.word+" = "+v.fa},g===0?t("unknown"):"",{skipSrs:true});
+  vocabSession.index++;vocabSession.flipped=false;renderVocabCard();
+}
+function startVocabQuiz(){
+  const qs=shuffle(VOCAB).slice(0,12).map(v=>{
+    const wrong=sample(VOCAB.filter(x=>x.group===v.group),3,v.id);
+    const fill=wrong.length<3?sample(VOCAB,3-wrong.length,v.id):[];
+    return mc(v.id,"معنی فارسی این کلمه چیست؟ "+v.word,"Was bedeutet auf Persisch: "+v.word+"?",
+      v.fa,[...wrong,...fill].map(x=>x.fa),v.sentenceFa,v.sentence,v.word,v.sentence);
+  });
+  qs.forEach(q=>q.category="vocab");
+  startQuiz("vocab",qs);
+}
+
+/* ---------- Musterfragen: ready for user's sample questions tomorrow ---------- */
+let musterSession=null;
+function renderMusterHome(){
+  const rows=state.musterQuestions||[];
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">📝 ${t("muster")} · <span class="de" dir="ltr">Musterfragen</span></div>
+    <h2>${lang==="fa"?"نمونه سؤال‌های تو اینجا می‌آید":"Deine Musterfragen kommen hierher"}</h2>
+    <p>${lang==="fa"?"فردا نمونه سؤال‌ها را بفرست؛ همه را در همین بخش می‌گذارم. هر سؤال فارسی و آلمانی می‌شود، جواب را آلمانی تایپ می‌کنی و بعد تصحیح و جواب نمونه را می‌بینی.":"Schicke morgen deine Musterfragen; ich lege alle in diesen Bereich. Jede Frage Persisch und Deutsch, Antwort auf Deutsch schreiben, danach Korrektur und Musterantwort."}</p>
+  </section>
+  ${rows.length?`<section class="grid">${rows.map((q,i)=>`<article class="card mode-card">
+      <div class="mode-icon">📝</div><h3>${esc(q.titleFa||("سؤال "+(i+1)))}</h3>
+      <p>${esc(q.promptFa)}</p><p class="small de" dir="ltr">${esc(q.promptDe)}</p>
+      <button class="gold-btn big-btn" onclick="startMuster(${i})">${t("start")}</button>
+      <button class="ghost-btn big-btn" onclick="deleteMuster(${i})">🗑️ ${lang==="fa"?"حذف":"Löschen"}</button>
+    </article>`).join("")}</section>`
+    :`<section class="panel glass center"><div style="font-size:64px">📭📝</div>
+      <h3>${lang==="fa"?"هنوز نمونه سؤالی ثبت نشده است":"Noch keine Musterfragen gespeichert"}</h3>
+      <p>${lang==="fa"?"این بخش آماده است. سؤال‌ها را فردا بفرست تا اینجا اضافه شوند؛ یا همین حالا خودت یک سؤال با فرم زیر ثبت کن.":"Dieser Bereich ist bereit. Schicke morgen die Fragen, oder trage jetzt selbst eine Frage ein."}</p></section>`}
+  <section class="panel glass">
+    <h3>➕ ${lang==="fa"?"ثبت نمونه سؤال":"Musterfrage eintragen"}</h3>
+    <label>${lang==="fa"?"عنوان فارسی":"Titel Persisch"}</label><input type="text" id="musterTitleFa" placeholder="مثلاً: دزد در مغازه">
+    <label>${lang==="fa"?"سؤال فارسی":"Frage Persisch"}</label><textarea id="musterPromptFa" placeholder="سؤال را فارسی بنویس"></textarea>
+    <label class="de" dir="ltr">Frage Deutsch</label><textarea id="musterPromptDe" class="de" dir="ltr" placeholder="Frage auf Deutsch schreiben"></textarea>
+    <label class="de" dir="ltr">Musterantwort Deutsch</label><textarea id="musterModel" class="de" dir="ltr" placeholder="Ich halte Abstand. Ich alarmiere die Polizei."></textarea>
+    <label>${lang==="fa"?"معنی فارسی جواب نمونه":"Persische Bedeutung der Musterantwort"}</label><textarea id="musterModelFa"></textarea>
+    <label class="de" dir="ltr">Schlüsselwörter, mit Komma</label><input type="text" id="musterKeywords" class="de" dir="ltr" placeholder="Abstand halten, Polizei alarmieren, dokumentieren">
+    <div class="actions"><button class="gold-btn big-btn" onclick="addMuster()">💾 ${lang==="fa"?"ثبت سؤال":"Frage speichern"}</button></div>
+    <div id="musterMsg"></div>
+  </section>`;
+}
+function addMuster(){
+  const q={id:"muster-"+Date.now(),titleFa:$("#musterTitleFa").value.trim(),
+    promptFa:$("#musterPromptFa").value.trim(),promptDe:$("#musterPromptDe").value.trim(),
+    model:$("#musterModel").value.trim(),modelFa:$("#musterModelFa").value.trim(),
+    keywords:$("#musterKeywords").value.trim()};
+  if(!q.promptFa&&!q.promptDe){$("#musterMsg").innerHTML=`<p class="feedback bad">⚠️ ${lang==="fa"?"حداقل سؤال فارسی یا آلمانی را بنویس.":"Bitte mindestens die Frage Persisch oder Deutsch schreiben."}</p>`;return;}
+  state.musterQuestions=[...(state.musterQuestions||[]),q];saveState();renderMusterHome();
+}
+function deleteMuster(i){state.musterQuestions.splice(i,1);saveState();renderMusterHome();}
+function startMuster(index){
+  const q=(state.musterQuestions||[])[index];if(!q)return;
+  musterSession={q,index,submitted:false};
+  $("#view").innerHTML=`<section class="panel glass writing-panel">
+    <div class="mode-head"><div><span class="badge">📝 ${t("muster")}</span><h2>${esc(q.titleFa||t("muster"))}</h2></div>
+    <button class="ghost-btn big-btn" onclick="renderMusterHome()">↩ ${t("muster")}</button></div>
+    ${bilingualQuestion(q.promptFa,q.promptDe)}
+    <label for="musterAnswer">✍️ ${lang==="fa"?"جواب کتبی تو به آلمانی":"Deine schriftliche Antwort auf Deutsch"}</label>
+    <textarea id="musterAnswer" class="de writing-answer" dir="ltr" lang="de" placeholder="Ich ..."></textarea>
+    <div class="actions"><button class="gold-btn big-btn" onclick="submitMuster()">✅ ${t("check")}</button></div>
+    <div id="musterCorrection"></div>
+  </section>`;
+  setTimeout(()=>$("#musterAnswer")?.focus(),50);
+}
+function submitMuster(){
+  if(!musterSession||musterSession.submitted)return;
+  musterSession.submitted=true;
+  const q=musterSession.q,text=$("#musterAnswer")?.value||"",norm=normalizeDe(text);
+  const keys=String(q.keywords||"").split(",").map(x=>x.trim()).filter(Boolean);
+  const checks=keys.map(k=>({label:k,ok:norm.includes(normalizeDe(k))}));
+  const score=checks.length?Math.round(checks.filter(x=>x.ok).length/checks.length*100):(text.trim().length>=25?70:30);
+  const ok=score>=60;
+  record("muster",ok,{id:q.id,category:"muster",keywords:q.keywords,promptFa:q.promptFa,promptDe:q.promptDe,answerText:q.model},text.slice(0,240),{skipSrs:true});
+  $("#musterCorrection").innerHTML=`<div class="feedback ${ok?"good":"bad"} writing-correction">
+    <h4>${ok?"✅":"🌱"} ${score}%</h4>
+    ${checks.length?`<div class="keywords" dir="ltr">${checks.map(x=>`<span class="${x.ok?"kw-ok":"kw-miss"}">${x.ok?"✓":"✗"} ${esc(x.label)}</span>`).join("")}</div>`:""}
+    <h4>♛ ${lang==="fa"?"جواب نمونه":"Musterantwort"}</h4>
+    <div class="sentence de" dir="ltr">🇩🇪 ${esc(q.model||"—")}</div><p>🇮🇷 ${esc(q.modelFa||"")}</p>
+    <div class="actions"><button class="gold-btn big-btn" onclick="startMuster(${musterSession.index})">↺ ${t("again")}</button>
+    <button class="ghost-btn big-btn" onclick="renderMusterHome()">📝 ${t("muster")}</button></div></div>`;
 }

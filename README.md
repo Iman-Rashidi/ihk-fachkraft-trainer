@@ -63,3 +63,13 @@ Based on Dunlosky et al. (2013): retrieval practice and distributed practice hav
 - **Successive relearning:** a wrong item returns later in the same session until you get it right once.
 - **Adaptive difficulty:** three correct in a row raises difficulty; two wrong lowers it.
 - **Mastery gamification:** XP and badges reward calibrated correct answers, self-explanation, relearning and growing SRS intervals — not mere clicks. The dashboard lets you choose today's mission.
+
+## Fortschritt, Erinnerung, Grammatik, Wortschatz, Musterfragen
+
+- **Tägliche Erinnerung:** Banner in der App, wählbare Uhrzeit, optionale Browser-Benachrichtigung bei geöffneter Seite und herunterladbare `.ics`-Kalendererinnerung. GitHub Pages kann bei geschlossener Seite keine Push-Benachrichtigung senden.
+- **Registrierter Lernplan:** datierte Phasen bis zur Prüfung am 27.–28. April 2027 mit abhakbaren Aufgaben, gespeichert in `localStorage`.
+- **Erfolgskurve:** tägliche Trefferquote der letzten 14 Tage als SVG-Liniendiagramm, Kategorie-Balken sowie richtig/falsch pro Modus und Kategorie.
+- **Schwächen erkennen und beheben:** niedrigste Kategorien, häufig verpasste Schlüsselwörter, Fehlermuster und gezielte Reparatur-Drills.
+- **Grammatik & Satzbau-Leiter für persischsprachige Lernende:** einfache Wörter → kurzer Satz → Prüfungssatz, z. B. *Ich halte Abstand. Ich spreche ruhig. Ich alarmiere die Polizei. Ich dokumentiere den Vorfall.* Dazu Wortstellung, Modalverben, weil/dass, Passiv, Konjunktiv II, trennbare Verben und Prüfungssatz-Vorlagen mit Schreibübungen und Korrektur.
+- **Prüfungswortschatz:** 60 wichtige Wörter und Sätze in 7 Gruppen (Recht, Gefahr, Maßnahme, Dokumentation, Sicherheitskonzept, Kunde, WiSo), Deutsch + persische Bedeutung + Prüfungssatz + Übersetzung, Suche, Lernkarten, Quiz und SRS.
+- **Musterfragen / نمونه سؤالات:** vorbereiteter Bereich für die Musterfragen des Lernenden; Frage Persisch + Deutsch, schriftliche deutsche Antwort, Korrektur und Musterantwort. Fragen können auch direkt in der App eingetragen werden.
