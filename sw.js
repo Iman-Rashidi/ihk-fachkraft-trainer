@@ -1,11 +1,11 @@
 /* Iman Rashidi IHK Fachkraft Trainer — offline app shell */
-const CACHE = "ihk-trainer-v3-20261226-3";
+const CACHE = "ihk-trainer-v4-20261226-4";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=20261226-3",
-  "./data.js?v=20261226-3",
-  "./app.js?v=20261226-3",
+  "./styles.css?v=20261226-4",
+  "./data.js?v=20261226-4",
+  "./app.js?v=20261226-4",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"

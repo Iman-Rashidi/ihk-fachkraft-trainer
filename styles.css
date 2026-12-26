@@ -797,3 +797,19 @@ input,textarea,select{max-width:100%}
   .lang-switch{min-width:118px}
   .lang-switch .lang-btn{padding-inline:6px;font-size:13px}
 }
+
+
+/* Registration success confirmation (FA+DE, local-only, no confirmation email) */
+.registration-success{text-align:center;border:2px solid var(--gold)}
+.registration-success-icon{font-size:54px;line-height:1;margin:4px auto 10px}
+.registration-success h2 span{font-size:.72em;color:var(--gold2)}
+.registration-summary{display:grid;gap:8px;max-width:560px;margin:16px auto;text-align:start}
+.registration-summary div{display:grid;grid-template-columns:minmax(110px,auto) minmax(0,1fr);gap:6px 14px;align-items:center;border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:10px 13px;background:rgba(212,175,55,.06)}
+.registration-summary span{color:var(--muted);font-weight:700;font-size:.92em}
+.registration-summary b{overflow-wrap:anywhere}
+.registration-success .privacy-note{max-width:640px;margin-inline:auto;text-align:start}
+.registration-start-btn{min-width:min(320px,100%)}
+@media(max-width:640px){
+  .registration-success-icon{font-size:44px}
+  .registration-summary div{grid-template-columns:1fr;gap:2px}
+}

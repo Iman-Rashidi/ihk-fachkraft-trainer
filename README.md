@@ -33,7 +33,7 @@ Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for 
 
 Open `index.html` in a browser, or publish this folder with GitHub Pages.
 
-No account or password. On first entry a bilingual Persian/German welcome/registration screen asks for first name, surname, email and address, with a skip option; the profile can be edited in the dashboard. Registration, progress, XP, streak, mistakes and flashcard repetition are stored only locally in the browser with `localStorage` and are not sent to a server.
+No account or password. On first entry a bilingual Persian/German welcome/registration screen asks only for first name, surname and year of birth (Vorname, Nachname, Geburtsjahr) for the certificate, with a skip option; no email or address is collected; the profile can be edited in the dashboard. Registration, progress, XP, streak, mistakes and flashcard repetition are stored only locally in the browser with `localStorage` and are not sent to a server. After a valid registration submit, a bilingual success screen (**ثبت‌نام انجام شد / Registrierung erfolgreich**) shows the saved name/year-of-birth summary and states clearly that no confirmation email is sent because no email is collected and the data stays local; a **شروع آموزش / Lernen starten** button opens the learning sections.
 
 ## Files
 
@@ -129,8 +129,8 @@ Structure follows the official IHK examination for **Fachkraft für Schutz und S
 
 ## مشخصات آموزش‌گیرنده و گواهی / Angaben und Bescheinigung
 
-- در اولین ورود، صفحه خوش‌آمد و ثبت‌نام فارسی/آلمانی نمایش داده می‌شود: نام، نام خانوادگی، ایمیل و آدرس (خیابان، کد پستی، شهر)؛ گزینه «فعلاً رد کن» هم هست تا آموزش بدون ثبت‌نام شروع شود.
+- در اولین ورود، صفحه خوش‌آمد و ثبت‌نام فارسی/آلمانی نمایش داده می‌شود: فقط نام، نام خانوادگی و سال تولد برای گواهی؛ ایمیل و آدرس گرفته نمی‌شود و گزینه «فعلاً رد کن» هم هست تا آموزش بدون ثبت‌نام شروع شود.
 - پروفایل در داشبورد قابل مشاهده و ویرایش است؛ نام ثبت‌شده برای گواهی پایان هر بخش استفاده می‌شود. اگر ثبت‌نام رد شده باشد، قبل از صدور گواهی فرم مشخصات دوباره نمایش داده می‌شود.
-- مشخصات فقط در `localStorage` همین گوشی/مرورگر ذخیره می‌شود؛ حساب کاربری، رمز عبور و ارسال به سرور وجود ندارد.
-- ایمیل و آدرس فقط وقتی کوچک روی گواهی چاپ می‌شود که کاربر گزینه نمایش را خودش تأیید کند.
-- Beim ersten Öffnen erscheint ein zweisprachiger Willkommens-/Registrierungsbildschirm (Persisch/Deutsch) mit Vorname, Nachname, E-Mail und Adresse (Straße, PLZ, Ort) sowie einer Überspringen-Option. Das Profil ist im Dashboard editierbar, der registrierte Name wird für die Bescheinigung jedes Bereichs verwendet, und alle Angaben bleiben nur im `localStorage` dieses Geräts — kein Konto, kein Passwort, keine Serverübertragung.
+- مشخصات فقط در `localStorage` همین گوشی/مرورگر ذخیره می‌شود؛ حساب کاربری، رمز عبور و ارسال به سرور وجود ندارد. بعد از ثبت‌نام معتبر، صفحه تأیید دوزبانه **«ثبت‌نام انجام شد / Registrierung erfolgreich»** با خلاصه نام/سال تولد می‌آید و صریح می‌گوید ایمیل تأیید ارسال نمی‌شود، چون ایمیل گرفته نمی‌شود و داده فقط محلی است؛ دکمه **«شروع آموزش / Lernen starten»** بخش‌های آموزش را باز می‌کند.
+- روی گواهی نام و سال تولد (Geburtsjahr) چاپ می‌شود؛ ایمیل و آدرس گرفته و چاپ نمی‌شود.
+- Beim ersten Öffnen erscheint ein zweisprachiger Willkommens-/Registrierungsbildschirm (Persisch/Deutsch) nur mit Vorname, Nachname und Geburtsjahr für die Bescheinigung sowie einer Überspringen-Option; E-Mail und Adresse werden nicht abgefragt. Das Profil ist im Dashboard editierbar, der registrierte Name wird für die Bescheinigung jedes Bereichs verwendet, und alle Angaben bleiben nur im `localStorage` dieses Geräts — kein Konto, kein Passwort, keine Serverübertragung.
