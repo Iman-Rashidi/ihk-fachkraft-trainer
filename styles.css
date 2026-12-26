@@ -615,3 +615,15 @@ html[dir="rtl"] .quiz-panel .option-btn{padding:18px 18px 18px 54px}
 .certificate-seal svg{width:92px;height:92px}
 .certificate-verify .certificate-logo{width:88px;height:88px}
 @media(max-width:640px){.certificate-logo{width:88px;height:88px}.certificate-seal svg{width:82px;height:82px}}
+
+/* Certificate course details */
+.certificate-details{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px auto;max-width:900px;text-align:left}
+.certificate-details div{border:1px solid rgba(184,134,11,.65);border-radius:14px;padding:10px;background:rgba(255,255,255,.82)}
+.certificate-details span{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7a641f;font-weight:900}
+.certificate-details strong{display:block;font-size:15px;line-height:1.35;color:#111}
+.certificate-details small{display:block;font-size:11px;color:#6b5a2a}
+.certificate-topics{max-width:900px;margin:14px auto;text-align:left;border:1px solid rgba(184,134,11,.65);border-radius:16px;padding:12px 20px;background:rgba(255,255,255,.72)}
+.certificate-topics h3{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;color:#7a5410;letter-spacing:.08em;text-transform:uppercase}
+.certificate-topics ol{margin:0;padding-left:24px;line-height:1.55;font-weight:700;color:#201a0d}
+@media(max-width:760px){.certificate-details{grid-template-columns:1fr 1fr}.certificate-details div:first-child{grid-column:1/-1}}
+@media print{.certificate-logo{width:82px;height:82px}.certificate-frame{padding:20px 24px 16px}.certificate h2{font-size:42px}.certificate-name{font-size:48px}.certificate-details{gap:7px;margin:10px auto}.certificate-topics{margin:10px auto;padding:9px 18px}.certificate-topics ol{line-height:1.4}}

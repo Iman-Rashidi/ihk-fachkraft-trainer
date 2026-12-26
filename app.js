@@ -1342,23 +1342,44 @@ function issueCertificate({type,sectionId="full",sectionFa,sectionDe,score}){
   return ensureCertificateIdentity(cert);
 }
 function idkGlobeLogoSvg(className,idPrefix,label){
+  const ticks=Array.from({length:24},(_,i)=>`<line x1="80" y1="9" x2="80" y2="15" transform="rotate(${i*15} 80 80)"/>`).join("");
   return `<svg class="${className}" viewBox="0 0 160 160" role="img" aria-label="${label}">
       <defs>
-        <linearGradient id="${idPrefix}Gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b3"/><stop offset=".52" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6414"/></linearGradient>
-        <clipPath id="${idPrefix}GlobeClip"><circle cx="80" cy="80" r="62"/></clipPath>
+        <linearGradient id="${idPrefix}Gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b3"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#9a7118"/></linearGradient>
+        <radialGradient id="${idPrefix}Navy" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#17365f"/><stop offset=".58" stop-color="#0a1d38"/><stop offset="1" stop-color="#050d1d"/></radialGradient>
+        <clipPath id="${idPrefix}GlobeClip"><circle cx="80" cy="80" r="57"/></clipPath>
       </defs>
-      <rect width="160" height="160" rx="34" fill="#050505"/>
-      <circle cx="80" cy="80" r="68" fill="#080704" stroke="#ffe9a8" stroke-width="5"/>
-      <circle cx="80" cy="80" r="62" fill="none" stroke="url(#${idPrefix}Gold)" stroke-width="2.5"/>
-      <g clip-path="url(#${idPrefix}GlobeClip)" fill="none" stroke="#d4af37" stroke-width="2">
-        <ellipse cx="80" cy="80" rx="14" ry="62"/><ellipse cx="80" cy="80" rx="34" ry="62"/><ellipse cx="80" cy="80" rx="52" ry="62"/>
-        <ellipse cx="80" cy="80" rx="62" ry="14"/><ellipse cx="80" cy="80" rx="62" ry="34"/><ellipse cx="80" cy="80" rx="62" ry="52"/>
-        <path d="M80 18v124M18 80h124" stroke="#ffe9a8" stroke-width="2.5"/>
+      <rect width="160" height="160" rx="34" fill="#05070d"/>
+      <circle cx="80" cy="80" r="72" fill="url(#${idPrefix}Navy)" stroke="url(#${idPrefix}Gold)" stroke-width="4"/>
+      <g stroke="#d4af37" stroke-width="2" opacity=".85">${ticks}</g>
+      <circle cx="80" cy="80" r="62" fill="none" stroke="#ffe9a8" stroke-width="2"/>
+      <circle cx="80" cy="80" r="57" fill="#08172e" stroke="url(#${idPrefix}Gold)" stroke-width="2.5"/>
+      <g clip-path="url(#${idPrefix}GlobeClip)" fill="none" stroke="#d4af37" stroke-width="1.8" opacity=".95">
+        <ellipse cx="80" cy="80" rx="13" ry="57"/><ellipse cx="80" cy="80" rx="31" ry="57"/><ellipse cx="80" cy="80" rx="48" ry="57"/>
+        <ellipse cx="80" cy="80" rx="57" ry="13"/><ellipse cx="80" cy="80" rx="57" ry="31"/><ellipse cx="80" cy="80" rx="57" ry="48"/>
+        <path d="M80 23v114M23 80h114" stroke="#ffe9a8" stroke-width="2.2"/>
       </g>
-      <rect x="34" y="63" width="92" height="34" rx="17" fill="#050505" stroke="#ffe9a8" stroke-width="3"/>
-      <rect x="39" y="68" width="82" height="24" rx="12" fill="none" stroke="#d4af37" stroke-width="1.5"/>
-      <text x="80" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="800" letter-spacing="2" fill="#ffe9a8">IDK</text>
+      <path d="M31 104c17 13 35 19 49 19s32-6 49-19" fill="none" stroke="#ffe9a8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M55 119c8-5 17-5 25 1 8-6 17-6 25-1v13c-8-5-17-5-25 1-8-6-17-6-25-1z" fill="#0a1d38" stroke="url(#${idPrefix}Gold)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M80 120v13" stroke="#ffe9a8" stroke-width="1.8"/>
+      <rect x="35" y="62" width="90" height="36" rx="8" fill="#050d1d" stroke="#ffe9a8" stroke-width="3"/>
+      <rect x="40" y="67" width="80" height="26" rx="5" fill="none" stroke="#d4af37" stroke-width="1.4"/>
+      <text x="80" y="89" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="900" letter-spacing="3" fill="#ffe9a8">IDK</text>
+      <circle cx="80" cy="18" r="3" fill="#ffe9a8"/><circle cx="43" cy="31" r="2.2" fill="#d4af37"/><circle cx="117" cy="31" r="2.2" fill="#d4af37"/>
     </svg>`;
+}
+const CERTIFICATE_COURSE={name:"Iman Rashidi IHK Fachkraft Trainer",duration:"16 Wochen",hours:"132 Stunden",weekly:"8,25 Stunden pro Woche",topics:["Situationsgerechtes Verhalten und Handeln","Anwendung von Rechtsgrundlagen für Sicherheitsdienste","Konzepte für Schutz und Sicherheit","Wirtschafts- und Sozialkunde","Sicherheitsorientiertes Kundengespräch"]};
+function certificateCourseHtml(cert){
+  const d=certificateDate(cert.date);
+  const start=state.progressStart?certificateDate(state.progressStart).de:"Flexibler Online-Kurs";
+  return `<div class="certificate-details" dir="ltr">
+    <div><span>Kurs</span><strong>${CERTIFICATE_COURSE.name}</strong></div>
+    <div><span>Dauer</span><strong>${CERTIFICATE_COURSE.duration}</strong></div>
+    <div><span>Unterrichtsstunden</span><strong>${CERTIFICATE_COURSE.hours}</strong><small>${CERTIFICATE_COURSE.weekly}</small></div>
+    <div><span>Kursbeginn</span><strong>${esc(start)}</strong></div>
+    <div><span>Ausstellungsdatum</span><strong>${esc(d.de)}</strong></div>
+  </div>
+  <div class="certificate-topics" dir="ltr"><h3>Inhalte</h3><ol>${CERTIFICATE_COURSE.topics.map(topic=>`<li>${esc(topic)}</li>`).join("")}</ol></div>`;
 }
 function certificateLogoHtml(){
   return `<div class="certificate-brand" dir="ltr">
@@ -1491,7 +1512,7 @@ function printCertificate(){
 }
 async function shareCertificate(id){
   const cert=(state.certificates||[]).find(x=>x.id===id);if(!cert)return;ensureCertificateIdentity(cert);saveState();
-  const text=`🏅 Teilnahmebescheinigung\nAussteller: IDK Academy\nIman Rashidi\n${cert.sectionDe}\n${cert.score}/100 · Note ${cert.grade}\nZertifikatsnummer: ${cert.id}\nVerifizierungscode: ${cert.verifyCode}\n${cert.verifyUrl}`;
+  const text=`🏅 Teilnahmebescheinigung\nAussteller: IDK Academy\nIman Rashidi\nKurs: ${CERTIFICATE_COURSE.name}\nDauer: ${CERTIFICATE_COURSE.duration} · ${CERTIFICATE_COURSE.hours}\nInhalte: ${CERTIFICATE_COURSE.topics.join("; ")}\n${cert.sectionDe}\n${cert.score}/100 · Note ${cert.grade}\nZertifikatsnummer: ${cert.id}\nVerifizierungscode: ${cert.verifyCode}\n${cert.verifyUrl}`;
   try{
     if(navigator.share){await navigator.share({title:"Teilnahmebescheinigung — Iman Rashidi",text,url:cert.verifyUrl});return;}
     throw new Error("share unavailable");
