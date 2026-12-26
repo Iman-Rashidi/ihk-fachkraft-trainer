@@ -7,14 +7,14 @@ const sample = (arr,n,excludeId) => shuffle(arr.filter(x=>x.id!==excludeId)).sli
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 const I18N = {
-  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",daily:"۱۰ سؤال امروز",
+  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",daily:"۱۰ سؤال امروز",
   start:"شروع",next:"بعدی",back:"بازگشت",correct:"درست است",wrong:"اشتباه شد",answer:"پاسخ",explain:"توضیح",keywords:"کلمات کلیدی آلمانی",score:"امتیاز",progress:"پیشرفت",reset:"پیشرفت پاک شود؟",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"یادگیری داستانی و قدرتمند برای آزمون Fachkraft für Schutz und Sicherheit؛ جرم را پیدا کن، قانون را تشخیص بده، جمله آلمانی امتحان را بساز و هر روز قوی‌تر شو.",
   level:"سطح",xp:"XP",streak:"روز پیاپی",accuracy:"دقت",answered:"پاسخ داده‌شده",mastered:"کارت مسلط",mistakeCount:"اشتباه ثبت‌شده",
   choose:"گزینه درست را انتخاب کن",finished:"تمام شد",again:"دوباره تمرین کن",show:"نمایش پاسخ",known:"بلدم",hard:"سخت بود",unknown:"بلد نیستم",
   copy:"کپی متن آلمانی",check:"بررسی کن",build:"ساختن متن",time:"زمان",question:"سؤال",of:"از"},
-  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",daily:"Tägliche 10",
+  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",daily:"Tägliche 10",
   start:"Start",next:"Weiter",back:"Zurück",correct:"Richtig",wrong:"Nicht richtig",answer:"Antwort",explain:"Erklärung",keywords:"Deutsche Schlüsselwörter",score:"Punkte",progress:"Fortschritt",reset:"Fortschritt löschen?",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"Starkes, storybasiertes Training für die IHK-Prüfung Fachkraft für Schutz und Sicherheit: Straftaten erkennen, Rechtsgrundlagen anwenden und prüfungssichere deutsche Sätze formulieren.",
@@ -25,7 +25,7 @@ const I18N = {
 
 const MODES = [
   ["dashboard","♛"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
-  ["cards","🃏"],["sentence","🧩"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["mistakes","📓"]
+  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["mistakes","📓"]
 ];
 
 let state = loadState();
@@ -34,9 +34,11 @@ let currentMode = "dashboard";
 let quiz = null;
 let cardSession = null;
 let sentenceSession = null;
+let writingSession = null;
+let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},mistakes:[],srs:{},lastDay:"",streak:0,days:{}};}
+function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}}};}
 function loadState(){
   try{return {...defaultState(), ...(JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}"))};}
   catch(e){return defaultState();}
@@ -73,20 +75,20 @@ function renderNav(){
   $$("#mainNav button").forEach(b=>b.onclick=()=>go(b.dataset.mode));
 }
 function go(mode){
-  currentMode=mode; clearInterval(examTimer);
+  currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer);
   renderNav();
   const views={dashboard:renderDashboard,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),cards:renderCards,sentence:renderSentence,konzept:renderKonzept,
-    kunde:renderKunde,exam:()=>startQuiz("exam",examQuestions(),{timed:15*60}),mistakes:renderMistakes};
+    kunde:renderKunde,writing:renderWritingHome,exam:()=>startQuiz("exam",examQuestions(),{timed:15*60}),mistakes:renderMistakes};
   (views[mode]||renderDashboard)();
   $("#view").focus({preventScroll:true}); window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function dashboardCards(){
   const desc={
-    fa:{daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"۲۰ سؤال، ۱۵ دقیقه، مثل امتحان.",mistakes:"اشتباه‌هایت را دوباره تمرین کن."},
-    de:{daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"20 Fragen in 15 Minuten.",mistakes:"Wiederhole deine Fehler."}
+    fa:{daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"۲۰ سؤال، ۱۵ دقیقه، مثل امتحان.",mistakes:"اشتباه‌هایت را دوباره تمرین کن."},
+    de:{daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"20 Fragen in 15 Minuten.",mistakes:"Wiederhole deine Fehler."}
   }[lang];
   return MODES.filter(([id])=>id!=="dashboard").map(([id,icon])=>`
     <article class="card mode-card">
@@ -114,6 +116,7 @@ function renderDashboard(){
       <button class="gold-btn big-btn" onclick="go('daily')">🔥 ${t("daily")}</button>
       <button class="ghost-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button>
       <button class="ghost-btn big-btn" onclick="go('cards')">🃏 ${t("cards")}</button>
+      <button class="gold-btn big-btn" onclick="go('writing')">✍️ ${t("writing")}</button>
     </div>
   </section>
   <section class="stats">
@@ -431,6 +434,214 @@ function renderMistakes(){
       <p><b>${t("answer")}:</b> <span class="de">${esc(m.answer)}</span></p>
       ${m.chosen?`<p class="small">❌ ${esc(m.chosen)}</p>`:""}</article>`).join("")}</div>
   </section>`;
+}
+
+
+/* ---------- German writing: story missions, exam flow, FA-DE learning ---------- */
+const WRITING_LEARNING={
+"write-notwehr":{vocab:[["der Angriff","حمله"],["gegenwärtig","فعلی، همین حالا"],["rechtswidrig","غیرقانونی"],["Abstand halten","فاصله گرفتن"]],grammar:"Ich handle in Notwehr. فعل دوم جمله است: Ich + handle. بعد از nach می‌آید Dativ: nach §32 StGB."},
+"write-hausfriedensbruch":{vocab:[["ohne Erlaubnis","بدون اجازه"],["trotz Aufforderung","با وجود تذکر"],["das Hausrecht","حق صاحب ملک"],["verlassen","ترک کردن"]],grammar:"trotz + Genitiv: trotz Aufforderung. فعل جدا شدنی: auffordern → ich fordere ... auf."},
+"write-raub":{vocab:[["die Drohung","تهدید"],["wegnehmen","گرفتن و بردن"],["die Fluchtrichtung","مسیر فرار"],["Eigenschutz","حفاظت از خود"]],grammar:"weil فعل را آخر می‌برد: ..., weil der Täter Geld wegnimmt."},
+"write-feuer":{vocab:[["der Rauch","دود"],["evakuieren","تخلیه کردن"],["der Aufzug","آسانسور"],["einweisen","راهنمایی کردن"]],grammar:"keinen Aufzug: مفعول مذکر در Akkusativ می‌شود keinen."},
+"write-erste-hilfe":{vocab:[["bewusstlos","بیهوش"],["die Atmung","تنفس"],["stabile Seitenlage","وضعیت پهلو"],["überwachen","کنترل کردن"]],grammar:"atmet aber normal: aber یعنی اما و فعل بعد از فاعل می‌آید."},
+"write-tasche":{vocab:[["verdächtig","مشکوک"],["berühren","دست زدن"],["absperren","بستن محدوده"],["entfernen","دور کردن"]],grammar:"Ich berühre ... nicht. nicht معمولاً بعد از مفعول و برای نفی کل جمله می‌آید."},
+"write-durchsuchung":{vocab:[["die Einwilligung","رضایت"],["die Durchsuchung","بازرسی"],["die Befugnisse","اختیارات"],["verweigern","منع کردن"]],grammar:"nur mit Einwilligung: mit همیشه Dativ می‌خواهد."},
+"write-kind":{vocab:[["schuldunfähig","بدون مسئولیت کیفری"],["das Jugendamt","اداره جوانان"],["ruhig bleiben","آرام ماندن"],["informieren","خبر کردن"]],grammar:"unter 14 Jahren: بعد از unter برای سن، Jahren جمع و Dativ است."},
+"write-besitzwehr":{vocab:[["der Besitz","تصرف"],["sofort","فوری"],["zurücknehmen","پس گرفتن"],["verhältnismäßig","متناسب"]],grammar:"zurücknehmen فعل جدا شدنی است: ich nehme die Tasche zurück."},
+"write-notstand":{vocab:[["die Gefahr","خطر"],["retten","نجات دادن"],["wichtiger als","مهم‌تر از"],["gerechtfertigt","موجه"]],grammar:"wichtiger als یعنی مهم‌تر از؛ برای مقایسه از als استفاده می‌شود."},
+"write-kunde":{vocab:[["dokumentieren","ثبت کردن"],["sofort reagieren","فوراً واکنش نشان دادن"],["der Schaden","خسارت"],["Schritt für Schritt","قدم‌به‌قدم"]],grammar:"kann + مصدر آخر جمله: Personal kann sofort reagieren."},
+"write-konzept":{vocab:[["die Ausgangslage","وضعیت موجود"],["die Schutzziele","هدف‌های حفاظت"],["die Gefährdungen","خطرها"],["die Maßnahmen","اقدام‌ها"]],grammar:"ترتیب طرح را حفظ کن: Ausgangslage → Schutzziele → Gefährdungen → Maßnahmen → Ablauf → Kontrolle."},
+"write-festnahme":{vocab:[["frische Tat","جرم تازه"],["die Fluchtgefahr","خطر فرار"],["unbekannt","نامعلوم"],["festhalten","نگه داشتن"]],grammar:"festhalten جدا شدنی است: ich halte ihn fest."},
+"write-hausrecht":{vocab:[["das Hausrecht","حق صاحب ملک"],["den Zutritt verweigern","اجازه ورود ندادن"],["deeskalieren","کم‌کردن تنش"],["bei Gefahr","هنگام خطر"]],grammar:"Aufgrund des Hausrechts: aufgrund + Genitiv."}
+};
+const WRITING_STORIES=[
+"🌙 شیفت شب شروع شده؛ تو سرپرست شیفتی و تیم به تصمیم درست تو نگاه می‌کند.",
+"🏰 درِ ورودی آرام است، اما یک اتفاق کوچک می‌تواند کل شب را عوض کند.",
+"♛ مأموریت تو: هم آدم‌ها را امن نگه دار، هم جمله آلمانی‌ات را مثل حرفه‌ای‌ها بنویس.",
+"🔥 آژیر ذهنی روشن است؛ قهرمان داستان کسی است که آرام، قانونی و دقیق عمل می‌کند.",
+"🛡️ این فصل از داستان توست؛ هر جمله درست، یک سپر طلایی برای آزمون است."
+];
+function normalizeDe(x){return String(x||"").toLowerCase().replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/[^a-z0-9§ ]+/g," ").replace(/\s+/g," ").trim();}
+function writingBadge(){
+  const scores=Object.values((state.writing&&state.writing.scores)||{});
+  const passed=scores.filter(x=>x>=60).length, gold=scores.filter(x=>x>=90).length;
+  if(gold>=5)return "👑 استاد جمله‌های طلایی";
+  if(passed>=10)return "🥇 نگهبان طلایی";
+  if(passed>=5)return "🥈 نگهبان نقره‌ای";
+  if(passed>=1)return "🥉 اولین مأموریت انجام شد";
+  return "🌱 قهرمان در حال ساخته‌شدن";
+}
+function renderWritingHome(){
+  clearInterval(writingTimer);
+  const w=state.writing||{attempts:0,best:0};
+  $("#view").innerHTML=`
+  <section class="hero glass">
+    <div class="badge">✍️ Deutsch schreiben / تایپ آلمانی</div>
+    <h2>♛ مأموریت داستانی: آلمانی بنویس، یاد بگیر، برنده شو</h2>
+    <p>سؤال را فارسی و آلمانی می‌بینی. اول خودت جواب را آلمانی تایپ می‌کنی؛ جواب درست فقط بعد از تحویل، زیر سؤال می‌آید. بعد معنی فارسی، لغت‌ها و نکته گرامری را یاد می‌گیری.</p>
+    <div class="stats writing-stats">
+      <div class="stat glass"><strong>${w.attempts||0}</strong><span>تلاش نوشتن</span></div>
+      <div class="stat glass"><strong>${w.best||0}%</strong><span>بهترین نمره</span></div>
+      <div class="stat glass"><strong>${writingBadge()}</strong><span>نشان تو</span></div>
+    </div>
+    <div class="actions">
+      <button class="gold-btn big-btn" onclick="startWriting(false)">🎬 شروع مأموریت داستانی</button>
+      <button class="ghost-btn big-btn" onclick="startWriting(true)">👑 Boss: امتحان کتبی ۴ سؤال / ۶۰ دقیقه</button>
+    </div>
+  </section>
+  <section class="grid">${WRITING_TASKS.map((x,i)=>`
+    <article class="card mode-card"><div class="mode-icon">${i%3===0?"🌙":i%3===1?"🛡️":"♛"}</div>
+    <h3>${esc(x.titleFa)}</h3><p class="de" dir="ltr">${esc(x.titleDe)}</p>
+    <div class="small">بهترین نمره: ${((state.writing||{}).scores||{})[x.id]||0}%</div>
+    <button class="gold-btn big-btn" onclick="startWriting(false,${i})">شروع فصل ${i+1}</button></article>`).join("")}
+  </section>`;
+}
+function startWriting(exam=false,index=null){
+  const tasks=exam?shuffle(WRITING_TASKS).slice(0,4):[WRITING_TASKS[index??Math.floor(Math.random()*WRITING_TASKS.length)]];
+  writingSession={exam,tasks,index:0,results:[],left:exam?60*60:10*60,hint:false,choice:null,combo:0,submitted:false};
+  renderWritingTask();
+  clearInterval(writingTimer);
+  writingTimer=setInterval(()=>{if(!writingSession)return;writingSession.left--;const el=$("#writingTimer");if(el)el.textContent=formatTime(Math.max(0,writingSession.left));if(writingSession.left<=0){clearInterval(writingTimer);submitWriting(true);}},1000);
+}
+function renderWritingTask(){
+  const s=writingSession,task=s.tasks[s.index];
+  s.hint=false;s.choice=null;s.submitted=false;
+  const story=WRITING_STORIES[(s.index+task.id.length)%WRITING_STORIES.length];
+  const choices=shuffle([
+    {ok:true,text:"آرام، قانونی، فاصله و کمک و ثبت"},
+    {ok:false,text:"زور زیاد و دعوا برای نشان‌دادن قدرت"},
+    {ok:false,text:"هیچ کاری نکنم تا خودش تمام شود"}
+  ]);
+  s.choices=choices;
+  $("#view").innerHTML=`
+  <section class="panel glass writing-panel">
+    <div class="mode-head"><div><span class="badge">${s.exam?"👑 Boss Challenge":"🎬 فصل داستانی"} ${s.index+1} از ${s.tasks.length}</span>
+    <h2>${esc(task.titleFa)} · <span class="de" dir="ltr">${esc(task.titleDe)}</span></h2></div>
+    <div class="timer" id="writingTimer">${formatTime(s.left)}</div></div>
+    <div class="story-box"><b>${story}</b><br>🎯 هدف مأموریت: تصمیم درست بگیر، بعد توضیح آلمانی‌ات را بنویس. کمبو فعلی: <b>🔥 ${s.combo}</b> · نشان: <b>${writingBadge()}</b></div>
+    <h3>🇮🇷 سؤال امتحانی</h3><p class="question">${esc(task.scenarioFa)}</p>
+    <h3>🇩🇪 Prüfungsfrage</h3><p class="question de" dir="ltr">${esc(task.scenarioDe)}</p>
+    <h3>🎮 اول انتخاب داستانی تو چیست؟</h3>
+    <div class="options">${choices.map((c,i)=>`<button type="button" class="option-btn" onclick="chooseWriting(${i})">${esc(c.text)}</button>`).join("")}</div>
+    <div id="choiceFeedback"></div>
+    <label for="writingAnswer">✍️ حالا جواب را به آلمانی بنویس</label>
+    <textarea id="writingAnswer" class="de writing-answer" dir="ltr" lang="de" placeholder="Schreiben Sie Ihre Antwort auf Deutsch ..." oninput="updateWordCount()"></textarea>
+    <div class="writing-meta"><span id="wordCount">0 Wörter / ۰ کلمه</span><span>هدف: حداقل ۲۵ کلمه و ۳ جمله</span></div>
+    <div class="actions">
+      <button class="ghost-btn big-btn" onclick="showWritingHint()">💡 راهنمای کلمات کلیدی</button>
+      <button class="gold-btn big-btn" onclick="submitWriting()">📨 تحویل جواب و تصحیح</button>
+      <button class="ghost-btn big-btn" onclick="renderWritingHome()">فصل‌ها</button>
+    </div>
+    <div id="writingHint"></div>
+    <div id="writingCorrection"></div>
+  </section>`;
+  setTimeout(()=>$("#writingAnswer")?.focus(),50);
+}
+function chooseWriting(i){
+  const s=writingSession,c=s.choices[i];s.choice=c.ok;
+  if(c.ok)s.combo++;else s.combo=0;
+  $$(".option-btn").forEach((b,j)=>{b.disabled=true;if(s.choices[j].ok)b.classList.add("correct");if(j===i&&!c.ok)b.classList.add("wrong");});
+  $("#choiceFeedback").innerHTML=`<div class="feedback ${c.ok?"good":"bad"}"><h4>${c.ok?"🔥 انتخاب قهرمانانه! کمبو گرفتی.":"⚠️ این انتخاب داستان را خراب می‌کند."}</h4><p>${c.ok?"حالا همین تصمیم را با جمله آلمانی ثابت کن.":"در امنیت، آرامش و قانون قدرت واقعی است. حالا جواب درست را آلمانی بنویس و جبران کن."}</p></div>`;
+}
+function updateWordCount(){
+  const v=$("#writingAnswer").value.trim();const n=v?v.split(/\s+/).length:0;
+  $("#wordCount").textContent=`${n} Wörter / ${n} کلمه`;
+}
+function showWritingHint(){
+  const s=writingSession,task=s.tasks[s.index];s.hint=true;
+  $("#writingHint").innerHTML=`<div class="feedback"><h4>💡 کلمات کلیدی آلمانی</h4><div class="keywords" dir="ltr">${esc(task.keywords).split(",").map(k=>`<span>${esc(k.trim())}</span>`).join("")}</div><p class="small">استفاده از راهنما ۵ نمره کم می‌کند، ولی یادگیری مهم‌تر از نمره است.</p></div>`;
+}
+function writingHints(text,task){
+  const raw=text, n=normalizeDe(text), hints=[];
+  const rules=[
+    [/polizei anrufen/i,"در امتحان رسمی‌تر است: die Polizei alarmieren / informieren."],
+    [/abstand nehmen/i,"ترکیب درست: Abstand halten یا Abstand schaffen."],
+    [/ich dokumentieren/i,"فعل باید صرف شود: Ich dokumentiere den Vorfall."],
+    [/ich alarmieren/i,"فعل باید صرف شود: Ich alarmiere die Polizei."],
+    [/notwehr war/i,"دفاع مشروع برای حمله فعلی است: gegenwärtiger Angriff، نه حمله تمام‌شده."],
+    [/festnahme machen/i,"ترکیب درست: eine vorläufige Festnahme durchführen / den Täter festhalten."],
+    [/hausrecht ich habe/i,"ترتیب درست: Ich habe Hausrecht. یا Aufgrund des Hausrechts ..."],
+    [/kamera ist genug/i,"ترکیب طبیعی‌تر: Eine Kamera reicht nicht aus."],
+    [/feuerwehr anrufen/i,"رسمی‌تر: die Feuerwehr unter 112 alarmieren."],
+    [/ich bin sicherheit/i,"بگو: Ich bin Sicherheitskraft. یا Ich arbeite im Sicherheitsdienst."]
+  ];
+  rules.forEach(([re,msg])=>{if(re.test(raw))hints.push(msg);});
+  if(raw && !/^[A-ZÄÖÜ]/.test(raw.trim()))hints.push("جمله آلمانی را با حرف بزرگ شروع کن.");
+  if(raw && !/[.!?]\s*$/.test(raw.trim()))hints.push("آخر جواب نقطه بگذار.");
+  if(!n.includes("ich"))hints.push("در جواب امتحانی از Ich استفاده کن تا اقدام خودت روشن شود.");
+  return hints;
+}
+function evaluateWriting(text,task){
+  const n=" "+normalizeDe(text)+" ";
+  const stem=w=>w.replace(/(ern|en|er|es|e|t)$/,"");
+  const altOk=a=>{const words=normalizeDe(a).split(" ").filter(w=>w.length>2);return n.includes(normalizeDe(a))||words.every(w=>n.includes(stem(w)));};
+  const checks=task.required.map(([label,alts])=>({label,ok:alts.some(altOk)}));
+  const words=text.trim()?text.trim().split(/\s+/).length:0;
+  const sentences=(text.match(/[.!?]+/g)||[]).length;
+  let score=Math.round(checks.filter(x=>x.ok).length/checks.length*80);
+  if(words>=25)score+=10;else if(words>=15)score+=6;else if(words>=8)score+=3;
+  if(sentences>=3)score+=10;else if(sentences===2)score+=6;else if(sentences===1)score+=3;
+  if(writingSession.hint)score-=5;
+  if(writingSession.choice)score+=5;
+  return {checks,words,sentences,score:Math.max(0,Math.min(100,score))};
+}
+function submitWriting(timeout=false){
+  const s=writingSession;if(!s||s.submitted)return;s.submitted=true;
+  const task=s.tasks[s.index],text=$("#writingAnswer")?.value||"";
+  const ev=evaluateWriting(text,task),ok=ev.score>=60;
+  if(ok)s.combo++;else s.combo=0;
+  state.writing=state.writing||{attempts:0,best:0,last:0,scores:{}};
+  state.writing.attempts++;state.writing.last=ev.score;state.writing.best=Math.max(state.writing.best||0,ev.score);
+  state.writing.scores[task.id]=Math.max(state.writing.scores[task.id]||0,ev.score);
+  state.xp+=Math.round(ev.score/5)+(s.combo>=3?15:0);
+  record("writing",ok,{id:task.id,promptFa:task.scenarioFa,answerText:task.model},text.slice(0,240));
+  s.results.push({task,score:ev.score,text});
+  const learn=WRITING_LEARNING[task.id]||{vocab:[],grammar:""};
+  const praise=ev.score>=90?"👑 فوق‌العاده! این جواب بوی قبولی می‌دهد؛ هم قانون را گرفتی، هم جمله‌ات تمیز است.":
+    ev.score>=75?"🔥 آفرین قهرمان! بیشتر مأموریت را درست انجام دادی؛ فقط چند کلمه کلیدی را کامل کن.":
+    ev.score>=60?"🛡️ قبول شدی! داستان را نجات دادی؛ حالا جمله نمونه را بلند بخوان تا در مغزت قفل شود.":
+    ev.score>=40?"🌱 شروع خوبی است؛ اشتباه‌ها دشمن نیستند، نقشه راه‌اند. لغت‌ها را یاد بگیر و دوباره بنویس.":
+    "💪 اشکالی ندارد؛ هر قهرمان از فصل اول شروع می‌کند. جواب نمونه را تکه‌تکه بخوان و همین حالا دوباره تلاش کن.";
+  $("#writingCorrection").innerHTML=`
+  <div class="feedback ${ok?"good":"bad"} writing-correction">
+    <h3>${timeout?"⏱️ وقت تمام شد · ":""}تصحیح جواب تو: ${ev.score}% ${ok?"✅":"❌"}</h3>
+    <p><b>${praise}</b></p>
+    <div class="progress"><i style="width:${ev.score}%"></i></div>
+    <p>${ev.words} کلمه · ${ev.sentences} جمله · کمبو 🔥 ${s.combo} · نشان: ${writingBadge()}</p>
+    <h4>✅ کلمات/نکته‌های درست</h4>
+    <div class="keywords" dir="ltr">${ev.checks.filter(x=>x.ok).map(x=>`<span class="kw-ok">✓ ${esc(x.label)}</span>`).join("")||"<span>—</span>"}</div>
+    <h4>❌ کلمات/نکته‌های جاافتاده</h4>
+    <div class="keywords" dir="ltr">${ev.checks.filter(x=>!x.ok).map(x=>`<span class="kw-miss">✗ ${esc(x.label)}</span>`).join("")||"<span>هیچ‌کدام؛ کامل بود 🎉</span>"}</div>
+    ${writingHints(text,task).length?`<h4>✏️ اصلاح نگارش و گرامر</h4><ul>${writingHints(text,task).map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
+    <h4>🇩🇪 جواب درست نمونه</h4>
+    <div class="sentence de" dir="ltr">${esc(task.model)}</div>
+    <h4>🇮🇷 معنی فارسی جواب نمونه</h4><p>${esc(task.modelFa)}</p>
+    <h4>📚 لغت‌های طلایی این فصل</h4>
+    <div class="vocab-grid">${learn.vocab.map(v=>`<div class="vocab"><b class="de" dir="ltr">${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join("")}</div>
+    <h4>🧩 نکته گرامری</h4><p>${esc(learn.grammar)}</p>
+    <div class="actions">
+      ${s.index+1<s.tasks.length?`<button class="gold-btn big-btn" onclick="nextWriting()">فصل بعدی داستان →</button>`:
+        s.exam?`<button class="gold-btn big-btn" onclick="finishWritingExam()">🏆 نتیجه Boss Challenge</button>`:
+        `<button class="gold-btn big-btn" onclick="startWriting(false)">🎲 مأموریت تازه</button>`}
+      <button class="ghost-btn big-btn" onclick="startWriting(false,${WRITING_TASKS.indexOf(task)})">↺ دوباره همین فصل</button>
+      <button class="ghost-btn big-btn" onclick="renderWritingHome()">همه فصل‌ها</button>
+    </div>
+  </div>`;
+  $("#writingCorrection").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function nextWriting(){writingSession.index++;renderWritingTask();}
+function finishWritingExam(){
+  clearInterval(writingTimer);
+  const s=writingSession,avg=Math.round(s.results.reduce((a,x)=>a+x.score,0)/Math.max(1,s.results.length));
+  if(avg>=80)state.xp+=100;else if(avg>=60)state.xp+=50;saveState();
+  $("#view").innerHTML=`<section class="hero glass center">
+    <div class="badge">👑 Boss Challenge</div><h2>${avg}%</h2>
+    <p>${avg>=80?"👑 Boss شکست خورد! این سطح، سطح قبولی قدرتمند است.":avg>=60?"🛡️ امتحان کتبی را رد کردی؛ حالا اشتباه‌ها را تکرار کن تا طلایی شوی.":"🌱 Boss هنوز زنده است، ولی تو راهش را یاد گرفتی. فصل‌ها را تمرین کن و برگرد."}</p>
+    <div class="progress"><i style="width:${avg}%"></i></div>
+    <div class="list">${s.results.map(r=>`<article class="mistake"><b>${esc(r.task.titleFa)}</b> · ${r.score}%<div class="sentence de" dir="ltr">${esc(r.task.model)}</div><p>${esc(r.task.modelFa)}</p></article>`).join("")}</div>
+    <div class="actions center-actions"><button class="gold-btn big-btn" onclick="startWriting(true)">دوباره Boss</button>
+    <button class="ghost-btn big-btn" onclick="renderWritingHome()">فصل‌های داستانی</button>
+    <button class="ghost-btn big-btn" onclick="go('dashboard')">♛ داشبورد</button></div></section>`;
 }
 
 /* ---------- Language / reset / init ---------- */

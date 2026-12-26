@@ -44,3 +44,8 @@ No login. Progress, XP, streak, mistakes and flashcard repetition are stored loc
 
 **Iman Rashidi IHK Fachkraft Trainer**  
 **Schutz & Sicherheit Academy — Deutsch / فارسی**
+
+## Deutsch schreiben / تایپ آلمانی
+
+Story-based German writing missions: the exam question is shown in Persian and German, the learner first types the answer in German, and only after submitting sees the correction below the question — score, correct/missing keywords, spelling/grammar hints, model German answer, Persian meaning, key vocabulary with Persian meanings and a grammar note. Keywords are hidden behind an optional hint button. Includes 14 writing chapters, XP, combo, badges and a 4-question / 60-minute written-exam Boss Challenge. Attempts and best scores are saved in localStorage.
+
