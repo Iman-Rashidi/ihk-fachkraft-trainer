@@ -366,3 +366,10 @@ html[dir="rtl"] .quiz-panel .option-btn{padding:18px 18px 18px 54px}
   .quiz-panel .option-btn{min-height:82px}
   .question-progress-label{font-size:21px}
 }
+
+/* PWA install help */
+.install-help{margin:12px 18px 0;padding:16px 20px;border:1px solid var(--gold);border-radius:var(--radius);background:linear-gradient(180deg,#241c0d,#141007);box-shadow:var(--shadow);font-size:19px}
+.install-help h3{margin:0 0 8px;color:var(--gold2)}
+.install-help p{margin:6px 0}
+#installBtn:disabled{opacity:.75;cursor:default}
+@media (max-width:640px){.install-help{margin:10px 10px 0;padding:14px 16px}}

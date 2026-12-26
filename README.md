@@ -110,3 +110,9 @@ Structure follows the official IHK examination for **Fachkraft für Schutz und S
 - In the app: **📐 IHK-Standard / استاندارد IHK** page with Teil 1/Teil 2 tables, grade key, pass rules and a result calculator (prefilled with the best stored mock per area). Mock exams show points /100, grade, weight and weighted share; best mock per area is saved in `localStorage`. All practice questions are original, in the same style, not copied past papers.
 
 - Quiz-UX: Jede Frage einzeln und vertikal (Fortschritt „Frage 1/3“), großes Merkbild zur Geschichte, Frage und Antworten Persisch + Deutsch, sofort grün/rot nach dem Antippen, richtige Antwort mit kurzer Erklärung Persisch + Deutsch und Knopf „Nächste Frage“. Gilt für Wissenschecks, Story/Tägliche 10/Bereichs-Quiz, Modul-Abschlussprüfung, Wortschatz-Quiz, Grammatik und Satzbau. Die zeitbegrenzte schriftliche Prüfung bleibt unverändert.
+
+## نصب به‌صورت اپلیکیشن (PWA) / Als App installieren
+
+- **فارسی:** لینک را در Chrome اندروید باز کن، دکمه **«📲 نصب اپ»** بالای صفحه را بزن؛ اگر پنجره نصب نیامد: سه‌نقطه ⋮ ← «افزودن به صفحه اصلی» / «نصب برنامه» ← نصب. آیکون طلایی **IHK Trainer** روی گوشی می‌آید و برنامه بدون اینترنت هم کار می‌کند.
+- **Deutsch:** Link in Android Chrome öffnen und oben **„📲 App installieren“** tippen; sonst ⋮ Menü → „App installieren“ / „Zum Startbildschirm hinzufügen“. Die App läuft danach eigenständig und offline.
+- Dateien: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` (alle im Repository-Root hochladen).

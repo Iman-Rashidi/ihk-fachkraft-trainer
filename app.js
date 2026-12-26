@@ -3337,3 +3337,69 @@ function nextSpelling(){
   renderSpelling();
 }
 
+
+/* ---------- PWA: installable app + offline ---------- */
+let deferredInstallPrompt = null;
+function isStandaloneApp(){
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+function updateInstallUi(){
+  const btn = $("#installBtn"), help = $("#installHelp");
+  if(!btn) return;
+  if(isStandaloneApp()){
+    btn.textContent = lang === "fa" ? "✅ اپ نصب شده" : "✅ App installiert";
+    btn.disabled = true;
+    if(help) help.hidden = true;
+    return;
+  }
+  btn.disabled = false;
+  btn.textContent = lang === "fa" ? "📲 نصب اپ" : "📲 App installieren";
+  if(help && !help.hidden) help.innerHTML = installHelpHtml();
+}
+function installHelpHtml(){
+  return lang === "fa"
+    ? `<h3>📲 نصب روی گوشی اندروید</h3>
+       <p>۱) در Chrome روی سه‌نقطه ⋮ بالا بزن.</p>
+       <p>۲) گزینه <b>«افزودن به صفحه اصلی» / Add to Home screen</b> یا <b>«نصب برنامه» / Install app</b> را انتخاب کن.</p>
+       <p>۳) «نصب» را بزن؛ آیکون طلایی <b>IHK Trainer</b> روی صفحه گوشی می‌آید و بدون اینترنت هم باز می‌شود.</p>
+       <p dir="ltr">Android Chrome: ⋮ Menü → „App installieren“ oder „Zum Startbildschirm hinzufügen“ → Installieren.</p>`
+    : `<h3>📲 Auf Android installieren</h3>
+       <p>1) In Chrome oben auf die drei Punkte ⋮ tippen.</p>
+       <p>2) <b>„App installieren“</b> oder <b>„Zum Startbildschirm hinzufügen“</b> wählen.</p>
+       <p>3) „Installieren“ tippen; das goldene Symbol <b>IHK Trainer</b> erscheint auf dem Handy und funktioniert auch offline.</p>
+       <p>نصب روی گوشی: سه‌نقطه Chrome ← افزودن به صفحه اصلی / نصب برنامه ← نصب.</p>`;
+}
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  updateInstallUi();
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  updateInstallUi();
+});
+(function initInstall(){
+  const btn = $("#installBtn"), help = $("#installHelp");
+  if(btn) btn.addEventListener("click", async () => {
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch(e) {}
+      deferredInstallPrompt = null;
+      updateInstallUi();
+      return;
+    }
+    if(help){
+      help.innerHTML = installHelpHtml();
+      help.hidden = !help.hidden;
+      if(!help.hidden) help.scrollIntoView({behavior:"smooth", block:"nearest"});
+    }
+  });
+  const langBtn = $("#langToggle");
+  if(langBtn) langBtn.addEventListener("click", () => setTimeout(updateInstallUi, 0));
+  updateInstallUi();
+})();
+if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
