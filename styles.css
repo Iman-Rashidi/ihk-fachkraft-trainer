@@ -309,3 +309,15 @@ html[dir="ltr"] .option-fa{text-align:right}
 .hotspot.active{background:radial-gradient(circle at 30% 25%,#ffffff,var(--good) 58%,#137a43);color:#fff}
 .hotspot-card{margin:16px auto;max-width:760px;border-color:var(--gold2)}
 @media(max-width:640px){.hotspot{width:46px;height:46px;font-size:19px}}
+
+/* Voice teaching bar: Persian / German speechSynthesis */
+.voice-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0;padding:14px 16px;
+  border:1px solid var(--gold);border-radius:20px;
+  background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(0,0,0,.36));
+  box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12)}
+.voice-title{font-weight:900;color:#fff3c4;font-size:19px}
+.voice-btn{min-height:54px;padding:11px 20px;font-size:19px;font-weight:900}
+.voice-status{flex:1 1 100%;color:var(--gold2);font-weight:800;min-height:1.4em}
+.voice-note{flex:1 1 100%;color:var(--muted)}
+.flashcard .voice-bar{width:100%;justify-content:center}
+@media(max-width:640px){.voice-bar{gap:9px;padding:12px}.voice-btn{flex:1 1 42%;font-size:18px;padding:11px 10px}.voice-title{flex:1 1 100%;text-align:center}}

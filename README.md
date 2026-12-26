@@ -15,7 +15,7 @@ Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for 
 - **German Sentence Builder** — build ready-made German exam sentences
 - **Sicherheitskonzept Builder** — Ausgangslage → Schutzziele → Gefährdungen → Maßnahmen → Ablauf → Kontrolle
 - **Kundengespräch** — professional answers to customer objections
-- **Timed Exam Simulator** — 20 multiple-choice questions in 15 minutes plus a clearly labelled timed written exam (**امتحان کتبی زمان‌دار / Schriftliche Prüfung**): 4 bilingual story questions, German written answers, 60-minute countdown, submit all, then correction and model answers
+- **Timed Exam Simulator** — full mock exam per Prüfungsbereich with official time, scored out of 100 points with IHK grade and weighted share, plus a timed written exam (**امتحان کتبی زمان‌دار / Schriftliche Prüfung**). The 20 multiple-choice questions in 15 minutes are learning training only: the real IHK written exam uses **ungebundene schriftliche Aufgaben** (open written tasks, free German answers), not multiple choice
 - **Time-based preparation dashboard** — countdown to registration deadline 1 February 2027 and written exam 27–28 April 2027, dated study phases, today's mission and recommended session length, weekly plan, timed-practice progression (untimed → 10 min/chapter → 60-min written exam → full section timing 60/90/90/60/30) and readiness % per Prüfungsbereich
 - **Daily 10**, mistake notebook, XP, level and streak
 - First aid 5W, fire procedure, situational behaviour and WiSo basics
@@ -85,3 +85,24 @@ Based on Dunlosky et al. (2013): retrieval practice and distributed practice hav
 - **Zeitplan / برنامه زمان‌بندی:** dated plan from now to registration deadline 1 February 2027 and written exam 27–28 April 2027, weekly timetable with each of the 5 sections on its own day (Mon situation, Tue law, Wed concept, Thu WiSo, Fri customer, Sat mock exam, Sun light review), daily session minutes and session breakdown, dated milestones and mock-exam dates (3/10/17/24 April 2027), oral Kundengespräch preparation after the written exam (May–June/July 2027, exact date from IHK invitation). Milestone checkboxes are saved in `localStorage`, today and the current phase are highlighted, and the full schedule plus milestones can be exported as an `.ics` calendar file with reminders.
 - **Progress 0–100%:** first-use start date and daily readiness snapshots are stored in `localStorage`; line chart from 0% on day 1 to 100% with a dashed target line to 27 April 2027, per-section progress bars, and 25/50/75/100% milestones. Overall readiness is weighted by exam-section weight from completed steps and written-task scores.
 - **IWCF-style sequential course:** the five Fachkraft sections are modules in order. Every lesson is five slides — DE+FA explanation, visual/diagram slide with clickable gold hotspots that reveal keyword cards (German word, Persian meaning, exam sentence), key flashcard, practice, and a knowledge check (pass 2/3) that unlocks the next lesson. Each module ends with a timed 10-question final exam (pass 70%); passing unlocks the next module, failing keeps it locked and routes to weakness repair. Existing progress in a module is grandfathered so nothing already earned is re-locked.
+- **Sprachlehre / آموزش صوتی:** voice teaching with the browser's built-in `speechSynthesis` (no external service). Every lesson slide, definition, flashcard, vocabulary item and grammar lesson has 🔊 فارسی and 🔊 Deutsch buttons: Persian explanation with an `fa-IR` voice when available, German text with a `de-DE` voice, plus pause/resume, stop and slow/normal speed (saved in `localStorage`). If the device has no Persian voice, the app says so plainly, the Persian text stays readable and the German voice still works.
+
+
+## IHK-Standard / استاندارد رسمی IHK
+
+Structure follows the official IHK examination for **Fachkraft für Schutz und Sicherheit** (Ausbildungsordnung / IHK Prüfungsordnung):
+
+| Teil | Prüfungsbereich | Form / Zeit | Gewichtung |
+|---|---|---|---|
+| Teil 1 (40%) | Situationsgerechtes Verhalten und Handeln | schriftlich, 60 Min. | 20% |
+| Teil 1 (40%) | Anwendung von Rechtsgrundlagen für Sicherheitsdienste | schriftlich, 90 Min. | 20% |
+| Teil 2 (60%) | Konzepte für Schutz und Sicherheit | schriftlich, 90 Min. | 30% |
+| Teil 2 (60%) | Wirtschafts- und Sozialkunde | schriftlich, 60 Min. | 10% |
+| Teil 2 (60%) | Sicherheitsorientiertes Kundengespräch | mündlich, max. 30 Min. | 20% |
+
+- Written areas are **ungebundene schriftliche Aufgaben** — open written tasks with free German answers, **not multiple choice**. Multiple-choice questions in this app are training only.
+- Each Prüfungsbereich is scored out of **100 points**; the overall result is the weighted total.
+- **Notenschlüssel:** 92–100 = 1 (sehr gut), 81–91 = 2 (gut), 67–80 = 3 (befriedigend), 50–66 = 4 (ausreichend), 30–49 = 5 (mangelhaft), 0–29 = 6 (ungenügend).
+- **Bestehensregeln:** overall result at least ausreichend (≥50), Teil 2 at least ausreichend (≥50), Konzepte für Schutz und Sicherheit at least ausreichend (≥50), and no Teil 2 area ungenügend (<30).
+- **Mündliche Ergänzungsprüfung:** if only one Teil 2 area is weak and a supplementary oral exam could still lead to passing, the IHK may invite the candidate; it is not guaranteed.
+- In the app: **📐 IHK-Standard / استاندارد IHK** page with Teil 1/Teil 2 tables, grade key, pass rules and a result calculator (prefilled with the best stored mock per area). Mock exams show points /100, grade, weight and weighted share; best mock per area is saved in `localStorage`. All practice questions are original, in the same style, not copied past papers.

@@ -351,12 +351,24 @@ const WRITING_TASKS = [
 
 ];
 /* Official IHK Prüfungsbereiche: original practice tasks in the same style, not copied past papers */
+/* Official IHK structure (Ausbildungsordnung Fachkraft für Schutz und Sicherheit):
+   Teil 1 = 40% (Situation 60/20 + Recht 90/20), Teil 2 = 60% (Konzept 90/30 + WiSo 60/10 + Kundengespräch max. 30/20).
+   Written areas are ungebundene schriftliche Aufgaben (free written answers), not multiple choice.
+   Each Prüfungsbereich is scored out of 100 points. */
 const EXAM_AREAS=[
-{id:"situation",fa:"رفتار موقعیتی و اقدام درست",de:"Situationsgerechtes Verhalten und Handeln",minutes:60,weight:20},
-{id:"recht",fa:"کاربرد مبانی حقوقی",de:"Anwendung von Rechtsgrundlagen für Sicherheitsdienste",minutes:90,weight:20},
-{id:"konzept",fa:"طرح‌های حفاظت و امنیت",de:"Konzepte für Schutz und Sicherheit",minutes:90,weight:30},
-{id:"wiso",fa:"اقتصاد و اجتماعی",de:"Wirtschafts- und Sozialkunde",minutes:60,weight:10},
-{id:"kunde",fa:"گفت‌وگوی مشتری",de:"Sicherheitsorientiertes Kundengespräch",minutes:30,weight:20}
+{id:"situation",teil:1,form:"schriftlich",fa:"رفتار موقعیتی و اقدام درست",de:"Situationsgerechtes Verhalten und Handeln",minutes:60,weight:20},
+{id:"recht",teil:1,form:"schriftlich",fa:"کاربرد مبانی حقوقی",de:"Anwendung von Rechtsgrundlagen für Sicherheitsdienste",minutes:90,weight:20},
+{id:"konzept",teil:2,form:"schriftlich",fa:"طرح‌های حفاظت و امنیت",de:"Konzepte für Schutz und Sicherheit",minutes:90,weight:30},
+{id:"wiso",teil:2,form:"schriftlich",fa:"اقتصاد و اجتماعی",de:"Wirtschafts- und Sozialkunde",minutes:60,weight:10},
+{id:"kunde",teil:2,form:"mündlich",fa:"گفت‌وگوی مشتری",de:"Sicherheitsorientiertes Kundengespräch",minutes:30,weight:20}
+];
+const IHK_GRADE_KEY=[
+{min:92,max:100,grade:1,de:"sehr gut",fa:"خیلی خوب"},
+{min:81,max:91,grade:2,de:"gut",fa:"خوب"},
+{min:67,max:80,grade:3,de:"befriedigend",fa:"رضایت‌بخش"},
+{min:50,max:66,grade:4,de:"ausreichend",fa:"کافی / قبولی"},
+{min:30,max:49,grade:5,de:"mangelhaft",fa:"ناقص"},
+{min:0,max:29,grade:6,de:"ungenügend",fa:"ناکافی"}
 ];
 const WRITING_AREA_BY_ID={"write-notwehr":"recht","write-hausfriedensbruch":"recht","write-raub":"recht","write-feuer":"situation","write-erste-hilfe":"situation","write-tasche":"situation","write-durchsuchung":"recht","write-kind":"recht","write-besitzwehr":"recht","write-notstand":"recht","write-kunde":"kunde","write-konzept":"konzept","write-festnahme":"recht","write-hausrecht":"recht"};
 WRITING_TASKS.forEach(t=>{t.area=t.area||WRITING_AREA_BY_ID[t.id]||"situation";const a=EXAM_AREAS.find(x=>x.id===t.area);t.areaFa=a?a.fa:"";t.areaDe=a?a.de:"";t.examMinutes=a?a.minutes:0;t.examWeight=a?a.weight:0;});

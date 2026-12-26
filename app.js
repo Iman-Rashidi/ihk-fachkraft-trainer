@@ -7,14 +7,14 @@ const sample = (arr,n,excludeId) => shuffle(arr.filter(x=>x.id!==excludeId)).sli
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 const I18N = {
-  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",spelling:"املای کلمات مهم",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",sections:"۵ بخش امتحان",schedule:"برنامه زمان‌بندی",
+  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",spelling:"املای کلمات مهم",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",sections:"۵ بخش امتحان",ihk:"استاندارد IHK",schedule:"برنامه زمان‌بندی",
   start:"شروع",next:"بعدی",back:"بازگشت",correct:"درست است",wrong:"اشتباه شد",answer:"پاسخ",explain:"توضیح",keywords:"کلمات کلیدی آلمانی",score:"امتیاز",progress:"پیشرفت",reset:"پیشرفت پاک شود؟",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"یادگیری داستانی و قدرتمند برای آزمون Fachkraft für Schutz und Sicherheit؛ جرم را پیدا کن، قانون را تشخیص بده، جمله آلمانی امتحان را بساز و هر روز قوی‌تر شو.",
   level:"سطح",xp:"XP",streak:"روز پیاپی",accuracy:"دقت",answered:"پاسخ داده‌شده",mastered:"کارت مسلط",mistakeCount:"اشتباه ثبت‌شده",
   choose:"گزینه درست را انتخاب کن",finished:"تمام شد",again:"دوباره تمرین کن",show:"نمایش پاسخ",known:"بلدم",hard:"سخت بود",unknown:"بلد نیستم",
   copy:"کپی متن آلمانی",check:"بررسی کن",build:"ساختن متن",time:"زمان",question:"سؤال",of:"از"},
-  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",spelling:"Rechtschreibung",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",sections:"5 Prüfungsbereiche",schedule:"Zeitplan",
+  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",spelling:"Rechtschreibung",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",sections:"5 Prüfungsbereiche",ihk:"IHK-Standard",schedule:"Zeitplan",
   start:"Start",next:"Weiter",back:"Zurück",correct:"Richtig",wrong:"Nicht richtig",answer:"Antwort",explain:"Erklärung",keywords:"Deutsche Schlüsselwörter",score:"Punkte",progress:"Fortschritt",reset:"Fortschritt löschen?",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"Starkes, storybasiertes Training für die IHK-Prüfung Fachkraft für Schutz und Sicherheit: Straftaten erkennen, Rechtsgrundlagen anwenden und prüfungssichere deutsche Sätze formulieren.",
@@ -24,7 +24,7 @@ const I18N = {
 };
 
 const MODES = [
-  ["dashboard","♛"],["sections","🏛️"],["schedule","🗓️"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
+  ["dashboard","♛"],["sections","🏛️"],["ihk","📐"],["schedule","🗓️"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
   ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["spelling","✏️"],["definitions","📖"],["muster","📝"],["mistakes","📓"]
 ];
 
@@ -38,12 +38,12 @@ let writingSession = null;
 let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{}};}
+function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{}};}
 function loadState(){
   try{const loaded=JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}");const merged={...defaultState(),...loaded};
     merged.categories=loaded.categories||{};merged.history=Array.isArray(loaded.history)?loaded.history:[];
     merged.planChecks=loaded.planChecks||{};merged.reminder={...defaultState().reminder,...(loaded.reminder||{})};
-    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};return merged;}
+    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};return merged;}
   catch(e){return defaultState();}
 }
 function saveState(){state.lang=lang;if(typeof recordProgressSnapshot==="function")recordProgressSnapshot();localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
@@ -137,14 +137,129 @@ function calibrationText(conf,ok){
            :(lang==="fa"?"🌱 شک داشتی و اشتباه شد؛ همین سؤال امروز دوباره برمی‌گردد.":"🌱 Unsicher und falsch: Diese Frage kommt heute wieder.");
 }
 
+
+/* ---------- Voice teaching: browser speechSynthesis, Persian + German, no external service ---------- */
+const voiceTexts={}; let voiceSeq=0, voiceSpeaking=false, voicePaused=false;
+function voiceClean(text,code){
+  let x=String(text||"").replace(/<[^>]*>/g," ")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}️♛🇮🇷🇩🇪]/gu," ")
+    .replace(/→/g, code==="fa"?"، بعد ":" , dann ")
+    .replace(/§\s*/g, code==="fa"?"ماده ":"Paragraph ")
+    .replace(/\s+/g," ").trim();
+  return x;
+}
+function voiceChunks(text){
+  const parts=text.match(/[^.!؟?؛;\n]+[.!؟?؛;]?/g)||[text]; const out=[]; let cur="";
+  parts.forEach(part=>{ part=part.trim(); if(!part)return;
+    if((cur+" "+part).length>170&&cur){out.push(cur);cur=part;} else cur=(cur+" "+part).trim();
+    while(cur.length>220){out.push(cur.slice(0,220));cur=cur.slice(220);}
+  });
+  if(cur)out.push(cur);
+  return out.filter(Boolean);
+}
+function voicePick(code){
+  if(!("speechSynthesis" in window))return null;
+  const vs=window.speechSynthesis.getVoices()||[];
+  const want=code==="fa"?["fa-ir","fa"]:["de-de","de"];
+  for(const w of want){const v=vs.find(v=>(v.lang||"").toLowerCase().replace("_","-")===w);if(v)return v;}
+  return vs.find(v=>(v.lang||"").toLowerCase().startsWith(code))||null;
+}
+function voiceRateValue(){return (state.voice&&state.voice.rate)==="normal"?0.95:0.72;}
+function voiceStatus(msg){
+  $$(".voice-status").forEach(el=>{el.textContent=msg;});
+}
+function voiceNoteText(){
+  if(!("speechSynthesis" in window))
+    return lang==="fa"?"⚠️ این مرورگر صدا ندارد؛ متن را می‌خوانی.":"⚠️ Dieser Browser hat keine Sprachausgabe; bitte den Text lesen.";
+  const vs=window.speechSynthesis.getVoices()||[];
+  if(vs.length&&!voicePick("fa"))
+    return lang==="fa"?"ℹ️ صدای فارسی روی این دستگاه پیدا نشد؛ متن فارسی را می‌خوانی و صدای آلمانی کار می‌کند. در تنظیمات گوشی می‌توانی صدای فارسی را اضافه کنی."
+                      :"ℹ️ Keine persische Stimme auf diesem Gerät; persischen Text lesen, deutsche Stimme funktioniert. Persische Stimme kann in den Handy-Einstellungen hinzugefügt werden.";
+  return lang==="fa"?"🔊 آموزش صوتی: فارسی یا آلمانی را بزن؛ آرام برای یادگیری بهتر است.":"🔊 Sprachlehre: Persisch oder Deutsch antippen; langsam ist besser zum Lernen.";
+}
+function refreshVoiceNotes(){ $$(".voice-note").forEach(el=>{el.textContent=voiceNoteText();}); }
+if("speechSynthesis" in window && window.speechSynthesis.addEventListener)
+  window.speechSynthesis.addEventListener("voiceschanged",refreshVoiceNotes);
+function speakVoice(id,code){
+  const entry=voiceTexts[id]; if(!entry)return;
+  if(!("speechSynthesis" in window)){voiceStatus(voiceNoteText());return;}
+  const text=voiceClean(code==="fa"?entry.fa:entry.de,code);
+  if(!text){voiceStatus(lang==="fa"?"متنی برای خواندن نیست.":"Kein Text zum Vorlesen.");return;}
+  const voice=voicePick(code);
+  if(code==="fa"&&!voice&&(window.speechSynthesis.getVoices()||[]).length){
+    voiceStatus(voiceNoteText()); refreshVoiceNotes(); return;
+  }
+  window.speechSynthesis.cancel(); voicePaused=false; voiceSpeaking=true;
+  const chunks=voiceChunks(text);
+  chunks.forEach((chunk,i)=>{
+    const u=new SpeechSynthesisUtterance(chunk);
+    u.lang=code==="fa"?"fa-IR":"de-DE"; if(voice)u.voice=voice;
+    u.rate=voiceRateValue(); u.pitch=1;
+    if(i===chunks.length-1)u.onend=()=>{voiceSpeaking=false;voicePaused=false;
+      voiceStatus(lang==="fa"?"✅ خواندن تمام شد.":"✅ Vorlesen fertig.");};
+    u.onerror=()=>{voiceSpeaking=false;};
+    window.speechSynthesis.speak(u);
+  });
+  voiceStatus(code==="fa"?"🔊 دارد فارسی توضیح می‌دهد…":"🔊 Deutsche Erklärung läuft…");
+}
+function pauseVoice(){
+  if(!("speechSynthesis" in window))return;
+  if(window.speechSynthesis.speaking&&!window.speechSynthesis.paused){
+    window.speechSynthesis.pause();voicePaused=true;
+    voiceStatus(lang==="fa"?"⏸️ صدا متوقف شد؛ دوباره بزن تا ادامه بدهد.":"⏸️ Pausiert; noch einmal tippen zum Weiterhören.");
+  }else if(window.speechSynthesis.paused){
+    window.speechSynthesis.resume();voicePaused=false;
+    voiceStatus(lang==="fa"?"▶️ ادامه می‌دهد…":"▶️ Weiter geht es…");
+  }
+}
+function stopVoice(){
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  voiceSpeaking=false;voicePaused=false;
+  voiceStatus(lang==="fa"?"⏹️ صدا قطع شد.":"⏹️ Stimme gestoppt.");
+}
+function toggleVoiceRate(){
+  state.voice=state.voice||{rate:"slow"};
+  state.voice.rate=state.voice.rate==="normal"?"slow":"normal"; saveState();
+  $$(".voice-rate-btn").forEach(b=>{b.innerHTML=voiceRateLabel();});
+  voiceStatus(state.voice.rate==="normal"
+    ?(lang==="fa"?"🐇 سرعت معمولی شد؛ دوباره دکمه صدا را بزن.":"🐇 Normale Geschwindigkeit; Stimme erneut antippen.")
+    :(lang==="fa"?"🐢 سرعت آرام شد؛ دوباره دکمه صدا را بزن.":"🐢 Langsame Geschwindigkeit; Stimme erneut antippen."));
+}
+function voiceRateLabel(){
+  return (state.voice&&state.voice.rate)==="normal"
+    ?"🐇 "+(lang==="fa"?"معمولی":"Normal")+" · <span class=\"de\" dir=\"ltr\">Tempo</span>"
+    :"🐢 "+(lang==="fa"?"آرام":"Langsam")+" · <span class=\"de\" dir=\"ltr\">Tempo</span>";
+}
+function voiceBar(faText,deText){
+  const id="v"+(++voiceSeq);
+  voiceTexts[id]={fa:faText||"",de:deText||""};
+  return `<div class="voice-bar" role="group" aria-label="${lang==="fa"?"آموزش صوتی":"Sprachlehre"}">
+    <span class="voice-title">🎧 ${lang==="fa"?"آموزش صوتی":"Sprachlehre"}</span>
+    <button type="button" class="gold-btn voice-btn" data-voice="${id}" data-voice-lang="fa">🔊 فارسی</button>
+    <button type="button" class="gold-btn voice-btn" data-voice="${id}" data-voice-lang="de">🔊 <span class="de" dir="ltr">Deutsch</span></button>
+    <button type="button" class="ghost-btn voice-btn" data-voice-pause="1">⏸️ ${lang==="fa"?"توقف / ادامه":"Pause / Weiter"}</button>
+    <button type="button" class="ghost-btn voice-btn" data-voice-stop="1">⏹️ ${lang==="fa"?"قطع":"Stopp"}</button>
+    <button type="button" class="ghost-btn voice-btn voice-rate-btn" data-voice-rate="1">${voiceRateLabel()}</button>
+    <span class="voice-status small" aria-live="polite"></span>
+    <span class="voice-note small">${esc(voiceNoteText())}</span>
+  </div>`;
+}
+document.addEventListener("click",e=>{
+  const speakBtn=e.target.closest("[data-voice]");
+  if(speakBtn){speakVoice(speakBtn.dataset.voice,speakBtn.dataset.voiceLang);return;}
+  if(e.target.closest("[data-voice-pause]")){pauseVoice();return;}
+  if(e.target.closest("[data-voice-stop]")){stopVoice();return;}
+  if(e.target.closest("[data-voice-rate]")){toggleVoiceRate();}
+});
+
 function renderNav(){
   $("#mainNav").innerHTML = MODES.map(([id,icon])=>`<button type="button" data-mode="${id}" class="${id===currentMode?"active":""}">${icon} ${esc(t(id))}</button>`).join("");
   $$("#mainNav button").forEach(b=>b.onclick=()=>go(b.dataset.mode));
 }
 function go(mode){
-  currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer);
+  currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer); stopVoice();
   renderNav();
-  const views={dashboard:renderDashboard,sections:renderSections,schedule:renderSchedule,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
+  const views={dashboard:renderDashboard,sections:renderSections,ihk:renderIhkStandard,schedule:renderSchedule,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),cards:renderCards,sentence:renderSentence,konzept:renderKonzept,
     kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,spelling:renderSpellingHome,definitions:renderDefinitionsHome,muster:renderMusterHome,mistakes:renderMistakes};
@@ -154,8 +269,8 @@ function go(mode){
 
 function dashboardCards(){
   const desc={
-    fa:{sections:"پنج بخش امتحان جدا جدا، مرحله‌به‌مرحله: آموزش، شکل، کارت، تمرین و مینی‌امتحان؛ قبولی مرحله بعد را باز می‌کند.",schedule:"برنامه تاریخ‌دار تا ثبت‌نام و امتحان، جدول هفتگی هر بخش در روز جدا، موعدها و امتحان‌های آزمایشی.",daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",spelling:"معنی فارسی را ببین، کلمه آلمانی را دقیق بنویس؛ اشتباه حرف‌به‌حرف نشان داده می‌شود و تا درست ننویسی تکرار می‌کنی.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح.",definitions:"همه تعریف‌ها: ۵۶ جرم StGB، ۱۳ ماده BGB، دلیل‌های موجه، تخلف‌های اداری و مفاهیم عمومی، با داستان و جمله امتحانی."},
-    de:{sections:"Fünf Prüfungsbereiche getrennt, Schritt für Schritt: Erklärung, Bild, Karte, Übung und Mini-Prüfung; Bestehen schaltet den nächsten Schritt frei.",schedule:"Datierter Plan bis Anmeldung und Prüfung, Wochenplan mit getrennten Tagen pro Bereich, Meilensteine und Probeprüfungen.",daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",spelling:"Persische Bedeutung sehen, deutsches Wort exakt schreiben; Fehler werden Buchstabe für Buchstabe gezeigt und bis zur richtigen Schreibweise wiederholt.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur.",definitions:"Alle Definitionen: 56 Straftaten StGB, 13 BGB-Regeln, Rechtfertigungsgründe, Ordnungswidrigkeiten und allgemeine Begriffe, mit Geschichte und Prüfungssatz."}
+    fa:{ihk:"استاندارد رسمی IHK: بخش اول ۴۰٪، بخش دوم ۶۰٪، هر حوزه از ۱۰۰ نمره، جدول نمره و قانون قبولی و ماشین‌حساب نتیجه.",sections:"پنج بخش امتحان جدا جدا، مرحله‌به‌مرحله: آموزش، شکل، کارت، تمرین و مینی‌امتحان؛ قبولی مرحله بعد را باز می‌کند.",schedule:"برنامه تاریخ‌دار تا ثبت‌نام و امتحان، جدول هفتگی هر بخش در روز جدا، موعدها و امتحان‌های آزمایشی.",daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",spelling:"معنی فارسی را ببین، کلمه آلمانی را دقیق بنویس؛ اشتباه حرف‌به‌حرف نشان داده می‌شود و تا درست ننویسی تکرار می‌کنی.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح.",definitions:"همه تعریف‌ها: ۵۶ جرم StGB، ۱۳ ماده BGB، دلیل‌های موجه، تخلف‌های اداری و مفاهیم عمومی، با داستان و جمله امتحانی."},
+    de:{ihk:"Offizieller IHK-Standard: Teil 1 = 40%, Teil 2 = 60%, jeder Bereich 100 Punkte, Notenschlüssel, Bestehensregeln und Ergebnisrechner.",sections:"Fünf Prüfungsbereiche getrennt, Schritt für Schritt: Erklärung, Bild, Karte, Übung und Mini-Prüfung; Bestehen schaltet den nächsten Schritt frei.",schedule:"Datierter Plan bis Anmeldung und Prüfung, Wochenplan mit getrennten Tagen pro Bereich, Meilensteine und Probeprüfungen.",daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",spelling:"Persische Bedeutung sehen, deutsches Wort exakt schreiben; Fehler werden Buchstabe für Buchstabe gezeigt und bis zur richtigen Schreibweise wiederholt.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur.",definitions:"Alle Definitionen: 56 Straftaten StGB, 13 BGB-Regeln, Rechtfertigungsgründe, Ordnungswidrigkeiten und allgemeine Begriffe, mit Geschichte und Prüfungssatz."}
   }[lang];
   return MODES.filter(([id])=>id!=="dashboard").map(([id,icon])=>`
     <article class="card mode-card">
@@ -404,11 +519,11 @@ function renderModuleFinal(){
       }).join("")}</div>
       ${s.submitted?`<div class="feedback ${s.answers[qi]===q.answer?"good":"bad"}"><p>${esc(lang==="fa"?q.explainFa:q.explainDe)}</p><div class="sentence de" dir="ltr">🇩🇪 ${esc(q.sentence||"")}</div></div>`:""}
     </article>`).join("")}
-    ${s.submitted?(pct>=70?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"}: ${s.score}/${s.questions.length} · ${pct}%</h4>
+    ${s.submitted?(pct>=70?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"}: ${s.score}/${s.questions.length} · ${ihkGradeLabel(pct)}</h4>
         <p>${nextArea?(lang==="fa"?`ماژول بعدی باز شد: ${esc(nextArea.fa)}`:`Nächstes Modul offen: ${esc(nextArea.de)}`):(lang==="fa"?"هر پنج ماژول تمام شد؛ حالا امتحان آزمایشی کامل و مرور.":"Alle fünf Module fertig; jetzt komplette Probeprüfung und Wiederholung.")}</p>
         <div class="actions">${nextArea?`<button class="gold-btn big-btn" onclick="renderSection('${nextArea.id}')">▶️ ${esc(lang==="fa"?nextArea.fa:nextArea.de)}</button>`:`<button class="gold-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button>`}
         <button class="ghost-btn big-btn" onclick="go('sections')">🏛️ ${t("sections")}</button></div></div>`
-      :`<div class="feedback bad"><h4>🌱 ${lang==="fa"?"هنوز قبول نشدی":"Noch nicht bestanden"}: ${s.score}/${s.questions.length} · ${pct}%</h4>
+      :`<div class="feedback bad"><h4>🌱 ${lang==="fa"?"هنوز قبول نشدی":"Noch nicht bestanden"}: ${s.score}/${s.questions.length} · ${ihkGradeLabel(pct)}</h4>
         <p>${lang==="fa"?"ماژول بعدی قفل می‌ماند. ضعف‌ها را تمرین کن و دوباره امتحان نهایی بده.":"Das nächste Modul bleibt gesperrt. Schwächen trainieren und Abschlussprüfung wiederholen."}</p>
         <div class="actions"><button class="gold-btn big-btn" onclick="repairDrill('${sp.repair}')">🎯 ${lang==="fa"?"رفع نقطه‌ضعف":"Schwäche trainieren"}</button>
         <button class="ghost-btn big-btn" onclick="startModuleFinal('${s.sectionId}')">↺ ${lang==="fa"?"امتحان نهایی تازه":"Neue Abschlussprüfung"}</button>
@@ -457,6 +572,7 @@ function renderSection(sectionId){
   <section class="hero glass"><div class="badge">${sp.icon} ${a.minutes} Min. · ${a.weight}%${sectionId==="kunde"?" · "+(lang==="fa"?"شفاهی":"mündlich"):" · "+(lang==="fa"?"کتبی":"schriftlich")}</div>
     <h2>${esc(a.fa)}</h2><p class="de" dir="ltr">${esc(a.de)}</p>
     <p>${esc(lang==="fa"?sp.basicsFa:sp.basicsDe)}</p>
+    ${voiceBar(sp.basicsFa+" نکته‌های مهم: "+sp.tipsFa.join(" "),sp.basicsDe+" Wichtige Punkte: "+sp.tipsDe.join(" ")+" Formel: "+sp.formula)}
     <div class="formula" dir="ltr"><span>${esc(sp.formula)}</span></div>
     <div class="progress" style="height:20px"><i style="width:${r}%"></i></div>
     <p><b>${r}%</b> · ${sectionStepsDone(sectionId)}/${SECTION_STEPS.length} ${lang==="fa"?"مرحله تمام شده":"Schritte fertig"}</p>
@@ -575,7 +691,9 @@ function renderSectionLesson(){
       <h4>🎯 ${esc(step.fa)} · <span class="de" dir="ltr">${esc(step.de)}</span></h4>
       ${bilingualQuestion(step.descFa,step.descDe)}
       <h4>💡 ${lang==="fa"?"نکته‌های مهم این بخش":"Wichtige Punkte dieses Bereichs"}</h4>
-      <div class="list">${sp.tipsFa.map((tip,i)=>`<article class="mistake"><p>🇮🇷 ${esc(tip)}</p><p class="de" dir="ltr">🇩🇪 ${esc(sp.tipsDe[i]||"")}</p></article>`).join("")}</div>`;
+      <div class="list">${sp.tipsFa.map((tip,i)=>`<article class="mistake"><p>🇮🇷 ${esc(tip)}</p><p class="de" dir="ltr">🇩🇪 ${esc(sp.tipsDe[i]||"")}</p></article>`).join("")}</div>
+      ${voiceBar(sp.basicsFa+" "+step.descFa+" نکته‌های مهم: "+sp.tipsFa.join(" "),
+                 sp.basicsDe+" "+step.descDe+" Wichtige Punkte: "+sp.tipsDe.join(" ")+" Formel: "+sp.formula)}`;
   }else if(s.phase===1){
     const hotspots=(typeof VOCAB!=="undefined"?VOCAB.filter(v=>v.group===sp.vocab):[]).slice(0,4);
     const pos=[["18%","30%"],["42%","18%"],["66%","34%"],["84%","20%"]];
@@ -586,11 +704,14 @@ function renderSectionLesson(){
       </div>
       ${active?`<article class="mistake hotspot-card"><span class="badge">🎯 ${s.hotspot+1}/${hotspots.length}</span>
         <h3 class="de" dir="ltr">🇩🇪 ${esc(active.word)}</h3><p>🇮🇷 ${esc(active.fa)}</p>
-        <div class="sentence de" dir="ltr">${esc(active.sentence)}</div><p>${esc(active.sentenceFa)}</p></article>`
+        <div class="sentence de" dir="ltr">${esc(active.sentence)}</div><p>${esc(active.sentenceFa)}</p>
+        ${voiceBar(active.fa+". "+active.sentenceFa, active.word+". "+active.sentence)}</article>`
         :`<p class="retrieval-note">👆 ${lang==="fa"?"روی نقطه‌های طلایی روی شکل بزن تا کلمه کلیدی آلمانی و فارسی‌اش باز شود.":"Tippe auf die goldenen Punkte im Bild, damit das deutsche Schlüsselwort mit persischer Bedeutung erscheint."}</p>`}
       ${bilingualQuestion("این تصویر داستان این ماژول است: "+sp.visual[1]+". هر وقت سؤال این بخش را دیدی، اول همین شکل و فرمول را به یاد بیاور.",
         "Dieses Bild ist die Geschichte dieses Moduls: "+sp.visual[2]+". Bei jeder Frage zuerst an dieses Bild und die Formel denken.")}
-      <div class="formula" dir="ltr"><span>${esc(sp.formula)}</span></div>`;
+      <div class="formula" dir="ltr"><span>${esc(sp.formula)}</span></div>
+      ${voiceBar("این تصویر داستان این ماژول است: "+sp.visual[1]+". هر وقت سؤال این بخش را دیدی، اول همین شکل و فرمول را به یاد بیاور.",
+                 "Dieses Bild ist die Geschichte dieses Moduls: "+sp.visual[2]+". Bei jeder Frage zuerst an dieses Bild und die Formel denken. Formel: "+sp.formula)}`;
   }else if(s.phase===2){
     const c=sectionCards(s.sectionId)[stepIndex%Math.max(1,sectionCards(s.sectionId).length)];
     body=`<h3>🃏 ${lang==="fa"?"کارت این مرحله":"Karte dieses Schritts"}</h3>
@@ -601,6 +722,9 @@ function renderSectionLesson(){
         ${c.sentence?`<div class="sentence de" dir="ltr">🇩🇪 ${esc(c.sentence)}</div>`:""}`
         :`${bilingualQuestion(c.frontFa,c.frontDe)}<p class="small">${lang==="fa"?"اول جواب را از حافظه بگو، بعد کارت را برگردان.":"Zuerst aus dem Gedächtnis antworten, dann die Karte drehen."}</p>`}
       </div>
+      ${s.cardShown?voiceBar((c.fa||"")+". "+(c.definitionFa||"")+" ترفند حفظ‌کردن: "+(c.shortcut||""),
+                             (c.back||"")+". Schlüsselwörter: "+(c.keywords||"")+". "+(c.sentence||""))
+                   :voiceBar(c.frontFa,c.frontDe)}
       ${s.cardShown?"":`<div class="actions center-actions"><button class="gold-btn big-btn" onclick="lessonSession.cardShown=true;renderSectionLesson()">👁️ ${t("show")}</button></div>`}`;
   }else if(s.phase===3){
     body=`<h3>🏋️ ${lang==="fa"?"حالا تمرین واقعی این مرحله":"Jetzt die echte Übung dieses Schritts"}</h3>
@@ -612,6 +736,8 @@ function renderSectionLesson(){
         ${s.stepId==="writing"?`<button class="ghost-btn big-btn" onclick="go('grammar')">📚 ${t("grammar")}</button><button class="ghost-btn big-btn" onclick="go('sentence')">🧩 ${t("sentence")}</button>`:""}
         <button class="ghost-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"برگرد به مسیر بخش":"Zurück zum Bereichsweg"}</button>
       </div>
+      ${voiceBar(step.descFa+" تمرین را انجام بده، بعد به همین مسیر برگرد و مینی‌امتحان بده.",
+                 step.descDe+" Übung machen, dann hierher zurückkommen und die Mini-Prüfung ablegen.")}
       <p class="small">${lang==="fa"?"بعد از تمرین، از مسیر بخش دوباره همین مرحله را باز کن و تا مینی‌امتحان جلو برو؛ یا همین حالا ادامه بده.":"Nach der Übung denselben Schritt im Bereichsweg wieder öffnen und bis zur Mini-Prüfung gehen; oder jetzt weitergehen."}</p>`;
   }else{
     const qs=s.questions;
@@ -624,6 +750,8 @@ function renderSectionLesson(){
           const chosen=s.answers[qi]===oi,correct=s.submitted&&oi===q.answer,wrong=s.submitted&&chosen&&oi!==q.answer;
           return `<button type="button" class="option-btn bilingual-option ${chosen?"selected":""} ${correct?"correct":""} ${wrong?"wrong":""}" ${s.submitted?"disabled":""} onclick="lessonAnswer(${qi},${oi})">${bilingualOption(o)}</button>`;
         }).join("")}</div>
+        ${voiceBar(s.submitted?(q.promptFa+" "+q.explainFa):q.promptFa,
+                   s.submitted?(q.promptDe+" "+q.explainDe+" "+(q.sentence||"")):q.promptDe)}
         ${s.submitted?`<div class="feedback ${s.answers[qi]===q.answer?"good":"bad"}"><p>${esc(lang==="fa"?q.explainFa:q.explainDe)}</p><div class="sentence de" dir="ltr">🇩🇪 ${esc(q.sentence||"")}</div></div>`:""}
       </article>`).join("")}
       ${s.submitted?(s.score>=2?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"قبول شدی! مرحله بعد باز شد.":"Bestanden! Der nächste Schritt ist offen."} ${s.score}/3</h4>
@@ -786,6 +914,132 @@ function renderSchedule(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+
+/* ---------- Official IHK standard: Teil 1 40% / Teil 2 60%, 100 points, grade key, pass rules ---------- */
+function ihkGrade(points){
+  const pts=Math.max(0,Math.min(100,Math.round(Number(points)||0)));
+  const row=(typeof IHK_GRADE_KEY!=="undefined"?IHK_GRADE_KEY:[]).find(x=>pts>=x.min&&pts<=x.max)||{grade:6,de:"ungenügend",fa:"ناکافی"};
+  return {points:pts,grade:row.grade,de:row.de,fa:row.fa};
+}
+function ihkGradeLabel(points){
+  const g=ihkGrade(points);
+  return lang==="fa"?`${g.points} از ۱۰۰ · نمره ${g.grade} (${g.fa} / ${g.de})`:`${g.points} von 100 Punkten · Note ${g.grade} (${g.de})`;
+}
+function ihkResult(scores){
+  /* scores: {situation,recht,konzept,wiso,kunde} each 0-100 points */
+  const pts={};EXAM_AREAS.forEach(a=>{pts[a.id]=Math.max(0,Math.min(100,Math.round(Number(scores&&scores[a.id])||0)));});
+  const teil1=Math.round((pts.situation*20+pts.recht*20)/40);
+  const teil2=Math.round((pts.konzept*30+pts.wiso*10+pts.kunde*20)/60);
+  const total=Math.round(EXAM_AREAS.reduce((sum,a)=>sum+pts[a.id]*a.weight,0)/100);
+  const teil2Areas=EXAM_AREAS.filter(a=>a.teil===2);
+  const checks=[
+    {id:"total",ok:total>=50,fa:`نتیجه کلی حداقل کافی باشد: ${total} از ۱۰۰ (حداقل ۵۰)`,de:`Gesamtergebnis mindestens ausreichend: ${total} von 100 (mindestens 50)`},
+    {id:"teil2",ok:teil2>=50,fa:`بخش دوم (Teil 2) حداقل کافی باشد: ${teil2} از ۱۰۰ (حداقل ۵۰)`,de:`Teil 2 mindestens ausreichend: ${teil2} von 100 (mindestens 50)`},
+    {id:"konzept",ok:pts.konzept>=50,fa:`طرح امنیتی (Konzepte) حداقل کافی باشد: ${pts.konzept} از ۱۰۰ (حداقل ۵۰)`,de:`Konzepte für Schutz und Sicherheit mindestens ausreichend: ${pts.konzept} von 100 (mindestens 50)`},
+    {id:"noungenuegend",ok:teil2Areas.every(a=>pts[a.id]>=30),fa:"هیچ حوزه‌ای از بخش دوم ناکافی (ungenügend، زیر ۳۰) نباشد",de:"Kein Prüfungsbereich in Teil 2 darf ungenügend sein (unter 30 Punkten)"}
+  ];
+  const passed=checks.every(c=>c.ok);
+  const weakTeil2=teil2Areas.filter(a=>pts[a.id]>=30&&pts[a.id]<50);
+  const supplementary=!passed&&weakTeil2.length===1&&teil2Areas.every(a=>pts[a.id]>=30);
+  return {pts,teil1,teil2,total,checks,passed,supplementary,weakTeil2:weakTeil2.map(a=>a.id)};
+}
+function ihkMockBest(areaId){return (state.ihkMocks||{})[areaId]||null;}
+function saveIhkMock(areaId,points){
+  state.ihkMocks=state.ihkMocks||{};
+  const old=state.ihkMocks[areaId];
+  if(!old||points>=(old.points||0))state.ihkMocks[areaId]={points:Math.round(points),grade:ihkGrade(points).grade,date:todayKey()};
+}
+function ihkAreaRows(teil){
+  return EXAM_AREAS.filter(a=>a.teil===teil).map(a=>{
+    const mock=ihkMockBest(a.id);
+    return `<tr><td><b>${esc(a.fa)}</b><br><span class="de" dir="ltr">${esc(a.de)}</span></td>
+    <td>${a.form==="mündlich"?(lang==="fa"?"شفاهی، حداکثر":"mündlich, max."):(lang==="fa"?"کتبی":"schriftlich")} ${a.minutes} Min.</td>
+    <td><b>${a.weight}%</b></td><td>100</td>
+    <td>${mock?`<b>${mock.points}/100</b> · ${lang==="fa"?"نمره":"Note"} ${mock.grade}<br><span class="small">${esc(mock.date)}</span>`:(lang==="fa"?"هنوز امتحان آزمایشی نداده‌ای":"noch keine Probeprüfung")}</td>
+    <td><button class="ghost-btn" onclick="startSectionExam('${a.id}')">⏱️ ${a.minutes} Min.</button></td></tr>`;
+  }).join("");
+}
+function ihkStandardPanel(compact=false){
+  const scores={};let done=0;EXAM_AREAS.forEach(a=>{const m=ihkMockBest(a.id);scores[a.id]=m?m.points:0;if(m)done++;});
+  const r=ihkResult(scores);
+  return `<section class="panel glass" style="margin:18px 0">
+    <h3>📐 ${lang==="fa"?"استاندارد رسمی امتحان IHK":"Offizieller IHK-Prüfungsstandard"} · <span class="de" dir="ltr">Fachkraft für Schutz und Sicherheit</span></h3>
+    <div class="stats">
+      <div class="stat glass"><strong>Teil 1 · 40%</strong><span>${lang==="fa"?"رفتار موقعیتی ۶۰ دقیقه / ۲۰٪ + قانون ۹۰ دقیقه / ۲۰٪":"Situation 60 Min. / 20% + Recht 90 Min. / 20%"}</span></div>
+      <div class="stat glass"><strong>Teil 2 · 60%</strong><span>${lang==="fa"?"طرح امنیتی ۹۰ / ۳۰٪ + WiSo ۶۰ / ۱۰٪ + گفت‌وگوی مشتری حداکثر ۳۰ / ۲۰٪":"Konzept 90 / 30% + WiSo 60 / 10% + Kundengespräch max. 30 / 20%"}</span></div>
+      <div class="stat glass"><strong>100</strong><span>${lang==="fa"?"نمره برای هر حوزه امتحان":"Punkte pro Prüfungsbereich"}</span></div>
+      <div class="stat glass"><strong>${done}/5</strong><span>${lang==="fa"?"حوزه با امتحان آزمایشی ثبت‌شده":"Bereiche mit gespeicherter Probeprüfung"}${done===5?`<br><b>${ihkGradeLabel(r.total)}</b> · ${r.passed?"✅ "+(lang==="fa"?"قبول":"bestanden"):"❌ "+(lang==="fa"?"هنوز قبول نیست":"noch nicht bestanden")}`:""}</span></div>
+    </div>
+    <div class="story-box">✍️ <b>${lang==="fa"?"در امتحان واقعی سؤال تستی نیست.":"In der echten Prüfung gibt es keine Auswahlfragen."}</b>
+    ${lang==="fa"?"حوزه‌های کتبی سؤال باز و آزادند: <span class=\"de\" dir=\"ltr\">ungebundene schriftliche Aufgaben</span>؛ یعنی خودت جواب را آلمانی می‌نویسی. سؤال‌های تستی این نرم‌افزار فقط تمرین و یادگیری‌اند، نه شکل امتحان واقعی.":"Die schriftlichen Bereiche bestehen aus <b>ungebundenen schriftlichen Aufgaben</b>: Sie schreiben die Antwort frei auf Deutsch. Die Auswahlfragen in dieser App sind nur Training, nicht die echte Prüfungsform."}</div>
+    ${compact?`<div class="actions"><button class="gold-btn big-btn" onclick="go('ihk')">📐 ${lang==="fa"?"جدول نمره، قانون قبولی و ماشین‌حساب نتیجه":"Notenschlüssel, Bestehensregeln und Ergebnisrechner"}</button></div>`:""}
+  </section>`;
+}
+function renderIhkStandard(){
+  clearInterval(examTimer);clearInterval(writingTimer);
+  currentMode="ihk";renderNav();
+  const scores={};EXAM_AREAS.forEach(a=>{const m=ihkMockBest(a.id);scores[a.id]=m?m.points:"";});
+  $("#view").innerHTML=`
+  <section class="hero glass">
+    <div class="badge">📐 IHK-Standard · Fachkraft für Schutz und Sicherheit</div>
+    <h2>${lang==="fa"?"امتحان دقیقاً با استاندارد IHK":"Die Prüfung genau nach IHK-Standard"}</h2>
+    <p>${lang==="fa"?"پنج حوزه امتحان در دو بخش: بخش اول ۴۰٪ و بخش دوم ۶۰٪. هر حوزه از ۱۰۰ نمره حساب می‌شود و نتیجه کلی با وزن هر حوزه به دست می‌آید.":"Fünf Prüfungsbereiche in zwei Teilen: Teil 1 zählt 40%, Teil 2 zählt 60%. Jeder Bereich wird mit 100 Punkten bewertet, das Gesamtergebnis entsteht aus den Gewichtungen."}</p>
+  </section>
+  ${ihkStandardPanel(false)}
+  <section class="panel glass" style="margin:18px 0">
+    <h3>🏛️ Teil 1 · 40% — ${lang==="fa"?"بخش اول":"Erster Teil"}</h3>
+    <div class="table-wrap"><table class="stats-table"><thead><tr><th>${lang==="fa"?"حوزه امتحان":"Prüfungsbereich"}</th><th>${lang==="fa"?"شکل و زمان":"Form und Zeit"}</th><th>${lang==="fa"?"وزن":"Gewichtung"}</th><th>${lang==="fa"?"نمره":"Punkte"}</th><th>${lang==="fa"?"بهترین امتحان آزمایشی تو":"Deine beste Probeprüfung"}</th><th></th></tr></thead>
+    <tbody>${ihkAreaRows(1)}</tbody></table></div>
+    <h3 style="margin-top:22px">🏛️ Teil 2 · 60% — ${lang==="fa"?"بخش دوم":"Zweiter Teil"}</h3>
+    <div class="table-wrap"><table class="stats-table"><thead><tr><th>${lang==="fa"?"حوزه امتحان":"Prüfungsbereich"}</th><th>${lang==="fa"?"شکل و زمان":"Form und Zeit"}</th><th>${lang==="fa"?"وزن":"Gewichtung"}</th><th>${lang==="fa"?"نمره":"Punkte"}</th><th>${lang==="fa"?"بهترین امتحان آزمایشی تو":"Deine beste Probeprüfung"}</th><th></th></tr></thead>
+    <tbody>${ihkAreaRows(2)}</tbody></table></div>
+    <p class="small">${lang==="fa"?"گفت‌وگوی مشتری شفاهی و حداکثر ۳۰ دقیقه است؛ در این نرم‌افزار برای آماده‌سازی، کتبی تمرین می‌شود.":"Das Kundengespräch ist mündlich und dauert maximal 30 Minuten; in dieser App wird es zur Vorbereitung schriftlich trainiert."}</p>
+  </section>
+  <section class="panel glass" style="margin:18px 0">
+    <h3>🎯 ${lang==="fa"?"جدول نمره IHK":"IHK-Notenschlüssel"}</h3>
+    <div class="table-wrap"><table class="stats-table"><thead><tr><th>${lang==="fa"?"نمره از ۱۰۰":"Punkte von 100"}</th><th>${lang==="fa"?"نمره آلمانی":"Note"}</th><th>Deutsch</th><th>فارسی</th></tr></thead>
+    <tbody>${IHK_GRADE_KEY.map(x=>`<tr><td><b>${x.min}–${x.max}</b></td><td><b>${x.grade}</b></td><td class="de" dir="ltr">${esc(x.de)}</td><td>${esc(x.fa)}</td></tr>`).join("")}</tbody></table></div>
+  </section>
+  <section class="panel glass" style="margin:18px 0">
+    <h3>✅ ${lang==="fa"?"قانون قبولی":"Bestehensregeln"}</h3>
+    <ul>
+      <li>${lang==="fa"?"نتیجه کلی حداقل <b>کافی</b> باشد: حداقل ۵۰ از ۱۰۰.":"Gesamtergebnis mindestens <b>ausreichend</b>: mindestens 50 von 100 Punkten."}</li>
+      <li>${lang==="fa"?"بخش دوم (Teil 2) حداقل <b>کافی</b> باشد: حداقل ۵۰ از ۱۰۰.":"Teil 2 mindestens <b>ausreichend</b>: mindestens 50 von 100 Punkten."}</li>
+      <li>${lang==="fa"?"حوزه طرح امنیتی (<span class=\"de\" dir=\"ltr\">Konzepte für Schutz und Sicherheit</span>) حداقل <b>کافی</b> باشد: حداقل ۵۰ از ۱۰۰.":"<b>Konzepte für Schutz und Sicherheit</b> mindestens ausreichend: mindestens 50 von 100 Punkten."}</li>
+      <li>${lang==="fa"?"هیچ حوزه‌ای از بخش دوم <b>ناکافی</b> (<span class=\"de\" dir=\"ltr\">ungenügend</span>، زیر ۳۰) نباشد.":"Kein Prüfungsbereich in Teil 2 darf <b>ungenügend</b> sein (unter 30 Punkten)."}</li>
+    </ul>
+    <div class="story-box">🗣️ <b>${lang==="fa"?"امتحان شفاهی تکمیلی":"Mündliche Ergänzungsprüfung"}:</b>
+    ${lang==="fa"?"اگر فقط در یک حوزه از بخش دوم ضعیف شوی و با یک امتحان شفاهی تکمیلی شانس قبولی داشته باشی، IHK می‌تواند تو را به <span class=\"de\" dir=\"ltr\">mündliche Ergänzungsprüfung</span> دعوت کند. این شانس قطعی نیست و تصمیم با IHK است؛ روی آن حساب نکن، از اول هر پنج حوزه را بالای ۵۰ نگه دار.":"Wenn nur ein Bereich in Teil 2 schwach ist und eine mündliche Ergänzungsprüfung das Bestehen ermöglichen kann, kann die IHK dazu einladen. Das ist keine Garantie und die Entscheidung liegt bei der IHK; verlassen Sie sich nicht darauf und halten Sie alle fünf Bereiche über 50 Punkten."}</div>
+  </section>
+  <section class="panel glass" style="margin:18px 0">
+    <h3>🧮 ${lang==="fa"?"ماشین‌حساب نتیجه IHK":"IHK-Ergebnisrechner"}</h3>
+    <p class="small">${lang==="fa"?"نمره هر حوزه را از ۱۰۰ وارد کن؛ بهترین امتحان‌های آزمایشی‌ات از قبل پر شده‌اند.":"Punkte pro Bereich von 100 eingeben; deine besten Probeprüfungen sind vorausgefüllt."}</p>
+    <div class="grid">${EXAM_AREAS.map(a=>`<article class="card mode-card"><h3>${esc(a.fa)}</h3><p class="de" dir="ltr">${esc(a.de)}</p>
+      <div class="small">Teil ${a.teil} · ${a.minutes} Min. · ${a.weight}%</div>
+      <label>${lang==="fa"?"نمره از ۱۰۰":"Punkte von 100"} <input id="ihkScore_${a.id}" type="number" min="0" max="100" step="1" value="${scores[a.id]}" style="width:100%;font-size:22px;padding:10px;border-radius:12px"></label></article>`).join("")}</div>
+    <div class="actions" style="margin-top:14px"><button class="gold-btn big-btn" onclick="calcIhkResult()">🧮 ${lang==="fa"?"حساب کن: نتیجه کلی، نمره و قبولی":"Berechnen: Gesamtergebnis, Note und Bestehen"}</button></div>
+    <div id="ihkCalcResult"></div>
+  </section>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function calcIhkResult(){
+  const scores={};EXAM_AREAS.forEach(a=>{scores[a.id]=Number(($("#ihkScore_"+a.id)||{}).value)||0;});
+  const r=ihkResult(scores);
+  $("#ihkCalcResult").innerHTML=`
+  <div class="feedback ${r.passed?"good":"bad"}" style="margin-top:16px">
+    <h4>${r.passed?"🏆 "+(lang==="fa"?"قبول شدی":"Bestanden"):"🌱 "+(lang==="fa"?"هنوز قبول نیستی":"Noch nicht bestanden")} · ${ihkGradeLabel(r.total)}</h4>
+    <div class="stats">
+      <div class="stat glass"><strong>${r.teil1}/100</strong><span>Teil 1 · 40%<br>${lang==="fa"?"نمره":"Note"} ${ihkGrade(r.teil1).grade} (${esc(lang==="fa"?ihkGrade(r.teil1).fa:ihkGrade(r.teil1).de)})</span></div>
+      <div class="stat glass"><strong>${r.teil2}/100</strong><span>Teil 2 · 60%<br>${lang==="fa"?"نمره":"Note"} ${ihkGrade(r.teil2).grade} (${esc(lang==="fa"?ihkGrade(r.teil2).fa:ihkGrade(r.teil2).de)})</span></div>
+      <div class="stat glass"><strong>${r.total}/100</strong><span>${lang==="fa"?"نتیجه کلی وزن‌دار":"Gewichtetes Gesamtergebnis"}<br>${lang==="fa"?"نمره":"Note"} ${ihkGrade(r.total).grade} (${esc(lang==="fa"?ihkGrade(r.total).fa:ihkGrade(r.total).de)})</span></div>
+    </div>
+    <div class="table-wrap"><table class="stats-table"><thead><tr><th>${lang==="fa"?"حوزه":"Bereich"}</th><th>${lang==="fa"?"نمره از ۱۰۰":"Punkte / 100"}</th><th>${lang==="fa"?"وزن":"Gewicht"}</th><th>${lang==="fa"?"سهم در نتیجه کلی":"Anteil am Gesamtergebnis"}</th><th>${lang==="fa"?"نمره آلمانی":"Note"}</th></tr></thead>
+    <tbody>${EXAM_AREAS.map(a=>`<tr><td>${esc(lang==="fa"?a.fa:a.de)} <span class="small">(Teil ${a.teil})</span></td><td><b>${r.pts[a.id]}</b></td><td>${a.weight}%</td><td>${(r.pts[a.id]*a.weight/100).toFixed(1)}</td><td>${ihkGrade(r.pts[a.id]).grade} · ${esc(lang==="fa"?ihkGrade(r.pts[a.id]).fa:ihkGrade(r.pts[a.id]).de)}</td></tr>`).join("")}</tbody></table></div>
+    <ul>${r.checks.map(c=>`<li>${c.ok?"✅":"❌"} ${esc(lang==="fa"?c.fa:c.de)}</li>`).join("")}</ul>
+    ${r.supplementary?`<p>🗣️ ${lang==="fa"?"فقط یک حوزه از بخش دوم ضعیف است؛ ممکن است IHK امتحان شفاهی تکمیلی (mündliche Ergänzungsprüfung) پیشنهاد کند، ولی قطعی نیست.":"Nur ein Bereich in Teil 2 ist schwach; die IHK kann eine mündliche Ergänzungsprüfung anbieten, aber das ist nicht sicher."}</p>`:""}
+  </div>`;
+}
+
 function renderDashboard(){
   const acc=state.answered?Math.round(state.correct/state.answered*100):0;
   $("#view").innerHTML=`
@@ -808,6 +1062,7 @@ function renderDashboard(){
         <button class="ghost-btn big-btn" onclick="go('story')">🎬 ${t("story")}</button>
         <button class="ghost-btn big-btn" onclick="go('writing')">✍️ ${t("writing")}</button>
         <button class="ghost-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button>
+        <button class="gold-btn big-btn" onclick="go('ihk')">📐 ${t("ihk")}</button>
         <button class="gold-btn big-btn" onclick="startWriting(true)">✍️⏱️ امتحان کتبی زمان‌دار / Schriftliche Prüfung</button>
         <button class="ghost-btn big-btn" onclick="go('stats')">📊 ${t("stats")}</button>
         <button class="ghost-btn big-btn" onclick="go('grammar')">📚 ${t("grammar")}</button>
@@ -824,6 +1079,7 @@ function renderDashboard(){
     <div class="stat glass"><strong>${dueCount()}</strong><span>${lang==="fa"?"کارت سررسیدشده امروز":"heute fällige Karten"}</span></div>
     <div class="stat glass"><strong>${state.mistakes.length}</strong><span>${t("mistakeCount")}</span></div>
   </section>
+  ${ihkStandardPanel(true)}
   ${timePlanPanel()}
   ${overallProgressPanel()}
   ${sectionsPanel()}
@@ -846,13 +1102,18 @@ function renderExamHome(){
   <section class="hero glass">
     <div class="badge">⏱️ ${lang==="fa"?"شبیه‌ساز امتحان":"Prüfungssimulator"} · IHK Fachkraft für Schutz und Sicherheit</div>
     <h2>${lang==="fa"?"امتحان را مثل روز واقعی تمرین کن":"Trainiere wie am echten Prüfungstag"}</h2>
-    <p>${lang==="fa"?"دو بخش داری: سؤال‌های تستی زمان‌دار و بخش نوشتن جواب کتبی با زمان‌بندی. در بخش کتبی، هر ۴ سؤال داستانی فارسی و آلمانی را می‌بینی، جواب‌ها را آلمانی می‌نویسی و همه را با هم تحویل می‌دهی؛ تصحیح و جواب نمونه فقط بعد از تحویل می‌آید.":"Zwei Teile: zeitbegrenzte Auswahlfragen und die schriftliche Prüfung mit Zeitlimit. Bei der schriftlichen Prüfung siehst du 4 Story-Fragen auf Persisch und Deutsch, schreibst alle Antworten auf Deutsch und gibst alles zusammen ab; Korrektur und Musterantworten kommen erst danach."}</p>
+    <p>${lang==="fa"?"امتحان واقعی IHK سؤال باز کتبی است، نه تستی. اینجا امتحان آزمایشی هر حوزه را با زمان و وزن رسمی می‌دهی و نمره‌ات از ۱۰۰ با نمره آلمانی حساب می‌شود؛ سؤال تستی فقط تمرین است.":"Die echte IHK-Prüfung besteht aus offenen schriftlichen Aufgaben, nicht aus Auswahlfragen. Hier trainieren Sie jeden Bereich mit offizieller Zeit und Gewichtung, bewertet mit 100 Punkten und Note; Auswahlfragen sind nur Training."}</p>
+  </section>
+  ${ihkStandardPanel(true)}
+  <section class="panel glass" style="margin:18px 0">
+    <h3>🏛️ ${lang==="fa"?"امتحان آزمایشی کامل هر حوزه، با زمان رسمی":"Komplette Probeprüfung pro Bereich, mit offizieller Zeit"}</h3>
+    <div class="grid">${EXAM_AREAS.map(a=>{const m=ihkMockBest(a.id);return `<article class="card mode-card"><span class="badge">Teil ${a.teil} · ${a.minutes} Min. · ${a.weight}%</span><h3>${esc(a.fa)}</h3><p class="de" dir="ltr">${esc(a.de)}</p><div class="small">${a.form==="mündlich"?(lang==="fa"?"شفاهی، حداکثر ۳۰ دقیقه؛ اینجا کتبی تمرین می‌شود":"mündlich, max. 30 Minuten; hier schriftlich trainiert"):(lang==="fa"?"سؤال باز کتبی، جواب آزاد آلمانی":"ungebundene schriftliche Aufgaben, freie deutsche Antwort")}${m?`<br><b>${lang==="fa"?"بهترین نمره تو":"Beste Punktzahl"}: ${m.points}/100 · ${lang==="fa"?"نمره":"Note"} ${m.grade}</b>`:""}</div><button class="gold-btn big-btn" onclick="startSectionExam('${a.id}')">⏱️ ${t("start")} · ${a.minutes} Min.</button></article>`;}).join("")}</div>
   </section>
   <section class="grid">
     <article class="card mode-card">
       <div class="mode-icon">⏱️</div>
-      <h3>${lang==="fa"?"امتحان تستی زمان‌دار":"Auswahlfragen mit Zeitlimit"}</h3>
-      <p>${lang==="fa"?"۲۰ سؤال ترکیبی در ۱۵ دقیقه؛ با بازخورد و دلیل «چرا؟».":"20 gemischte Fragen in 15 Minuten, mit Feedback und Begründung."}</p>
+      <h3>${lang==="fa"?"تمرین تستی زمان‌دار (فقط تمرین)":"Auswahlfragen-Training mit Zeitlimit (nur Training)"}</h3>
+      <p>${lang==="fa"?"۲۰ سؤال ترکیبی در ۱۵ دقیقه برای یادگیری؛ در امتحان واقعی IHK سؤال تستی نیست، سؤال باز کتبی است.":"20 gemischte Fragen in 15 Minuten zum Lernen; in der echten IHK-Prüfung gibt es keine Auswahlfragen, sondern offene schriftliche Aufgaben."}</p>
       <button class="gold-btn big-btn" onclick="startQuiz('exam',examQuestions(),{timed:15*60})">${t("start")}</button>
     </article>
     <article class="card mode-card">
@@ -1110,7 +1371,8 @@ function finishQuiz(timeout=false){
   $("#view").innerHTML=`
   <section class="hero glass center">
     <div class="badge">${timeout?"⏱️ Time":"🏆 "+t("finished")}</div>
-    <h2>${quiz.score} / ${total} · ${pct}%</h2>
+    <h2>${quiz.score} / ${total} · ${pct} / 100</h2>
+    <p><b>📐 ${ihkGradeLabel(pct)}</b><br><span class="small">${lang==="fa"?"این تمرین تستی است؛ امتحان واقعی IHK سؤال باز کتبی است.":"Das ist Auswahlfragen-Training; die echte IHK-Prüfung besteht aus offenen schriftlichen Aufgaben."}</span></p>
     <p>${pct>=80?(lang==="fa"?"قدرتمند! همین مسیر قبولی است.":"Stark! Das ist Prüfungstempo."):pct>=50?(lang==="fa"?"خوب است؛ اشتباه‌ها را تکرار کن و دوباره بزن.":"Gut. Wiederhole die Fehler und versuch es erneut."):(lang==="fa"?"اشکالی ندارد؛ کارت‌ها و دفتر اشتباه‌ها تو را بالا می‌کشند.":"Kein Problem. Lernkarten und Fehlerheft bringen dich nach oben.")}</p>
     <p class="small">📅 ${lang==="fa"?`کارت سررسیدشده امروز: ${dueCount()}`:`Heute fällige Karten: ${dueCount()}`}</p>
     ${(state.badges||[]).length?`<div class="badges">${state.badges.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`:""}
@@ -1196,6 +1458,9 @@ function renderCard(){
         <p class="small">🧠 ${lang==="fa"?"اول جواب را از حافظه بگو؛ بعد اعتمادبه‌نفست را انتخاب کن تا کارت برگردد.":"Antworte zuerst aus dem Gedächtnis; wähle dann deine Sicherheit, um die Karte zu drehen."}</p>
       `}
     </div>
+    ${cardSession.shown?voiceBar((c.fa||"")+". "+(c.definitionFa||"")+" ترفند حفظ‌کردن: "+(c.shortcut||""),
+                                  (c.back||"")+". Schlüsselwörter: "+(c.keywords||"")+". "+(c.sentence||""))
+                        :voiceBar(c.frontFa,c.frontDe)}
     <div class="actions center-actions">
       ${cardSession.shown?`
         <button class="ghost-btn big-btn" onclick="gradeCard(0)">❌ بلد نیستم · <span class="de" dir="ltr">Kann ich nicht · heute wieder</span></button>
@@ -1462,17 +1727,26 @@ function submitWrittenExam(timeout=false){
   });
   const avg=Math.round(s.results.reduce((a,x)=>a+x.score,0)/Math.max(1,s.results.length));
   if(avg>=80)state.xp+=100;else if(avg>=60)state.xp+=50;
+  /* IHK scoring: each area out of 100 points, with grade; section mock stored as best result */
+  const areaPoints={};
+  s.results.forEach(r=>{const id=r.task.area||"situation";(areaPoints[id]=areaPoints[id]||[]).push(r.score);});
+  Object.keys(areaPoints).forEach(id=>{areaPoints[id]=Math.round(areaPoints[id].reduce((a,x)=>a+x,0)/areaPoints[id].length);saveIhkMock(id,areaPoints[id]);});
+  s.areaPoints=areaPoints;
   saveState();
   $("#view").innerHTML=`
   <section class="hero glass center">
     <div class="badge">✍️⏱️ امتحان کتبی زمان‌دار / <span class="de" dir="ltr">Schriftliche Prüfung</span>${timeout?" · ⏱️ "+(lang==="fa"?"وقت تمام شد":"Zeit um"):""}</div>
-    <h2>${avg}%</h2>
+    <h2>${avg} / 100</h2>
+    <p><b>📐 ${ihkGradeLabel(avg)}</b>${s.section?` · Teil ${s.section.teil} · ${s.section.minutes} Min. · ${lang==="fa"?"وزن":"Gewichtung"} ${s.section.weight}% · ${lang==="fa"?"سهم در نتیجه کلی":"Anteil am Gesamtergebnis"}: ${(avg*s.section.weight/100).toFixed(1)}`:""}</p>
+    ${Object.keys(s.areaPoints||{}).length?`<div class="table-wrap"><table class="stats-table"><thead><tr><th>${lang==="fa"?"حوزه امتحان":"Prüfungsbereich"}</th><th>${lang==="fa"?"نمره از ۱۰۰":"Punkte / 100"}</th><th>${lang==="fa"?"وزن":"Gewicht"}</th><th>${lang==="fa"?"سهم وزن‌دار":"Gewichteter Anteil"}</th><th>${lang==="fa"?"نمره آلمانی":"Note"}</th></tr></thead><tbody>${Object.keys(s.areaPoints).map(id=>{const a=EXAM_AREAS.find(x=>x.id===id)||{fa:id,de:id,weight:0,teil:""};const pts=s.areaPoints[id];return `<tr><td>${esc(lang==="fa"?a.fa:a.de)} <span class="small">(Teil ${a.teil})</span></td><td><b>${pts}</b></td><td>${a.weight}%</td><td>${(pts*a.weight/100).toFixed(1)}</td><td>${ihkGrade(pts).grade} · ${esc(lang==="fa"?ihkGrade(pts).fa:ihkGrade(pts).de)}</td></tr>`;}).join("")}</tbody></table></div>
+    <p class="small">${lang==="fa"?"نتیجه کلی کامل وقتی حساب می‌شود که هر پنج حوزه امتحان آزمایشی داشته باشند؛ در صفحه استاندارد IHK نتیجه وزن‌دار و قانون قبولی را ببین.":"Das vollständige Gesamtergebnis entsteht, wenn alle fünf Bereiche eine Probeprüfung haben; gewichtetes Ergebnis und Bestehensregeln stehen auf der IHK-Standard-Seite."}</p>
+    <div class="actions center-actions"><button class="gold-btn big-btn" onclick="go('ihk')">📐 ${t("ihk")}</button></div>`:""}
     <p>${avg>=80?"👑 "+(lang==="fa"?"عالی! این سطح، سطح قبولی قدرتمند در امتحان کتبی است.":"Stark! Das ist ein sicheres Bestehensniveau in der schriftlichen Prüfung."):avg>=60?"🛡️ "+(lang==="fa"?"امتحان کتبی را رد کردی؛ حالا نکته‌های جاافتاده را تکرار کن تا طلایی شوی.":"Schriftliche Prüfung bestanden; wiederhole jetzt die fehlenden Punkte."):lang==="fa"?"🌱 هنوز قبول نیست، ولی نقشه راه روشن است: جواب‌های نمونه و لغت‌ها را یاد بگیر و دوباره امتحان بده.":"🌱 Noch nicht bestanden, aber der Weg ist klar: Musterantworten und Wörter lernen und erneut versuchen."}</p>
     <div class="progress"><i style="width:${avg}%;display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffd700);border-radius:99px"></i></div>
   </section>
   ${s.results.map((r,i)=>{const learn=WRITING_LEARNING[r.task.id]||{vocab:[],grammar:""};return `
   <section class="panel glass writing-panel" style="margin-top:16px">
-    <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${i+1} · ${r.score}% ${r.ok?"✅":"❌"}</span>
+    <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${i+1} · ${r.score}/100 · ${lang==="fa"?"نمره":"Note"} ${ihkGrade(r.score).grade} ${r.ok?"✅":"❌"}</span>
     <h3>${esc(r.task.titleFa)} · <span class="de" dir="ltr">${esc(r.task.titleDe)}</span></h3>
     ${bilingualQuestion(r.task.scenarioFa,r.task.scenarioDe)}
     <h4>✍️ ${lang==="fa"?"جواب کتبی تو":"Deine schriftliche Antwort"} (${r.ev.words} ${lang==="fa"?"کلمه":"Wörter"} · ${r.ev.sentences} ${lang==="fa"?"جمله":"Sätze"})</h4>
@@ -2098,6 +2372,7 @@ function renderGrammarHome(){
       <b>${i+1}. <span class="de" dir="ltr">${esc(x.words)}</span></b>
       <p class="sentence de" dir="ltr">🇩🇪 ${esc(x.short)}</p><p>🇮🇷 ${esc(x.fa)}</p>
       <p class="small">♛ ${lang==="fa"?"جمله امتحانی":"Prüfungssatz"}: <span class="de" dir="ltr">${esc(x.exam)}</span><br>🇮🇷 ${esc(x.examFa)}</p>
+      ${voiceBar(x.fa+". "+x.examFa,x.words+". "+x.short+" "+x.exam)}
     </article>`).join("")}</div>
   </section>
   <section class="grid">${GRAMMAR_LESSONS.map((l,i)=>`<article class="card mode-card">
@@ -2119,7 +2394,9 @@ function startGrammar(index){
       <p>${esc(lang==="fa"?l.ruleFa:l.ruleDe)}</p>
       <p class="small ${lang==="fa"?"de":""}" ${lang==="fa"?'dir="ltr"':""}>${esc(lang==="fa"?l.ruleDe:l.ruleFa)}</p></div>
     <h4>📌 ${lang==="fa"?"مثال‌های داستانی":"Beispiele"}</h4>
-    <div class="list">${l.examples.map(([de,fa])=>`<article class="mistake"><p class="sentence de" dir="ltr">🇩🇪 ${esc(de)}</p><p>🇮🇷 ${esc(fa)}</p></article>`).join("")}</div>
+    <div class="list">${l.examples.map(([de,fa])=>`<article class="mistake"><p class="sentence de" dir="ltr">🇩🇪 ${esc(de)}</p><p>🇮🇷 ${esc(fa)}</p>${voiceBar(fa,de)}</article>`).join("")}</div>
+    ${voiceBar(l.storyFa+" قانون ساده: "+l.ruleFa+" مثال‌ها: "+l.examples.map(e=>e[1]).join(" "),
+               l.storyDe+" Einfache Regel: "+l.ruleDe+" Beispiele: "+l.examples.map(e=>e[0]).join(" "))}
     <h4>✍️ ${lang==="fa"?"حالا تو بنویس":"Jetzt schreibst du"}</h4>
     ${bilingualQuestion(l.exerciseFa,l.exerciseDe)}
     <label for="grammarAnswer">🇩🇪 ${lang==="fa"?"جواب آلمانی تو":"Deine deutsche Antwort"}</label>
@@ -2149,6 +2426,7 @@ function submitGrammar(){
     <div class="keywords" dir="ltr">${checks.filter(x=>!x.ok).map(x=>`<span class="kw-miss">✗ ${esc(x.label)}</span>`).join("")||"<span>🎉 —</span>"}</div>
     <h4>♛ ${lang==="fa"?"جمله درست نمونه":"Mustersatz"}</h4>
     <div class="sentence de" dir="ltr">🇩🇪 ${esc(l.model)}</div><p>🇮🇷 ${esc(l.modelFa)}</p>
+    ${voiceBar(l.modelFa,l.model)}
     <div class="actions">
       <button class="gold-btn big-btn" onclick="startGrammar(${grammarSession.index})">↺ ${lang==="fa"?"دوباره بنویس":"Noch einmal schreiben"}</button>
       ${grammarSession.index+1<GRAMMAR_LESSONS.length?`<button class="ghost-btn big-btn" onclick="startGrammar(${grammarSession.index+1})">${t("next")} →</button>`:""}
@@ -2262,6 +2540,7 @@ function drawVocabList(){
       <h3 class="de" dir="ltr">🇩🇪 ${esc(v.word)}</h3><p>🇮🇷 ${esc(v.fa)}</p>
       <div class="sentence de" dir="ltr">${esc(v.sentence)}</div><p>${esc(v.sentenceFa)}</p>
       <p class="small">📅 ${lang==="fa"?"مرور بعدی":"Nächste Wiederholung"}: ${esc(dueLabel(state.srs[v.id]?.due))}</p>
+      ${voiceBar(v.fa+". "+v.sentenceFa, v.word+". "+v.sentence)}
     </article>`).join("")||`<p>${lang==="fa"?"چیزی پیدا نشد.":"Nichts gefunden."}</p>`}</div>`;
 }
 function startVocabCards(){
@@ -2279,6 +2558,7 @@ function renderVocabCard(){
       <div class="big de" dir="ltr">🇩🇪 ${esc(v.word)}</div>
       ${s.flipped?`<p>🇮🇷 ${esc(v.fa)}</p><div class="sentence de" dir="ltr">${esc(v.sentence)}</div><p>${esc(v.sentenceFa)}</p>`:`<p class="small">${lang==="fa"?"اول معنی و جمله را از حافظه بگو.":"Sage zuerst Bedeutung und Satz aus dem Gedächtnis."}</p>`}
     </div>
+    ${s.flipped?voiceBar(v.fa+". "+v.sentenceFa,v.word+". "+v.sentence):voiceBar("معنی این کلمه را از حافظه بگو.","Sage die Bedeutung dieses Wortes aus dem Gedächtnis: "+v.word)}
     ${s.flipped?`<div class="actions center-actions">
       <button class="gold-btn big-btn" onclick="gradeVocab(2)">✅ بلدم · <span class="de" dir="ltr">Kann ich</span></button>
       <button class="ghost-btn big-btn" onclick="gradeVocab(1)">🤔 سخت بود · <span class="de" dir="ltr">Schwer</span></button>
@@ -2434,6 +2714,8 @@ function drawDefinitionList(){
       ${x.parallel?`<p>⚖️ ${esc(x.parallel)}</p>`:""}
       ${x.trap?`<p>⚠️ <b>${lang==="fa"?"دام امتحانی":"Prüfungsfalle"}:</b> ${esc(x.trap)}</p>`:""}
       <div class="sentence de" dir="ltr">✍️ ${esc(x.sentence||"")}</div>
+      ${voiceBar(x.fa+". "+(x.definitionFa||x.fa)+" داستان: "+(x.clue||"")+" میانبر: "+(x.shortcut||""),
+                 x.name+", "+x.para+". "+(x.definitionDe||"")+" Geschichte: "+(x.clueDe||"")+" Prüfungssatz: "+(x.sentence||""))}
     </article>`).join("")||`<p>${lang==="fa"?"چیزی پیدا نشد.":"Nichts gefunden."}</p>`}</div>`;
 }
 
