@@ -7,14 +7,14 @@ const sample = (arr,n,excludeId) => shuffle(arr.filter(x=>x.id!==excludeId)).sli
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 const I18N = {
-  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",spelling:"املای کلمات مهم",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",sections:"۵ بخش امتحان",ihk:"استاندارد IHK",schedule:"برنامه زمان‌بندی",
+  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",spelling:"املای کلمات مهم",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",sections:"🎓 آموزش مرحله‌به‌مرحله",ihk:"استاندارد IHK",schedule:"برنامه زمان‌بندی",
   start:"شروع",next:"بعدی",back:"بازگشت",correct:"درست است",wrong:"اشتباه شد",answer:"پاسخ",explain:"توضیح",keywords:"کلمات کلیدی آلمانی",score:"امتیاز",progress:"پیشرفت",reset:"پیشرفت پاک شود؟",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"یادگیری داستانی و قدرتمند برای آزمون Fachkraft für Schutz und Sicherheit؛ جرم را پیدا کن، قانون را تشخیص بده، جمله آلمانی امتحان را بساز و هر روز قوی‌تر شو.",
   level:"سطح",xp:"XP",streak:"روز پیاپی",accuracy:"دقت",answered:"پاسخ داده‌شده",mastered:"کارت مسلط",mistakeCount:"اشتباه ثبت‌شده",
   choose:"گزینه درست را انتخاب کن",finished:"تمام شد",again:"دوباره تمرین کن",show:"نمایش پاسخ",known:"بلدم",hard:"سخت بود",unknown:"بلد نیستم",
   copy:"کپی متن آلمانی",check:"بررسی کن",build:"ساختن متن",time:"زمان",question:"سؤال",of:"از"},
-  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",spelling:"Rechtschreibung",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",sections:"5 Prüfungsbereiche",ihk:"IHK-Standard",schedule:"Zeitplan",
+  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",spelling:"Rechtschreibung",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",sections:"🎓 Lernen Schritt für Schritt",ihk:"IHK-Standard",schedule:"Zeitplan",
   start:"Start",next:"Weiter",back:"Zurück",correct:"Richtig",wrong:"Nicht richtig",answer:"Antwort",explain:"Erklärung",keywords:"Deutsche Schlüsselwörter",score:"Punkte",progress:"Fortschritt",reset:"Fortschritt löschen?",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"Starkes, storybasiertes Training für die IHK-Prüfung Fachkraft für Schutz und Sicherheit: Straftaten erkennen, Rechtsgrundlagen anwenden und prüfungssichere deutsche Sätze formulieren.",
@@ -24,7 +24,7 @@ const I18N = {
 };
 
 const MODES = [
-  ["dashboard","♛"],["sections","🏛️"],["ihk","📐"],["schedule","🗓️"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
+  ["sections","🎓"],["dashboard","♛"],["ihk","📐"],["schedule","🗓️"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
   ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["spelling","✏️"],["definitions","📖"],["muster","📝"],["mistakes","📓"]
 ];
 
@@ -181,6 +181,7 @@ function refreshVoiceNotes(){ $$(".voice-note").forEach(el=>{el.textContent=voic
 if("speechSynthesis" in window && window.speechSynthesis.addEventListener)
   window.speechSynthesis.addEventListener("voiceschanged",refreshVoiceNotes);
 function speakVoice(id,code){
+  stopAutoplay(false);
   const entry=voiceTexts[id]; if(!entry)return;
   if(!("speechSynthesis" in window)){voiceStatus(voiceNoteText());return;}
   const text=voiceClean(code==="fa"?entry.fa:entry.de,code);
@@ -252,12 +253,177 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-voice-rate]")){toggleVoiceRate();}
 });
 
+/* ---------- Autoplay lesson: speaks, then automatically advances; stops for practice/quiz ---------- */
+let autoplayToken=0;
+function autoplayState(){
+  if(typeof lessonSession==="undefined"||!lessonSession)return null;
+  lessonSession.autoplay=lessonSession.autoplay||{on:false,paused:false,langMode:"fa-de",segment:0,total:0};
+  return lessonSession.autoplay;
+}
+function autoplayStatus(msg){
+  $$(".autoplay-status").forEach(el=>{el.textContent=msg;});
+  const ap=autoplayState();
+  $$(".autoplay-progress i").forEach(el=>{
+    const phase=lessonSession?lessonSession.phase:0;
+    const frac=ap&&ap.total?Math.min(1,ap.segment/ap.total):0;
+    el.style.width=Math.round(((phase+frac)/5)*100)+"%";
+  });
+  $$(".autoplay-pause-btn").forEach(el=>{el.innerHTML=ap&&ap.paused
+    ?"▶️ "+(lang==="fa"?"ادامه صحبت":"Weiter sprechen")
+    :"⏸️ "+(lang==="fa"?"توقف":"Pause");});
+}
+function stopAutoplay(announce=true){
+  autoplayToken++;
+  const ap=autoplayState(); if(ap){ap.on=false;ap.paused=false;}
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  voiceSpeaking=false;voicePaused=false;
+  if(announce)autoplayStatus(lang==="fa"?"⏹️ پخش خودکار قطع شد.":"⏹️ Autoplay gestoppt.");
+}
+function toggleAutoplayPause(){
+  const ap=autoplayState(); if(!ap||!ap.on||!("speechSynthesis" in window))return;
+  if(window.speechSynthesis.paused){window.speechSynthesis.resume();ap.paused=false;
+    autoplayStatus(lang==="fa"?"▶️ صحبت ادامه دارد و خودش جلو می‌رود…":"▶️ Es spricht weiter und geht automatisch weiter…");}
+  else{window.speechSynthesis.pause();ap.paused=true;
+    autoplayStatus(lang==="fa"?"⏸️ متوقف شد؛ «ادامه صحبت» را بزن.":"⏸️ Pausiert; „Weiter sprechen“ antippen.");}
+}
+function setAutoplayLang(mode){
+  stopAutoplay(false);
+  const ap=autoplayState(); if(ap)ap.langMode=mode;
+  renderSectionLesson();
+}
+function lessonSpeechSegments(){
+  const s=lessonSession,sp=sectionPath(s.sectionId);
+  const step=SECTION_STEPS.find(x=>x.id===s.stepId),stepIndex=SECTION_STEPS.indexOf(step);
+  const seg=[]; const add=(fa,de,onStart)=>seg.push({fa,de,onStart});
+  if(s.phase===0){
+    add(sp.basicsFa+" "+step.descFa+" نکته‌های مهم: "+sp.tipsFa.join(" "),
+        sp.basicsDe+" "+step.descDe+" Wichtige Punkte: "+sp.tipsDe.join(" ")+" Formel: "+sp.formula);
+  }else if(s.phase===1){
+    add("این تصویر داستان این ماژول است: "+sp.visual[1]+". هر وقت سؤال این بخش را دیدی، اول همین شکل و فرمول را به یاد بیاور.",
+        "Dieses Bild ist die Geschichte dieses Moduls: "+sp.visual[2]+". Bei jeder Frage zuerst an dieses Bild und die Formel denken. Formel: "+sp.formula);
+    const hotspots=(typeof VOCAB!=="undefined"?VOCAB.filter(v=>v.group===sp.vocab):[]).slice(0,4);
+    hotspots.forEach((v,i)=>add(v.fa+". "+v.sentenceFa,v.word+". "+v.sentence,
+      ()=>{if(lessonSession&&lessonSession.phase===1){lessonSession.hotspot=i;renderSectionLesson();}}));
+  }else if(s.phase===2){
+    const cards=sectionCards(s.sectionId),c=cards[stepIndex%Math.max(1,cards.length)];
+    add("اول از حافظه جواب بده. "+c.frontFa,"Zuerst aus dem Gedächtnis antworten. "+c.frontDe,
+      ()=>{if(lessonSession&&lessonSession.phase===2&&lessonSession.cardShown){lessonSession.cardShown=false;renderSectionLesson();}});
+    add("حالا جواب کارت: "+(c.fa||"")+". "+(c.definitionFa||"")+" ترفند حفظ‌کردن: "+(c.shortcut||""),
+        "Jetzt die Kartenantwort: "+(c.back||"")+". Schlüsselwörter: "+(c.keywords||"")+". "+(c.sentence||""),
+      ()=>{if(lessonSession&&lessonSession.phase===2&&!lessonSession.cardShown){lessonSession.cardShown=true;renderSectionLesson();}});
+  }else if(s.phase===3){
+    add(step.descFa+" حالا نوبت تمرین توست. دکمه شروع تمرین را بزن؛ بعد از تمرین به همین مسیر برگرد و مینی‌امتحان بده.",
+        step.descDe+" Jetzt sind Sie mit der Übung dran. Übung starten, danach hierher zurückkommen und die Mini-Prüfung ablegen.");
+  }else if(s.submitted){
+    add(s.score>=2?"آفرین، قبول شدی و مرحله بعد باز شد.":"هنوز قبول نشدی. آموزش و کارت را دوباره ببین و دوباره تلاش کن.",
+        s.score>=2?"Gut gemacht, bestanden. Der nächste Schritt ist offen.":"Noch nicht bestanden. Erklärung und Karte wiederholen und erneut versuchen.");
+  }else{
+    add("چک دانش. سه سؤال. حداقل دو درست یعنی قبولی. حالا خودت جواب بده؛ صدا اینجا می‌ایستد.",
+        "Wissenscheck. Drei Fragen, mindestens zwei richtig bedeutet bestanden. Jetzt selbst antworten; die Stimme stoppt hier.");
+    s.questions.forEach((q,i)=>add("سؤال "+(i+1)+". "+q.promptFa,"Frage "+(i+1)+". "+q.promptDe));
+  }
+  return seg;
+}
+function speakAutoplaySegments(segments,done){
+  const ap=autoplayState(); if(!ap)return;
+  const token=++autoplayToken,queue=[];
+  segments.forEach(seg=>{
+    if(ap.langMode!=="de")queue.push({text:seg.fa,code:"fa",onStart:seg.onStart});
+    if(ap.langMode!=="fa")queue.push({text:seg.de,code:"de",onStart:ap.langMode==="de"?seg.onStart:null});
+  });
+  ap.total=Math.max(1,queue.length); ap.segment=0;
+  if(!("speechSynthesis" in window)){ap.on=false;autoplayStatus(voiceNoteText());return;}
+  let idx=0;
+  const next=()=>{
+    if(token!==autoplayToken||!ap.on)return;
+    if(idx>=queue.length){ap.segment=ap.total;autoplayStatus(lang==="fa"?"✅ این اسلاید تمام شد.":"✅ Diese Slide ist fertig.");done&&done();return;}
+    const item=queue[idx]; ap.segment=idx;
+    if(item.onStart)item.onStart();
+    const text=voiceClean(item.text,item.code),voice=voicePick(item.code);
+    if(!text||(item.code==="fa"&&!voice&&(window.speechSynthesis.getVoices()||[]).length)){
+      if(item.code==="fa"&&ap.langMode==="fa-de")
+        autoplayStatus(lang==="fa"?"ℹ️ صدای فارسی روی دستگاه نیست؛ با آلمانی ادامه می‌دهم.":"ℹ️ Keine persische Stimme; weiter auf Deutsch.");
+      idx++;next();return;
+    }
+    autoplayStatus(item.code==="fa"?"🔊 دارد فارسی توضیح می‌دهد و خودش جلو می‌رود…":"🔊 Deutsche Erklärung läuft und geht automatisch weiter…");
+    const chunks=voiceChunks(text); let ci=0;
+    const speakChunk=()=>{
+      if(token!==autoplayToken||!ap.on)return;
+      if(ci>=chunks.length){idx++;next();return;}
+      const u=new SpeechSynthesisUtterance(chunks[ci]);
+      u.lang=item.code==="fa"?"fa-IR":"de-DE"; if(voice)u.voice=voice;
+      u.rate=voiceRateValue(); u.pitch=1;
+      u.onend=()=>{ci++;speakChunk();};
+      u.onerror=()=>{ci++;speakChunk();};
+      window.speechSynthesis.speak(u);
+    };
+    speakChunk();
+  };
+  next();
+}
+function autoplayPhase(){
+  const ap=autoplayState(); if(!ap||!lessonSession)return;
+  ap.on=true; ap.paused=false;
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  speakAutoplaySegments(lessonSpeechSegments(),()=>{
+    if(!ap.on||!lessonSession)return;
+    if(lessonSession.phase<3){
+      lessonSession.phase++; lessonSession.hotspot=null;
+      renderSectionLesson(); autoplayPhase();
+    }else{
+      ap.on=false; ap.paused=false;
+      autoplayStatus(lessonSession.phase===3
+        ?(lang==="fa"?"✋ اینجا می‌ایستم؛ حالا تمرین را خودت انجام بده.":"✋ Hier stoppe ich; jetzt die Übung selbst machen.")
+        :(lang==="fa"?"✋ اینجا می‌ایستم؛ حالا سؤال‌ها را خودت جواب بده.":"✋ Hier stoppe ich; jetzt die Fragen selbst beantworten."));
+    }
+  });
+}
+function startAutoplay(langMode){
+  const ap=autoplayState(); if(!ap)return;
+  if(langMode)ap.langMode=langMode;
+  autoplayPhase();
+}
+function autoplayPanel(){
+  const ap=autoplayState()||{on:false,paused:false,langMode:"fa-de"};
+  const modeBtn=(mode,label)=>`<button type="button" class="${ap.langMode===mode?"gold-btn":"ghost-btn"} autoplay-lang-btn" onclick="setAutoplayLang('${mode}')">${label}</button>`;
+  return `<section class="autoplay-panel" aria-label="${lang==="fa"?"آموزش صوتی خودکار":"Automatische Sprachlehre"}">
+    <button type="button" class="gold-btn autoplay-play-btn" onclick="startAutoplay()">▶️🎧 ${lang==="fa"?"صحبت کن و جلو برو":"Sprich und geh weiter"}</button>
+    <div class="autoplay-lang" role="group" aria-label="${lang==="fa"?"زبان صحبت":"Sprache"}">
+      ${modeBtn("fa-de","🇮🇷 فارسی ← 🇩🇪 Deutsch")}${modeBtn("fa","🇮🇷 فقط فارسی")}${modeBtn("de","🇩🇪 Nur Deutsch")}
+    </div>
+    <div class="autoplay-controls">
+      <button type="button" class="ghost-btn autoplay-pause-btn" onclick="toggleAutoplayPause()">⏸️ ${lang==="fa"?"توقف":"Pause"}</button>
+      <button type="button" class="ghost-btn" onclick="stopAutoplay()">⏹️ ${lang==="fa"?"قطع":"Stopp"}</button>
+    </div>
+    <div class="progress autoplay-progress" aria-hidden="true"><i style="width:${lessonSession?Math.round((lessonSession.phase/5)*100):0}%"></i></div>
+    <p class="autoplay-status" aria-live="polite">${lang==="fa"?"دکمه بزرگ را بزن: اول فارسی، بعد آلمانی توضیح می‌دهد و خودش به اسلاید بعد می‌رود. در تمرین و کوییز می‌ایستد تا خودت جواب بدهی.":"Großen Knopf drücken: erst Persisch, dann Deutsch, automatisch zur nächsten Slide. Bei Übung und Quiz stoppt es für Ihre Antwort."}</p>
+  </section>`;
+}
+function todayLessonTarget(){
+  const entry=(typeof WEEK_SCHEDULE!=="undefined"?WEEK_SCHEDULE:[]).find(x=>x.day===new Date().getDay());
+  const ordered=[];
+  if(entry&&EXAM_AREAS.some(a=>a.id===entry.section))ordered.push(entry.section);
+  EXAM_AREAS.forEach(a=>{if(!ordered.includes(a.id))ordered.push(a.id);});
+  for(const id of ordered){
+    if(!moduleUnlocked(id))continue;
+    const next=nextSectionStep(id);
+    if(next)return {sectionId:id,stepId:next.id,area:sectionArea(id),step:next};
+  }
+  const first=EXAM_AREAS.find(a=>moduleUnlocked(a.id))||EXAM_AREAS[0];
+  return {sectionId:first.id,stepId:null,area:first,step:null};
+}
+function openTodayLesson(autoplay=false){
+  const target=todayLessonTarget();
+  if(target.stepId)openSectionLesson(target.sectionId,target.stepId,autoplay);
+  else renderSection(target.sectionId);
+}
+
 function renderNav(){
-  $("#mainNav").innerHTML = MODES.map(([id,icon])=>`<button type="button" data-mode="${id}" class="${id===currentMode?"active":""}">${icon} ${esc(t(id))}</button>`).join("");
+  $("#mainNav").innerHTML = MODES.map(([id,icon])=>`<button type="button" data-mode="${id}" class="${id==="sections"?"teach-nav":""} ${id===currentMode?"active":""}" ${id==="sections"?`aria-label="🎓 آموزش مرحله‌به‌مرحله / Lernen Schritt für Schritt"`:""}>${id==="sections"?"":icon+" "}${esc(t(id))}</button>`).join("");
   $$("#mainNav button").forEach(b=>b.onclick=()=>go(b.dataset.mode));
 }
 function go(mode){
-  currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer); stopVoice();
+  currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer); stopAutoplay(false); stopVoice();
   renderNav();
   const views={dashboard:renderDashboard,sections:renderSections,ihk:renderIhkStandard,schedule:renderSchedule,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
@@ -554,6 +720,7 @@ function sectionsPanel(){
   </section>`;
 }
 function renderSections(){
+  stopAutoplay(false);
   currentMode="sections";renderNav();
   $("#view").innerHTML=`
   <section class="hero glass"><div class="badge">🏛️ ${t("sections")}</div>
@@ -565,6 +732,7 @@ function renderSections(){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderSection(sectionId){
+  stopAutoplay(false);
   if(!moduleUnlocked(sectionId)){renderSections();return;}
   currentMode="sections";renderNav();
   const a=sectionArea(sectionId),sp=sectionPath(sectionId),next=nextSectionStep(sectionId),r=sectionProgress(sectionId);
@@ -670,11 +838,13 @@ function sectionPractice(sectionId,stepId){
   return startQuiz(sectionId,shuffle(sectionQuestions(sectionId)).slice(0,8));
 }
 let lessonSession=null;
-function openSectionLesson(sectionId,stepId){
+function openSectionLesson(sectionId,stepId,autoplay=false){
+  stopAutoplay(false);
   if(!moduleUnlocked(sectionId)){renderSections();return;}
   if(!sectionUnlocked(sectionId,stepId)){renderSection(sectionId);return;}
-  lessonSession={sectionId,stepId,phase:0,cardShown:false,hotspot:null,answers:{},submitted:false,score:0,questions:shuffle(sectionQuestions(sectionId)).slice(0,3)};
+  lessonSession={sectionId,stepId,phase:0,cardShown:false,hotspot:null,answers:{},submitted:false,score:0,questions:shuffle(sectionQuestions(sectionId)).slice(0,3),autoplay:{on:false,paused:false,langMode:"fa-de",segment:0,total:0}};
   renderSectionLesson();
+  if(autoplay)startAutoplay();
 }
 function lessonPhaseName(i){
   return [["📖","اسلاید آموزش","Erklärungs-Slide"],["🎯","شکل و نقطه‌های داغ","Bild und Hotspots"],["🃏","کارت کلیدی","Schlüsselkarte"],["🏋️","تمرین","Übung"],["✅","چک دانش","Wissenscheck"]][i];
@@ -700,7 +870,7 @@ function renderSectionLesson(){
     const active=s.hotspot!==null&&s.hotspot!==undefined?hotspots[s.hotspot]:null;
     body=`<h3>🎯 ${lang==="fa"?"شکل و نقطه‌های داغ؛ روی هر نقطه بزن":"Bild und Hotspots; tippe auf jeden Punkt"}</h3>
       <div class="hotspot-wrap">${cardVisual({name:a.de,visual:sp.visual})}
-        ${hotspots.map((v,i)=>`<button type="button" class="hotspot ${s.hotspot===i?"active":""}" style="inset-inline-start:${pos[i][0]};top:${pos[i][1]}" onclick="lessonSession.hotspot=${i};renderSectionLesson()" aria-label="${esc(v.word)}">${i+1}</button>`).join("")}
+        ${hotspots.map((v,i)=>`<button type="button" class="hotspot ${s.hotspot===i?"active":""}" style="inset-inline-start:${pos[i][0]};top:${pos[i][1]}" onclick="stopAutoplay(false);lessonSession.hotspot=${i};renderSectionLesson()" aria-label="${esc(v.word)}">${i+1}</button>`).join("")}
       </div>
       ${active?`<article class="mistake hotspot-card"><span class="badge">🎯 ${s.hotspot+1}/${hotspots.length}</span>
         <h3 class="de" dir="ltr">🇩🇪 ${esc(active.word)}</h3><p>🇮🇷 ${esc(active.fa)}</p>
@@ -725,7 +895,7 @@ function renderSectionLesson(){
       ${s.cardShown?voiceBar((c.fa||"")+". "+(c.definitionFa||"")+" ترفند حفظ‌کردن: "+(c.shortcut||""),
                              (c.back||"")+". Schlüsselwörter: "+(c.keywords||"")+". "+(c.sentence||""))
                    :voiceBar(c.frontFa,c.frontDe)}
-      ${s.cardShown?"":`<div class="actions center-actions"><button class="gold-btn big-btn" onclick="lessonSession.cardShown=true;renderSectionLesson()">👁️ ${t("show")}</button></div>`}`;
+      ${s.cardShown?"":`<div class="actions center-actions"><button class="gold-btn big-btn" onclick="stopAutoplay(false);lessonSession.cardShown=true;renderSectionLesson()">👁️ ${t("show")}</button></div>`}`;
   }else if(s.phase===3){
     body=`<h3>🏋️ ${lang==="fa"?"حالا تمرین واقعی این مرحله":"Jetzt die echte Übung dieses Schritts"}</h3>
       ${bilingualQuestion(step.descFa+" تمرین را انجام بده، بعد به همین مسیر برگرد و مینی‌امتحان بده.",
@@ -767,12 +937,13 @@ function renderSectionLesson(){
       <h2>${stepIndex+1}. ${step.icon} ${esc(step.fa)} · <span class="de" dir="ltr">${esc(step.de)}</span></h2></div>
       <button class="ghost-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"مسیر بخش":"Bereichsweg"}</button></div>
     <p class="small">🎞️ ${lang==="fa"?"اسلاید":"Slide"} ${s.phase+1} ${t("of")} 5 · IWCF-Style</p>
-    <div class="phase-tabs">${[0,1,2,3,4].map(i=>{const ph=lessonPhaseName(i);return `<button class="phase-tab ${i===s.phase?"active":""} ${i>s.phase?"locked":""}" ${i<=s.phase?`onclick="lessonSession.phase=${i};renderSectionLesson()"`:"disabled"}>${i>s.phase?"🔒":ph[0]} ${esc(lang==="fa"?ph[1]:ph[2])}</button>`;}).join("")}</div>
+    <div class="phase-tabs">${[0,1,2,3,4].map(i=>{const ph=lessonPhaseName(i);return `<button class="phase-tab ${i===s.phase?"active":""} ${i>s.phase?"locked":""}" ${i<=s.phase?`onclick="stopAutoplay(false);lessonSession.phase=${i};renderSectionLesson()"`:"disabled"}>${i>s.phase?"🔒":ph[0]} ${esc(lang==="fa"?ph[1]:ph[2])}</button>`;}).join("")}</div>
     <div class="progress"><i style="width:${(s.phase+1)/5*100}%"></i></div>
+    ${autoplayPanel()}
     ${body}
     <div class="actions" style="margin-top:20px">
-      ${s.phase>0?`<button class="ghost-btn big-btn" onclick="lessonSession.phase--;renderSectionLesson()">← ${lang==="fa"?"مرحله قبل":"Zurück"}</button>`:""}
-      ${s.phase<4?`<button class="gold-btn big-btn" onclick="lessonSession.phase++;renderSectionLesson()">${lang==="fa"?"فهمیدم، ادامه":"Verstanden, weiter"} →</button>`:""}
+      ${s.phase>0?`<button class="ghost-btn big-btn" onclick="stopAutoplay(false);lessonSession.phase--;renderSectionLesson()">← ${lang==="fa"?"مرحله قبل":"Zurück"}</button>`:""}
+      ${s.phase<4?`<button class="gold-btn big-btn" onclick="stopAutoplay(false);lessonSession.phase++;renderSectionLesson()">${lang==="fa"?"فهمیدم، ادامه":"Verstanden, weiter"} →</button>`:""}
     </div>
   </section>`;
   window.scrollTo({top:0,behavior:"smooth"});
@@ -1042,7 +1213,13 @@ function calcIhkResult(){
 
 function renderDashboard(){
   const acc=state.answered?Math.round(state.correct/state.answered*100):0;
+  const todayTarget=todayLessonTarget();
   $("#view").innerHTML=`
+  <section class="teach-hero glass">
+    <button type="button" class="gold-btn teach-main-btn" onclick="go('sections')">🎓 ${lang==="fa"?"آموزش مرحله‌به‌مرحله":"Lernen Schritt für Schritt"}<span class="de" dir="ltr">${lang==="fa"?"Lernen Schritt für Schritt":"آموزش مرحله‌به‌مرحله"}</span></button>
+    <p>${lang==="fa"?"از اینجا شروع کن: پنج بخش امتحان جدا جدا؛ توضیح، شکل، کارت، تمرین و مینی‌امتحان.":"Hier starten: fünf Prüfungsbereiche getrennt; Erklärung, Bild, Karte, Übung und Mini-Prüfung."}</p>
+    <button type="button" class="ghost-btn teach-today-btn" onclick="openTodayLesson(true)">🎧▶️ ${lang==="fa"?"درس امروز: صحبت کن و جلو برو":"Heutige Lektion: sprich und geh weiter"}${todayTarget.step?` · ${todayTarget.step.icon} ${esc(lang==="fa"?todayTarget.area.fa:todayTarget.area.de)} — ${esc(lang==="fa"?todayTarget.step.fa:todayTarget.step.de)}`:""}</button>
+  </section>
   <section class="hero glass">
     <div class="hero-glow"></div>
     <div class="badge">♛ ${esc(t("heroSub"))}</div>
