@@ -7,14 +7,14 @@ const sample = (arr,n,excludeId) => shuffle(arr.filter(x=>x.id!==excludeId)).sli
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 const I18N = {
-  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",muster:"نمونه سؤالات",daily:"۱۰ سؤال امروز",
+  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",
   start:"شروع",next:"بعدی",back:"بازگشت",correct:"درست است",wrong:"اشتباه شد",answer:"پاسخ",explain:"توضیح",keywords:"کلمات کلیدی آلمانی",score:"امتیاز",progress:"پیشرفت",reset:"پیشرفت پاک شود؟",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"یادگیری داستانی و قدرتمند برای آزمون Fachkraft für Schutz und Sicherheit؛ جرم را پیدا کن، قانون را تشخیص بده، جمله آلمانی امتحان را بساز و هر روز قوی‌تر شو.",
   level:"سطح",xp:"XP",streak:"روز پیاپی",accuracy:"دقت",answered:"پاسخ داده‌شده",mastered:"کارت مسلط",mistakeCount:"اشتباه ثبت‌شده",
   choose:"گزینه درست را انتخاب کن",finished:"تمام شد",again:"دوباره تمرین کن",show:"نمایش پاسخ",known:"بلدم",hard:"سخت بود",unknown:"بلد نیستم",
   copy:"کپی متن آلمانی",check:"بررسی کن",build:"ساختن متن",time:"زمان",question:"سؤال",of:"از"},
-  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",muster:"Musterfragen",daily:"Tägliche 10",
+  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",
   start:"Start",next:"Weiter",back:"Zurück",correct:"Richtig",wrong:"Nicht richtig",answer:"Antwort",explain:"Erklärung",keywords:"Deutsche Schlüsselwörter",score:"Punkte",progress:"Fortschritt",reset:"Fortschritt löschen?",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"Starkes, storybasiertes Training für die IHK-Prüfung Fachkraft für Schutz und Sicherheit: Straftaten erkennen, Rechtsgrundlagen anwenden und prüfungssichere deutsche Sätze formulieren.",
@@ -25,7 +25,7 @@ const I18N = {
 
 const MODES = [
   ["dashboard","♛"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
-  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["muster","📝"],["mistakes","📓"]
+  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["definitions","📖"],["muster","📝"],["mistakes","📓"]
 ];
 
 let state = loadState();
@@ -107,7 +107,7 @@ function scheduleSrs(id,grade){
 }
 function dueCards(){
   const end=new Date();end.setHours(23,59,59,999);
-  const ids=new Set([...CRIMES,...BGB_ITEMS,...RECHT_ITEMS].map(x=>x.id));
+  const ids=new Set([...CRIMES,...BGB_ITEMS,...RECHT_ITEMS,...GENERAL_CONCEPTS].map(x=>x.id));
   return [...ids].filter(id=>state.srs[id] && state.srs[id].due<=end.getTime()).map(id=>({id}));
 }
 function dueCount(){return dueCards().length;}
@@ -147,15 +147,15 @@ function go(mode){
   const views={dashboard:renderDashboard,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),cards:renderCards,sentence:renderSentence,konzept:renderKonzept,
-    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,muster:renderMusterHome,mistakes:renderMistakes};
+    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,definitions:renderDefinitionsHome,muster:renderMusterHome,mistakes:renderMistakes};
   (views[mode]||renderDashboard)();
   $("#view").focus({preventScroll:true}); window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function dashboardCards(){
   const desc={
-    fa:{daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح."},
-    de:{daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur."}
+    fa:{daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح.",definitions:"همه تعریف‌ها: ۵۶ جرم StGB، ۱۳ ماده BGB، دلیل‌های موجه، تخلف‌های اداری و مفاهیم عمومی، با داستان و جمله امتحانی."},
+    de:{daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur.",definitions:"Alle Definitionen: 56 Straftaten StGB, 13 BGB-Regeln, Rechtfertigungsgründe, Ordnungswidrigkeiten und allgemeine Begriffe, mit Geschichte und Prüfungssatz."}
   }[lang];
   return MODES.filter(([id])=>id!=="dashboard").map(([id,icon])=>`
     <article class="card mode-card">
@@ -321,25 +321,40 @@ function renderExamHome(){
 }
 
 /* ---------- Question builders ---------- */
+function opt(fa,de){return {fa:String(fa||de||""),de:String(de||fa||""),value:String(de||fa||"")+"||"+String(fa||de||"")};}
+function normalizeOption(o){
+  if(o&&typeof o==="object")return opt(o.fa,o.de);
+  const s=String(o||"");
+  if(s.includes(" — ")){const [a,b]=s.split(" — ");return /[\u0600-\u06FF]/.test(a)?opt(a,b):opt(b,a);}
+  return /[\u0600-\u06FF]/.test(s)?opt(s,s):opt(s,s);
+}
+function bilingualOption(o){
+  const n=normalizeOption(o);
+  const fa=`<span class="option-fa" dir="rtl" lang="fa">🇮🇷 ${esc(n.fa)}</span>`;
+  const de=`<span class="option-de de" dir="ltr" lang="de">🇩🇪 ${esc(n.de)}</span>`;
+  return lang==="de"?de+fa:fa+de;
+}
+function optionText(o){const n=normalizeOption(o);return n.fa+" / "+n.de;}
 function mc(id,promptFa,promptDe,correct,distractors,explainFa,explainDe,keywords,sentence){
-  const options=shuffle([correct,...distractors.slice(0,3)]);
+  const correctOpt=normalizeOption(correct);
+  const options=shuffle([correctOpt,...distractors.slice(0,3).map(normalizeOption)]);
   const difficulty=Math.min(3,1+Math.floor(((keywords||"").length+(promptDe||"").length)/90));
-  return {id,promptFa,promptDe,options,answer:options.indexOf(correct),answerText:correct,explainFa,explainDe,keywords,sentence,category:"mixed",difficulty};
+  return {id,promptFa,promptDe,options,answer:options.indexOf(correctOpt),answerText:optionText(correctOpt),answerValue:correctOpt.value,explainFa,explainDe,keywords,sentence,category:"mixed",difficulty};
 }
 function crimeQuestion(c){
-  const wrong=sample(CRIMES,3,c.id).map(x=>`${x.name} ${x.para}`);
+  const wrong=sample(CRIMES,3,c.id).map(x=>opt(`${x.fa} ${x.para}`,`${x.name} ${x.para}`));
   return mc(c.id,
     `داستان: ${c.clue}\nچه جرمی است؟`,
     `Fall: ${c.clueDe}\nWelche Straftat liegt vor?`,
-    `${c.name} ${c.para}`,wrong,
-    `${c.fa}. میانبر: ${c.shortcut}. بررسی TRS: اول عناصر جرم، بعد دلیل موجه، بعد عمد و مسئولیت.`,
+    opt(`${c.fa} ${c.para}`,`${c.name} ${c.para}`),wrong,
+    `${c.definitionFa||c.fa} میانبر: ${c.shortcut}. بررسی TRS: اول عناصر جرم، بعد دلیل موجه، بعد عمد و مسئولیت.`,
     `${c.name} ${c.para}. Prüfung: Tatbestand, Rechtswidrigkeit, Schuld.`,
     c.keywords,
     `Es liegt ${c.name} nach ${c.para} vor. Zuerst prüfe ich den Tatbestand, danach die Rechtswidrigkeit und zuletzt die Schuld.`);
 }
 function scenarioQuestion(s){
-  const wrong=sample(SCENARIOS,3,s.id).map(x=>x.answer);
-  return mc(s.id,`موقعیت: ${s.clue}\nاقدام درست چیست؟`,`Situation: ${s.clueDe}\nWas ist die richtige Maßnahme?`,s.answer,wrong,
+  const wrong=sample(SCENARIOS,3,s.id).map(x=>opt(x.answer,x.answerDe||x.keywords));
+  return mc(s.id,`موقعیت: ${s.clue}\nاقدام درست چیست؟`,`Situation: ${s.clueDe}\nWas ist die richtige Maßnahme?`,opt(s.answer,s.answerDe||s.keywords),wrong,
     "فرمول: خطر را تشخیص بده، افراد را امن کن، فاصله بگیر، تنش را کم کن، کمک خبر کن، ثبت کن.",
     "Gefahr erkennen, Personen schützen, Abstand halten, deeskalieren, Hilfe alarmieren, dokumentieren.",
     s.keywords,s.keywords+".");
@@ -351,47 +366,47 @@ function trsQuestions(){
     mc("trs-1","در فرمول TRS، حرف T یعنی چه؟","Was bedeutet T in TRS?","Tatbestand — عناصر قانونی جرم",["Rechtswidrigkeit — غیرقانونی بودن","Schuld — مسئولیت","Täter — مجرم"],"Tatbestand یعنی اتفاق با تعریف قانون جور است یا نه.","Tatbestand: Erfüllt die Handlung die gesetzlichen Merkmale?","Tatbestand, Merkmale, Handlung","Zuerst prüfe ich den Tatbestand."),
     mc("trs-2","در فرمول TRS، حرف R یعنی چه؟","Was bedeutet R in TRS?","Rechtswidrigkeit — آیا دلیل موجه وجود دارد؟",["Tatbestand — عناصر جرم","Schuld — مسئولیت","Recht — قانون"],"در R دنبال Notwehr، Notstand، Einwilligung و دلیل موجه می‌گردیم.","Rechtswidrigkeit entfällt bei einem Rechtfertigungsgrund.","Rechtswidrigkeit, Rechtfertigungsgrund, Notwehr","Danach prüfe ich die Rechtswidrigkeit."),
     mc("trs-3","در فرمول TRS، حرف S یعنی چه؟","Was bedeutet S in TRS?","Schuld — عمد و مسئولیت فرد",["Straftat — جرم","Sicherheit — امنیت","Sachbeschädigung — خسارت"],"Schuld یعنی فرد عمداً و با توانایی فهم کار را انجام داده است.","Schuld bedeutet Vorsatz und Schuldfähigkeit.","Schuld, Vorsatz, Schuldfähigkeit","Zuletzt prüfe ich die Schuld."),
-    mc("trs-4","مهاجم حمله می‌کند و برای دفاع او را هل می‌دهی. این در کدام مرحله بررسی می‌شود؟","Notwehr wird in welcher Stufe geprüft?","R — Rechtswidrigkeit",["T — Tatbestand","S — Schuld","هیچ‌کدام"],"Notwehr دلیل موجه است و Rechtswidrigkeit را از بین می‌برد.","Notwehr ist ein Rechtfertigungsgrund.","Notwehr §32 StGB, Rechtfertigungsgrund","Ich handle in Notwehr nach §32 StGB."),
-    mc("trs-5","کودک خردسال مال دیگری را برمی‌دارد. مشکل اصلی در کدام مرحله است؟","Ein kleines Kind nimmt eine fremde Sache. Welche Stufe ist problematisch?","S — Schuld",["T — Tatbestand","R — Rechtswidrigkeit","Hausrecht"],"کودک خردسال مسئولیت کیفری ندارد؛ موضوع Schuld است.","Kinder unter 14 Jahren sind schuldunfähig.","Schuldunfähigkeit, Kind, §19 StGB","Es fehlt an der Schuld.")
+    mc("trs-4","مهاجم حمله می‌کند و برای دفاع او را هل می‌دهی. این در کدام مرحله بررسی می‌شود؟","Notwehr wird in welcher Stufe geprüft?","R — Rechtswidrigkeit",["T — Tatbestand","S — Schuld",opt("هیچ‌کدام","Keine davon")],"Notwehr دلیل موجه است و Rechtswidrigkeit را از بین می‌برد.","Notwehr ist ein Rechtfertigungsgrund.","Notwehr §32 StGB, Rechtfertigungsgrund","Ich handle in Notwehr nach §32 StGB."),
+    mc("trs-5","کودک خردسال مال دیگری را برمی‌دارد. مشکل اصلی در کدام مرحله است؟","Ein kleines Kind nimmt eine fremde Sache. Welche Stufe ist problematisch?","S — Schuld",["T — Tatbestand","R — Rechtswidrigkeit",opt("حق صاحب ملک","Hausrecht")],"کودک خردسال مسئولیت کیفری ندارد؛ موضوع Schuld است.","Kinder unter 14 Jahren sind schuldunfähig.","Schuldunfähigkeit, Kind, §19 StGB","Es fehlt an der Schuld.")
   ];
   return shuffle([...tagCategory(base,"trs"),...tagCategory(shuffle(CRIMES).slice(0,12).map(crimeQuestion),"stgb")]);
 }
 function bgbQuestions(){
   const items=BGB_ITEMS.map(b=>{
-    const wrong=sample(BGB_ITEMS,3,b.id).map(x=>`${x.name} ${x.para}`);
-    return mc(b.id,`داستان: ${b.clue}\nکدام ماده BGB است؟`,`Fall: ${b.clueDe}\nWelche BGB-Regel passt?`,`${b.name} ${b.para}`,wrong,
-      `${b.fa}. میانبر: ${b.shortcut}. ${b.parallel}.`,`${b.name} ${b.para}: ${b.keywords}.`,b.keywords,`Hier gilt ${b.name} nach ${b.para}.`);
+    const wrong=sample(BGB_ITEMS,3,b.id).map(x=>opt(`${x.fa} ${x.para}`,`${x.name} ${x.para}`));
+    return mc(b.id,`داستان: ${b.clue}\nکدام ماده BGB است؟`,`Fall: ${b.clueDe}\nWelche BGB-Regel passt?`,opt(`${b.fa} ${b.para}`,`${b.name} ${b.para}`),wrong,
+      `${b.definitionFa||b.fa} میانبر: ${b.shortcut}. ${b.parallel}.`,`${b.name} ${b.para}: ${b.keywords}.`,b.keywords,`Hier gilt ${b.name} nach ${b.para}.`);
   });
   const classify=[
-    mc("bgb-class-1","شیشه مغازه شکسته؛ صاحب مغازه پول خسارت می‌خواهد. این بخش چیست؟","Schadensersatz ist welcher Bereich?","BGB §823 — جبران خسارت مدنی",["StGB §303 — فقط جرم","Ordnungswidrigkeit","§127 StPO"],"پول خسارت BGB است؛ خود شکستن شیشه می‌تواند §303 StGB هم باشد.","Schadensersatz: §823 BGB. Sachbeschädigung: §303 StGB.","Schadensersatz, unerlaubte Handlung","Der Schaden ist nach §823 BGB zu ersetzen."),
-    mc("bgb-class-2","دزد با تهدید چاقو پول صندوق را می‌گیرد. این چیست؟","Raub ist welcher Bereich?","StGB §249 — جرم زورگیری",["BGB §812","BGB §854","Ordnungswidrigkeit"],"گرفتن مال با تهدید جرم Raub است.","Raub nach §249 StGB.","Raub, Gewalt, Drohung","Es liegt Raub nach §249 StGB vor."),
-    mc("bgb-class-3","نگهبان از طرف صاحب ساختمان درها را کنترل می‌کند. او چیست؟","Die Sicherheitskraft kontrolliert Türen für den Eigentümer. Sie ist ...","Besitzdiener §855 BGB",["Eigentümer §903 BGB","Polizei","Täter"],"نگهبان مالک نیست؛ Besitzdiener است.","Die Sicherheitskraft ist Besitzdiener nach §855 BGB.","Besitzdiener, für einen anderen","Die Sicherheitskraft ist Besitzdiener nach §855 BGB.")
+    mc("bgb-class-1","شیشه مغازه شکسته؛ صاحب مغازه پول خسارت می‌خواهد. این بخش چیست؟","Schadensersatz ist welcher Bereich?",opt("جبران خسارت مدنی §823 BGB","Schadensersatz §823 BGB"),[opt("خسارت به مال §303 StGB","Sachbeschädigung §303 StGB"),opt("تخلف اداری","Ordnungswidrigkeit"),opt("بازداشت موقت §127 StPO","Vorläufige Festnahme §127 StPO")],"پول خسارت BGB است؛ خود شکستن شیشه می‌تواند §303 StGB هم باشد.","Schadensersatz: §823 BGB. Sachbeschädigung: §303 StGB.","Schadensersatz, unerlaubte Handlung","Der Schaden ist nach §823 BGB zu ersetzen."),
+    mc("bgb-class-2","دزد با تهدید چاقو پول صندوق را می‌گیرد. این چیست؟","Raub ist welcher Bereich?",opt("زورگیری §249 StGB","Raub §249 StGB"),[opt("داراشدن بدون دلیل §812 BGB","Ungerechtfertigte Bereicherung §812 BGB"),opt("تصرف مال §854 BGB","Besitz §854 BGB"),opt("تخلف اداری","Ordnungswidrigkeit")],"گرفتن مال با تهدید جرم Raub است.","Raub nach §249 StGB.","Raub, Gewalt, Drohung","Es liegt Raub nach §249 StGB vor."),
+    mc("bgb-class-3","نگهبان از طرف صاحب ساختمان درها را کنترل می‌کند. او چیست؟","Die Sicherheitskraft kontrolliert Türen für den Eigentümer. Sie ist ...",opt("نگهبان از طرف صاحب مال §855 BGB","Besitzdiener §855 BGB"),[opt("مالک §903 BGB","Eigentümer §903 BGB"),opt("پلیس","Polizei"),opt("مجرم","Täter")],"نگهبان مالک نیست؛ Besitzdiener است.","Die Sicherheitskraft ist Besitzdiener nach §855 BGB.","Besitzdiener, für einen anderen","Die Sicherheitskraft ist Besitzdiener nach §855 BGB.")
   ];
   return shuffle([...tagCategory(items,"bgb"),...tagCategory(classify,"bgb")]);
 }
 function rechtQuestions(){
   return tagCategory(shuffle(RECHT_ITEMS.map(r=>{
-    const wrong=sample(RECHT_ITEMS,3,r.id).map(x=>`${x.name} ${x.para}`);
-    return mc(r.id,`داستان: ${r.clue}\nدلیل موجه چیست؟`,`Fall: ${r.clueDe}\nWelcher Rechtfertigungsgrund liegt vor?`,`${r.name} ${r.para}`,wrong,
-      `${r.fa}. کلید: ${r.shortcut}. دام امتحانی: ${r.trap}.`,`${r.name} ${r.para}. Schlüssel: ${r.keywords}.`,r.keywords,r.sentence);
+    const wrong=sample(RECHT_ITEMS,3,r.id).map(x=>opt(`${x.fa} ${x.para}`,`${x.name} ${x.para}`));
+    return mc(r.id,`داستان: ${r.clue}\nدلیل موجه چیست؟`,`Fall: ${r.clueDe}\nWelcher Rechtfertigungsgrund liegt vor?`,opt(`${r.fa} ${r.para}`,`${r.name} ${r.para}`),wrong,
+      `${r.definitionFa||r.fa} کلید: ${r.shortcut}. دام امتحانی: ${r.trap}.`,`${r.name} ${r.para}. Schlüssel: ${r.keywords}.`,r.keywords,r.sentence);
   })),"recht");
 }
 function owiQuestions(){
   const items=OWI_ITEMS.map(o=>{
-    const wrong=sample(OWI_ITEMS,3,o.id).map(x=>`${x.name} (${x.para})`);
-    return mc(o.id,`موقعیت: ${o.fa}. این تخلف مربوط به کدام حوزه است؟`,`Situation: ${o.clueDe}\nZu welchem Bereich gehört dieser Verstoß?`,`${o.name} (${o.para})`,wrong,
+    const wrong=sample(OWI_ITEMS,3,o.id).map(x=>opt(`${x.nameFa||x.fa} (${x.para})`,`${x.name} (${x.para})`));
+    return mc(o.id,`موقعیت: ${o.fa}. این تخلف مربوط به کدام حوزه است؟`,`Situation: ${o.clueDe}\nZu welchem Bereich gehört dieser Verstoß?`,opt(`${o.nameFa||o.fa} (${o.para})`,`${o.name} (${o.para})`),wrong,
       "تخلف اداری معمولاً Bußgeld دارد، زندان ندارد. نگهبان ثبت و گزارش می‌کند، جریمه صادر نمی‌کند.",
       "Ordnungswidrigkeit: Bußgeld, keine Freiheitsstrafe. Feststellen, dokumentieren, melden.",
       o.keywords,"Ich stelle den Verstoß fest, dokumentiere ihn und informiere den Vorgesetzten.");
   });
-  const classify=mc("owi-class","جریمه پولی اداره، بدون زندان و سابقه جرم، چیست؟","Bußgeld ohne Freiheitsstrafe ist ...","Ordnungswidrigkeit — تخلف اداری",["Straftat — جرم کیفری","BGB §823","Notwehr"],
+  const classify=mc("owi-class","جریمه پولی اداره، بدون زندان و سابقه جرم، چیست؟","Bußgeld ohne Freiheitsstrafe ist ...",opt("تخلف اداری","Ordnungswidrigkeit"),[opt("جرم کیفری","Straftat"),opt("جبران خسارت §823 BGB","Schadensersatz §823 BGB"),opt("دفاع مشروع","Notwehr")],
     "Ordnungswidrigkeit یعنی تخلف اداری و Bußgeld.","Ordnungswidrigkeit bedeutet Bußgeld.","Bußgeld, Behörde, Ordnungsamt","Es handelt sich um eine Ordnungswidrigkeit.");
   return tagCategory(shuffle([...items,classify]),"owi");
 }
 function wisoQuestions(){
   return tagCategory(WISO.map(w=>{
-    const wrong=sample(WISO,3,w.id).map(x=>x.answer);
-    return mc(w.id,w.qFa,w.q,w.answer,wrong,`پاسخ: ${w.answer}.`,`Antwort: ${w.answer}.`,w.keywords,`${w.answer}.`);
+    const wrong=sample(WISO,3,w.id).map(x=>opt(x.fa,x.answer));
+    return mc(w.id,w.qFa,w.q,opt(w.fa,w.answer),wrong,`پاسخ: ${w.answer}.`,`Antwort: ${w.answer}.`,w.keywords,`${w.answer}.`);
   }),"wiso");
 }
 function dueFirst(qs){
@@ -456,7 +471,7 @@ function renderQuestion(){
     <p class="retrieval-note">🧠 ${lang==="fa"?"اول از حافظه‌ات جواب بده؛ کلمات کلیدی بعد از تلاشت نشان داده می‌شوند.":"Antworte zuerst aus dem Gedächtnis; Schlüsselwörter erscheinen erst nach deinem Versuch."}</p>
     ${bilingualQuestion(q.promptFa,q.promptDe)}
     <div class="options">
-      ${q.options.map((o,i)=>`<button type="button" class="option-btn ${/[\u0600-\u06FF]/.test(o)?"fa":"de"}" data-i="${i}">${esc(o)}</button>`).join("")}
+      ${q.options.map((o,i)=>`<button type="button" class="option-btn bilingual-option" data-i="${i}">${bilingualOption(o)}</button>`).join("")}
     </div>
     <div id="confidence"></div>
     <div id="feedback"></div>
@@ -471,9 +486,9 @@ function selectAnswer(i){
     <div class="confidence-box">
       <h4>🎯 ${lang==="fa"?"قبل از دیدن جواب: چقدر مطمئنی؟":"Vor der Auflösung: Wie sicher bist du?"}</h4>
       <div class="actions center-actions">
-        <button class="gold-btn big-btn" onclick="answerQuestion('sure')">💪 ${lang==="fa"?"مطمئنم":"Sicher"}</button>
-        <button class="ghost-btn big-btn" onclick="answerQuestion('unsure')">🤔 ${lang==="fa"?"شک دارم":"Unsicher"}</button>
-        <button class="ghost-btn big-btn" onclick="answerQuestion('guess')">🎲 ${lang==="fa"?"حدس زدم":"Geraten"}</button>
+        <button class="gold-btn big-btn" onclick="answerQuestion('sure')">💪 مطمئنم · <span class="de" dir="ltr">Sicher</span></button>
+        <button class="ghost-btn big-btn" onclick="answerQuestion('unsure')">🤔 شک دارم · <span class="de" dir="ltr">Unsicher</span></button>
+        <button class="ghost-btn big-btn" onclick="answerQuestion('guess')">🎲 حدس زدم · <span class="de" dir="ltr">Geraten</span></button>
       </div>
     </div>`;
   $("#confidence").scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -501,12 +516,12 @@ function answerQuestion(confidence){
   const cal=state.calibration[confidence]||(state.calibration[confidence]={n:0,ok:0});
   cal.n++; if(ok)cal.ok++;
   if(confidence!=="guess"&&ok)state.xp+=3; /* calibrated mastery, not clicks */
-  record(quiz.mode,ok,q,q.options[i]);
+  record(quiz.mode,ok,q,optionText(q.options[i]));
   adaptDifficulty(ok);
   if(!ok){
     /* successive relearning: same item returns later in this session until correct once */
     const retry={...q,retry:true,options:shuffle(q.options)};
-    retry.answer=retry.options.indexOf(q.answerText);
+    retry.answer=retry.options.findIndex(o=>normalizeOption(o).value===q.answerValue);
     const insertAt=Math.min(quiz.questions.length,quiz.index+4);
     quiz.questions.splice(insertAt,0,retry);
   }
@@ -517,8 +532,8 @@ function answerQuestion(confidence){
     <div class="feedback ${ok?"good":"bad"}">
       <h4>${ok?"✅ "+t("correct"):"❌ "+t("wrong")}</h4>
       <p>${esc(calibrationText(confidence,ok))}</p>
-      <p><b>${t("answer")}:</b> <span class="de">${esc(q.answerText)}</span>
-      ${!ok?`<br><span class="small">❌ ${lang==="fa"?"انتخاب تو":"Deine Wahl"}: ${esc(q.options[i])} · 🔁 ${lang==="fa"?"همین سؤال در همین جلسه دوباره می‌آید تا یک بار درست بزنی.":"Diese Frage kommt in dieser Sitzung wieder, bis du sie einmal richtig hast."}</span>`:""}
+      <p><b>${t("answer")}:</b> ${bilingualOption(q.options[q.answer])}
+      ${!ok?`<br><span class="small">❌ ${lang==="fa"?"انتخاب تو":"Deine Wahl"}: ${esc(optionText(q.options[i]))} · 🔁 ${lang==="fa"?"همین سؤال در همین جلسه دوباره می‌آید تا یک بار درست بزنی.":"Diese Frage kommt in dieser Sitzung wieder, bis du sie einmal richtig hast."}</span>`:""}
       <br><span class="small">📅 ${lang==="fa"?"مرور بعدی":"Nächste Wiederholung"}: ${esc(dueLabel(due))} · ${difficultyLabel()}</span></p>
       <div class="why-box">
         <h4>🤔 ${lang==="fa"?"چرا؟ دلیلت را در یک جمله بنویس":"Warum? Schreibe deine Begründung in einem Satz"}</h4>
@@ -568,9 +583,10 @@ function finishQuiz(timeout=false){
 /* ---------- Flashcards SRS ---------- */
 function allCards(){
   return [
-    ...CRIMES.map(c=>({id:c.id,name:c.name,visual:sceneFor(c.name),frontFa:`${c.clue}\nچه جرمی است؟`,frontDe:`${c.clueDe}\nWelche Straftat liegt vor?`,back:`${c.name} ${c.para}`,fa:c.fa,shortcut:c.shortcut,keywords:c.keywords})),
-    ...BGB_ITEMS.map(b=>({id:b.id,name:b.name,visual:sceneFor(b.name),frontFa:`${b.clue}\nکدام ماده BGB است؟`,frontDe:`${b.clueDe}\nWelche BGB-Regel passt?`,back:`${b.name} ${b.para}`,fa:b.fa,shortcut:b.shortcut,keywords:b.keywords})),
-    ...RECHT_ITEMS.map(r=>({id:r.id,name:r.name,visual:sceneFor(r.name),frontFa:`${r.clue}\nدلیل موجه چیست؟`,frontDe:`${r.clueDe}\nWelcher Rechtfertigungsgrund liegt vor?`,back:`${r.name} ${r.para}`,fa:r.fa,shortcut:r.shortcut,keywords:r.keywords,sentence:r.sentence}))
+    ...CRIMES.map(c=>({id:c.id,name:c.name,visual:sceneFor(c.name),frontFa:`${c.clue}\nچه جرمی است؟`,frontDe:`${c.clueDe}\nWelche Straftat liegt vor?`,back:`${c.name} ${c.para}`,fa:c.fa,definitionFa:c.definitionFa,shortcut:c.shortcut,keywords:c.keywords,sentence:c.sentence})),
+    ...BGB_ITEMS.map(b=>({id:b.id,name:b.name,visual:sceneFor(b.name),frontFa:`${b.clue}\nکدام ماده BGB است؟`,frontDe:`${b.clueDe}\nWelche BGB-Regel passt?`,back:`${b.name} ${b.para}`,fa:b.fa,definitionFa:b.definitionFa,shortcut:b.shortcut,keywords:b.keywords,sentence:b.sentence})),
+    ...RECHT_ITEMS.map(r=>({id:r.id,name:r.name,visual:sceneFor(r.name),frontFa:`${r.clue}\nدلیل موجه چیست؟`,frontDe:`${r.clueDe}\nWelcher Rechtfertigungsgrund liegt vor?`,back:`${r.name} ${r.para}`,fa:r.fa,definitionFa:r.definitionFa,shortcut:r.shortcut,keywords:r.keywords,sentence:r.sentence})),
+    ...GENERAL_CONCEPTS.map(x=>({id:x.id,name:x.name,visual:sceneFor(x.name),frontFa:`${x.clue}\nاین مفهوم چیست؟`,frontDe:`${x.clueDe}\nWelcher Begriff ist das?`,back:`${x.name} ${x.para}`,fa:x.fa,definitionFa:x.definitionFa,shortcut:x.shortcut,keywords:x.keywords,sentence:x.sentence}))
   ];
 }
 function renderCards(){
@@ -581,14 +597,14 @@ function renderCards(){
   /* Interleave categories among due first, then new cards; session of 20 */
   const byCat={};
   [...due,...fresh].forEach(c=>{
-    const cat=c.id.startsWith("crime")?"stgb":c.id.startsWith("bgb")?"bgb":"recht";
+    const cat=c.id.startsWith("crime")?"stgb":c.id.startsWith("bgb")?"bgb":c.id.startsWith("concept")?"concept":"recht";
     (byCat[cat]=byCat[cat]||[]).push(c);
   });
   const queue=[];
   let added=true;
   while(added&&queue.length<20){
     added=false;
-    for(const cat of ["stgb","bgb","recht"]){
+    for(const cat of ["stgb","bgb","recht","concept"]){
       const c=(byCat[cat]||[]).shift();
       if(c&&queue.length<20){queue.push(c);added=true;}
     }
@@ -626,6 +642,7 @@ function renderCard(){
         <div class="big de" dir="ltr">${esc(c.back)}</div>
         <p>${esc(c.fa)}</p>
         <p class="small">🎯 ${lang==="fa"?"اعتماد تو قبل از برگرداندن کارت":"Deine Sicherheit vor dem Umdrehen"}: ${cardSession.confidence==="sure"?"💪":cardSession.confidence==="guess"?"🎲":"🤔"}</p>
+        ${c.definitionFa?`<p>📖 ${esc(c.definitionFa)}</p>`:""}
         <p class="memory-trick">🧠 ${lang==="de"?"Merktrick":"ترفند حفظ‌کردن"}: ${esc(c.shortcut)}</p>
         <div class="keywords" dir="ltr">${esc(c.keywords).split(",").map(k=>`<span>${esc(k.trim())}</span>`).join("")}</div>
         ${c.sentence?`<div class="sentence de" dir="ltr">🇩🇪 ${esc(c.sentence)}</div>`:""}
@@ -637,13 +654,13 @@ function renderCard(){
     </div>
     <div class="actions center-actions">
       ${cardSession.shown?`
-        <button class="ghost-btn big-btn" onclick="gradeCard(0)">❌ ${t("unknown")} · ${lang==="fa"?"امروز دوباره":"heute wieder"}</button>
-        <button class="ghost-btn big-btn" onclick="gradeCard(1)">😐 ${t("hard")} · ${lang==="fa"?"فردا":"morgen"}</button>
-        <button class="gold-btn big-btn" onclick="gradeCard(2)">✅ ${t("known")} · ${SRS_DAYS[Math.min(4,(s.level||0))]} ${lang==="fa"?"روز دیگر":"Tage"}</button>
+        <button class="ghost-btn big-btn" onclick="gradeCard(0)">❌ بلد نیستم · <span class="de" dir="ltr">Kann ich nicht · heute wieder</span></button>
+        <button class="ghost-btn big-btn" onclick="gradeCard(1)">😐 سخت بود · <span class="de" dir="ltr">Schwer · morgen</span></button>
+        <button class="gold-btn big-btn" onclick="gradeCard(2)">✅ بلدم · <span class="de" dir="ltr">Kann ich · ${SRS_DAYS[Math.min(4,(s.level||0))]} Tage</span></button>
       `:`
-        <button class="gold-btn big-btn" onclick="flipCard('sure')">💪 ${lang==="fa"?"مطمئنم":"Sicher"}</button>
-        <button class="ghost-btn big-btn" onclick="flipCard('unsure')">🤔 ${lang==="fa"?"شک دارم":"Unsicher"}</button>
-        <button class="ghost-btn big-btn" onclick="flipCard('guess')">🎲 ${lang==="fa"?"حدس زدم":"Geraten"}</button>
+        <button class="gold-btn big-btn" onclick="flipCard('sure')">💪 مطمئنم · <span class="de" dir="ltr">Sicher</span></button>
+        <button class="ghost-btn big-btn" onclick="flipCard('unsure')">🤔 شک دارم · <span class="de" dir="ltr">Unsicher</span></button>
+        <button class="ghost-btn big-btn" onclick="flipCard('guess')">🎲 حدس زدم · <span class="de" dir="ltr">Geraten</span></button>
       `}
     </div>
   </section>`;
@@ -745,8 +762,8 @@ function renderKunde(){
     "Kunde: Woher weiß ich, dass die Kontrollgänge stattfinden?"
   ];
   const questions=KUNDE_STEPS.map((k,i)=>{
-    const wrong=sample(KUNDE_STEPS.map((x,j)=>({id:"kunde-"+j,answer:x[1]})),3,"kunde-"+i).map(x=>x.answer);
-    return mc("kunde-"+i,k[0],germanPrompts[i],k[1],wrong,"فرمول مشتری: نیاز، طرح، فایده، پاسخ به اعتراض، جمع‌بندی.","Bedarf, Konzept, Nutzen, Einwand, Abschluss.","Kundengespräch, Nutzen, Sicherheit",k[2]);
+    const wrong=sample(KUNDE_STEPS.map((x,j)=>({id:"kunde-"+j,fa:x[1],de:x[2]})),3,"kunde-"+i).map(x=>opt(x.fa,x.de));
+    return mc("kunde-"+i,k[0],germanPrompts[i],opt(k[1],k[2]),wrong,"فرمول مشتری: نیاز، طرح، فایده، پاسخ به اعتراض، جمع‌بندی.","Bedarf, Konzept, Nutzen, Einwand, Abschluss.","Kundengespräch, Nutzen, Sicherheit",k[2]);
   });
   startQuiz("kunde",shuffle(questions));
 }
@@ -942,9 +959,9 @@ function renderWritingTask(){
   s.hint=false;s.choice=null;s.submitted=false;
   const story=WRITING_STORIES[(s.index+task.id.length)%WRITING_STORIES.length];
   const choices=shuffle([
-    {ok:true,text:"آرام، قانونی، فاصله و کمک و ثبت"},
-    {ok:false,text:"زور زیاد و دعوا برای نشان‌دادن قدرت"},
-    {ok:false,text:"هیچ کاری نکنم تا خودش تمام شود"}
+    {ok:true,textFa:"آرام، قانونی، فاصله و کمک و ثبت",textDe:"Ruhig und rechtlich handeln, Abstand halten, Hilfe alarmieren und dokumentieren"},
+    {ok:false,textFa:"زور زیاد و دعوا برای نشان‌دادن قدرت",textDe:"Viel Gewalt und Streit, um Stärke zu zeigen"},
+    {ok:false,textFa:"هیچ کاری نکنم تا خودش تمام شود",textDe:"Nichts tun und warten, bis es von selbst endet"}
   ]);
   s.choices=choices;
   $("#view").innerHTML=`
@@ -956,7 +973,7 @@ function renderWritingTask(){
     <h3>🇮🇷 سؤال امتحانی · <span class="de" dir="ltr" lang="de">🇩🇪 Prüfungsfrage</span></h3>
     ${bilingualQuestion(task.scenarioFa,task.scenarioDe)}
     <h3>🎮 اول انتخاب داستانی تو چیست؟</h3>
-    <div class="options">${choices.map((c,i)=>`<button type="button" class="option-btn" onclick="chooseWriting(${i})">${esc(c.text)}</button>`).join("")}</div>
+    <div class="options">${choices.map((c,i)=>`<button type="button" class="option-btn bilingual-option" onclick="chooseWriting(${i})">${bilingualOption(opt(c.textFa,c.textDe))}</button>`).join("")}</div>
     <div id="choiceFeedback"></div>
     <label for="writingAnswer">✍️ حالا جواب را به آلمانی بنویس</label>
     <textarea id="writingAnswer" class="de writing-answer" dir="ltr" lang="de" placeholder="Schreiben Sie Ihre Antwort auf Deutsch ..." oninput="updateWordCount()"></textarea>
@@ -1718,9 +1735,9 @@ function renderVocabCard(){
       ${s.flipped?`<p>🇮🇷 ${esc(v.fa)}</p><div class="sentence de" dir="ltr">${esc(v.sentence)}</div><p>${esc(v.sentenceFa)}</p>`:`<p class="small">${lang==="fa"?"اول معنی و جمله را از حافظه بگو.":"Sage zuerst Bedeutung und Satz aus dem Gedächtnis."}</p>`}
     </div>
     ${s.flipped?`<div class="actions center-actions">
-      <button class="gold-btn big-btn" onclick="gradeVocab(2)">✅ ${t("known")}</button>
-      <button class="ghost-btn big-btn" onclick="gradeVocab(1)">🤔 ${t("hard")}</button>
-      <button class="ghost-btn big-btn" onclick="gradeVocab(0)">❌ ${t("unknown")}</button></div>`
+      <button class="gold-btn big-btn" onclick="gradeVocab(2)">✅ بلدم · <span class="de" dir="ltr">Kann ich</span></button>
+      <button class="ghost-btn big-btn" onclick="gradeVocab(1)">🤔 سخت بود · <span class="de" dir="ltr">Schwer</span></button>
+      <button class="ghost-btn big-btn" onclick="gradeVocab(0)">❌ بلد نیستم · <span class="de" dir="ltr">Kann ich nicht</span></button></div>`
       :`<div class="actions center-actions"><button class="gold-btn big-btn" onclick="vocabSession.flipped=true;renderVocabCard()">👁️ ${t("show")}</button></div>`}
   </section>`;
 }
@@ -1735,7 +1752,7 @@ function startVocabQuiz(){
     const wrong=sample(VOCAB.filter(x=>x.group===v.group),3,v.id);
     const fill=wrong.length<3?sample(VOCAB,3-wrong.length,v.id):[];
     return mc(v.id,"معنی فارسی این کلمه چیست؟ "+v.word,"Was bedeutet auf Persisch: "+v.word+"?",
-      v.fa,[...wrong,...fill].map(x=>x.fa),v.sentenceFa,v.sentence,v.word,v.sentence);
+      opt(v.fa,v.word),[...wrong,...fill].map(x=>opt(x.fa,x.word)),v.sentenceFa,v.sentence,v.word,v.sentence);
   });
   qs.forEach(q=>q.category="vocab");
   startQuiz("vocab",qs);
@@ -1810,4 +1827,67 @@ function submitMuster(){
     <div class="sentence de" dir="ltr">🇩🇪 ${esc(q.model||"—")}</div><p>🇮🇷 ${esc(q.modelFa||"")}</p>
     <div class="actions"><button class="gold-btn big-btn" onclick="startMuster(${musterSession.index})">↺ ${t("again")}</button>
     <button class="ghost-btn big-btn" onclick="renderMusterHome()">📝 ${t("muster")}</button></div></div>`;
+}
+
+/* ---------- Definitionen: searchable reference for StGB, BGB, Recht, OWi, Begriffe ---------- */
+let definitionsSession=null;
+const DEFINITION_GROUPS=[
+  {id:"all",icon:"♛",fa:"همه",de:"Alle"},
+  {id:"stgb",icon:"⚖️",fa:"جرم‌های StGB",de:"Straftaten StGB"},
+  {id:"bgb",icon:"🏠",fa:"مواد BGB",de:"BGB-Regeln"},
+  {id:"recht",icon:"🛡️",fa:"دلیل‌های موجه",de:"Rechtfertigungsgründe"},
+  {id:"owi",icon:"🏛️",fa:"تخلف‌های اداری",de:"Ordnungswidrigkeiten"},
+  {id:"concept",icon:"🧠",fa:"مفاهیم عمومی",de:"Allgemeine Begriffe"}
+];
+function definitionItems(){
+  return [
+    ...CRIMES.map(x=>({...x,group:"stgb"})),
+    ...BGB_ITEMS.map(x=>({...x,group:"bgb"})),
+    ...RECHT_ITEMS.map(x=>({...x,group:"recht"})),
+    ...OWI_ITEMS.map(x=>({...x,group:"owi"})),
+    ...GENERAL_CONCEPTS.map(x=>({...x,group:"concept"}))
+  ];
+}
+function definitionGroupLabel(id){const g=DEFINITION_GROUPS.find(x=>x.id===id);return g?g.icon+" "+(lang==="fa"?g.fa:g.de):id;}
+function renderDefinitionsHome(){
+  const items=definitionItems();
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">📖 ${t("definitions")} · <span class="de" dir="ltr">Definitionen</span></div>
+    <h2>${lang==="fa"?"همه تعریف‌ها، کامل و قابل جست‌وجو":"Alle Definitionen, vollständig und durchsuchbar"}</h2>
+    <p>${lang==="fa"?`${CRIMES.length} جرم StGB، ${BGB_ITEMS.length} ماده BGB، ${RECHT_ITEMS.length} دلیل موجه، ${OWI_ITEMS.length} تخلف اداری و ${GENERAL_CONCEPTS.length} مفهوم عمومی. هر مورد: نام و پاراگراف آلمانی، تعریف فارسی، عناصر قانونی، داستان فارسی و آلمانی، میانبر حفظ‌کردن و جمله آماده امتحان.`:`${CRIMES.length} Straftaten StGB, ${BGB_ITEMS.length} BGB-Regeln, ${RECHT_ITEMS.length} Rechtfertigungsgründe, ${OWI_ITEMS.length} Ordnungswidrigkeiten und ${GENERAL_CONCEPTS.length} allgemeine Begriffe. Jeder Eintrag: deutscher Name und Paragraph, persische Definition, Tatbestandsmerkmale, Geschichte Persisch und Deutsch, Merkhilfe und Prüfungssatz.`}</p>
+    <div class="actions">
+      <button class="gold-btn big-btn" onclick="go('cards')">🃏 ${lang==="fa"?"فلش‌کارت تصویری":"Bild-Lernkarten"}</button>
+      <button class="ghost-btn big-btn" onclick="go('trs')">🕵️ TRS Detective</button>
+    </div>
+  </section>
+  <section class="panel glass">
+    <label for="definitionSearch">🔎 ${lang==="fa"?"جست‌وجو فارسی یا آلمانی":"Suche Persisch oder Deutsch"}</label>
+    <input type="text" id="definitionSearch" placeholder="Diebstahl / سرقت / §242 / Notwehr / دفاع" oninput="drawDefinitionList()">
+    <div class="chips">${DEFINITION_GROUPS.map(g=>`<button class="chip" onclick="filterDefinitions('${g.id}')">${g.icon} ${esc(lang==="fa"?g.fa:g.de)}</button>`).join("")}</div>
+    <div id="definitionList"></div>
+  </section>`;
+  definitionsSession={filter:"all"};
+  drawDefinitionList();
+}
+function filterDefinitions(group){definitionsSession={filter:group};drawDefinitionList();}
+function drawDefinitionList(){
+  const raw=$("#definitionSearch")?.value||"",q=normalizeDe(raw),filter=(definitionsSession&&definitionsSession.filter)||"all";
+  const rows=definitionItems().filter(x=>(filter==="all"||x.group===filter)&&
+    (!q||normalizeDe([x.name,x.para,x.keywords,x.definitionDe,x.clueDe,x.sentence].join(" ")).includes(q)||
+      [x.fa,x.definitionFa,x.clue,x.shortcut].join(" ").includes(raw)));
+  $("#definitionList").innerHTML=`<p class="small">${rows.length} ${lang==="fa"?"تعریف":"Definitionen"}</p><div class="list">
+    ${rows.map(x=>`<article class="mistake definition-card">
+      <span class="badge">${esc(definitionGroupLabel(x.group))}</span>
+      <h3 class="de" dir="ltr">🇩🇪 ${esc(x.name)} · ${esc(x.para)}</h3>
+      <p><b>🇮🇷 ${esc(x.fa)}</b></p>
+      <p>📖 <b>${lang==="fa"?"تعریف":"Definition"}:</b> ${esc(x.definitionFa||x.fa)}</p>
+      <p class="small de" dir="ltr">${esc(x.definitionDe||"")}</p>
+      <p>🧩 <b>${lang==="fa"?"عناصر قانونی / کلمات کلیدی":"Tatbestand / Schlüsselwörter"}:</b> <span class="de" dir="ltr">${esc(x.elements||x.keywords||"")}</span></p>
+      <p>🎬 <b>${lang==="fa"?"داستان":"Geschichte"}:</b> ${esc(x.clue||"")}</p>
+      <p class="small de" dir="ltr">🇩🇪 ${esc(x.clueDe||"")}</p>
+      <p>🧠 <b>${lang==="fa"?"میانبر حفظ‌کردن":"Merkhilfe"}:</b> ${esc(x.shortcut||"")}</p>
+      ${x.parallel?`<p>⚖️ ${esc(x.parallel)}</p>`:""}
+      ${x.trap?`<p>⚠️ <b>${lang==="fa"?"دام امتحانی":"Prüfungsfalle"}:</b> ${esc(x.trap)}</p>`:""}
+      <div class="sentence de" dir="ltr">✍️ ${esc(x.sentence||"")}</div>
+    </article>`).join("")||`<p>${lang==="fa"?"چیزی پیدا نشد.":"Nichts gefunden."}</p>`}</div>`;
 }

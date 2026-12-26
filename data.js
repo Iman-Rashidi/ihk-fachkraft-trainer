@@ -478,6 +478,8 @@ const OWI_CLUES_DE=[
 "Die Adresse nicht innerhalb der gesetzlichen Frist anmelden."
 ];
 OWI_ITEMS.forEach((o,i)=>{o.clueDe=OWI_CLUES_DE[i]||o.keywords;});
+const OWI_NAMES_FA=["نگهبانی و خدمات امنیتی","قانون سلاح","قانون تجمعات","قانون مواد منفجره و آتش‌بازی","حفاظت از داده‌ها","قوانین ترافیک جاده‌ای","حفاظت در برابر آتش و ساختمان","حفاظت از کار","ساعات کاری","حفاظت از جوانان","حفاظت از غیرسیگاری‌ها","حفاظت در برابر صدا","کار سیاه و حداقل دستمزد","قانون تجارت و کسب‌وکار","پهپادها","حفاظت در برابر عفونت","قانون ثبت آدرس"];
+OWI_ITEMS.forEach((o,i)=>{o.nameFa=OWI_NAMES_FA[i]||o.fa;});
 
 const SCENARIO_CLUES_DE=[
 "Zwei Bewohner streiten; einer hält einen Stuhl und etwa 20 Personen haben sich versammelt.",
@@ -494,6 +496,21 @@ const SCENARIO_CLUES_DE=[
 "Ein Besucher erlaubt die Durchsuchung seiner Tasche nicht."
 ];
 SCENARIOS.forEach((s,i)=>{s.clueDe=SCENARIO_CLUES_DE[i]||s.keywords;});
+const SCENARIO_ANSWERS_DE=[
+"Abstand halten und Personen schützen, ruhig trennen, Kollegen und bei Gefahr die Polizei alarmieren, Vorfall dokumentieren",
+"Zutritt verweigern, ruhig sprechen, Abstand halten, bei Gefahr Kollegen oder Polizei alarmieren",
+"112 anrufen, Personen evakuieren, keinen Aufzug benutzen, Feuerwehr einweisen",
+"Nicht berühren, Bereich absperren, Personen entfernen, Polizei alarmieren",
+"Sicherheit wiederherstellen, dokumentieren, Vorgesetzten informieren",
+"112 anrufen, stabile Seitenlage, Atmung überwachen, bis zum Eintreffen des Rettungsdienstes betreuen",
+"Beruhigen, Beschreibung des Kindes aufnehmen, Ausgänge nach Dienstanweisung kontrollieren, Vorgesetzten und Polizei informieren",
+"Zutritt verweigern, Zutrittskarte nach Dienstanweisung sichern, Verantwortlichen informieren",
+"Schwachstelle vorläufig sichern, dokumentierte Kontrollgänge organisieren, Reparatur und Unterstützung sofort melden",
+"Den Nutzen erklären: weniger Risiken und Schäden, mehr Sicherheit für Mitarbeiter und Kunden",
+"Zurückweichen, Barriere und Abstand schaffen, Polizei 110 alarmieren, Personen entfernen",
+"Keine Durchsuchung erzwingen; Gehen erlauben, dokumentieren und Vorgesetzten informieren"
+];
+SCENARIOS.forEach((s,i)=>{s.answerDe=SCENARIO_ANSWERS_DE[i]||s.keywords;});
 
 const WISO_QUESTIONS_FA=[
 "عرضه و تقاضا عمدتاً چه چیزی را تعیین می‌کنند؟",
@@ -508,3 +525,155 @@ const WISO_QUESTIONS_FA=[
 "چرا بیمه اجتماعی وجود دارد؟"
 ];
 WISO.forEach((w,i)=>{w.qFa=WISO_QUESTIONS_FA[i]||w.fa;});
+
+/* ---------- Definitionen: klare Definition für jeden Eintrag ---------- */
+const CRIME_DEFINITIONS_FA=[
+"عمداً بدن دیگری را آزار دهد یا به سلامتی او آسیب بزند.",
+"ضرب‌وجرح با سلاح یا ابزار خطرناک، به‌صورت گروهی، از کمین یا با روش خطرناک.",
+"ضرب‌وجرح عمدی با پیامد بسیار شدید و ماندگار، مثل نابینایی یا از دست‌دادن عضو.",
+"ضرب‌وجرح عمدی که بدون قصد قتل، به مرگ قربانی می‌انجامد.",
+"آسیب بدنی از بی‌احتیاطی و نقض وظیفه مراقبت، بدون قصد آسیب‌زدن.",
+"شرکت در درگیری گروهی که در آن مرگ یا آسیب شدید رخ می‌دهد.",
+"در حادثه یا خطر، با وجود توانایی و بدون خطر جدی برای خود، کمک لازم را انجام ندهد.",
+"مال متحرک دیگری را بدون اجازه بردارد تا برای خودش نگه دارد.",
+"سرقت با شرایط سنگین، مثل ورود به محل بسته، شکستن قفل یا سوءاستفاده از ناتوانی قربانی.",
+"سرقت همراه سلاح، به‌صورت باند یا با ورود به خانه مسکونی.",
+"مالی را که در اختیار دارد، مثل مال پیدا‌شده یا سپرده‌شده، برای خودش تصاحب کند.",
+"وسیله نقلیه دیگری را برخلاف میل مالک، موقتاً استفاده کند.",
+"مال دیگری را با خشونت یا تهدید به خطر جانی یا بدنی بگیرد.",
+"زورگیری با سلاح، خطر مرگ یا آسیب شدید، یا به‌صورت باند.",
+"بعد از سرقت تازه، برای نگه‌داشتن مال دزدی هنگام فرار خشونت یا تهدید کند.",
+"با خشونت یا تهدید، دیگری را مجبور کند کاری مالی انجام دهد و خسارت ببیند.",
+"اخاذی با خشونت یا تهدید به خطر جانی یا بدنی.",
+"مال حاصل از جرم دیگری را بخرد، بفروشد، پنهان یا معامله کند.",
+"مال دیگری را عمداً خراب، نابود یا غیرقابل استفاده کند.",
+"اموال عمومی یا مورد استفاده عمومی را خراب کند.",
+"بدون اجازه وارد خانه، ساختمان یا ملک دیگری شود یا بعد از تذکر بیرون نرود.",
+"جمعیت خشمگین با نیروی مشترک وارد ملک دیگری شود و خشونت کند.",
+"شرکت در جمعیت خشونت‌آمیزی که امنیت عمومی را با حمله به اشخاص یا اموال تهدید می‌کند.",
+"خود را بدون حق، مأمور دولت یا صاحب سمت رسمی معرفی کند.",
+"عمداً تماس اضطراری دروغ بگیرد یا علامت خطر جعلی بدهد.",
+"آگاهانه فرد بی‌گناه را نزد پلیس یا اداره به جرم متهم کند.",
+"بعد از جرم، به مجرم کمک کند منفعت حاصل از جرم را حفظ کند.",
+"مانع تعقیب یا مجازات مجرم شود؛ مثلاً او یا مدرک را پنهان کند.",
+"آزادی حرکت دیگری را با حبس یا روش دیگر سلب کند.",
+"با خشونت یا تهدید جدی، دیگری را مجبور به انجام، تحمل یا ترک کاری کند.",
+"دیگری را تهدید به ارتکاب جرم سنگین علیه او یا نزدیکانش کند.",
+"با فحش یا رفتار تحقیرآمیز به حیثیت دیگری آسیب بزند.",
+"ادعای بد درباره دیگری پخش کند که درستی آن ثابت نشده باشد.",
+"آگاهانه ادعای دروغ و زیان‌بار درباره دیگری بگوید یا پخش کند.",
+"گفت‌وگوی غیرعمومی دیگری را بدون اجازه ضبط یا منتشر کند.",
+"از حریم بسیار خصوصی دیگری بدون اجازه عکس بگیرد یا منتشر کند.",
+"بدون اجازه به داده‌های محافظت‌شده دیگری دسترسی پیدا کند.",
+"با فریب، دیگری را به اشتباه بیندازد تا مال یا پولش خسارت ببیند.",
+"کسی که مسئول مال دیگری است، با سوءاستفاده از اختیار به او خسارت مالی بزند.",
+"سند جعلی بسازد، سند واقعی را تغییر دهد یا سند جعلی را استفاده کند.",
+"ثبت فنی دستگاه را جعل یا تغییر دهد تا نتیجه نادرست نشان دهد.",
+"داده مهم برای اثبات را طوری تغییر یا ذخیره کند که مثل داده واقعی دیده شود.",
+"سند یا داده مهم دیگری را پنهان، نابود یا غیرقابل استفاده کند تا به او زیان برسد.",
+"مأمور دولت در ارتباط با سمتش مزیت یا هدیه قبول کند.",
+"مأمور دولت برای انجام کار خلاف وظیفه، رشوه یا مزیت قبول کند.",
+"به مأمور دولت در ارتباط با سمتش مزیت بدهد.",
+"به مأمور دولت برای کار خلاف وظیفه رشوه بدهد.",
+"عمداً ساختمان، وسیله یا محل مهم را آتش بزند یا با آتش نابود کند.",
+"آتش‌سوزی در خانه مسکونی یا محل حضور انسان، یا همراه خطر جانی.",
+"آتش‌سوزی عمدی با آسیب شدید، خطر مرگ یا شرایط بسیار سنگین.",
+"آتش‌سوزی عمدی که باعث مرگ انسان شود.",
+"از بی‌احتیاطی آتش‌سوزی ایجاد کند.",
+"در محل خطرناک، عمداً یا از بی‌احتیاطی خطر آتش‌سوزی ایجاد کند.",
+"عمداً در ترافیک جاده‌ای مانع یا خطر بسازد و جان یا مال را تهدید کند.",
+"به علت الکل یا ماده مخدر ناتوان از رانندگی ایمن باشد و خودرو براند.",
+"خود را کاملاً مست کند و در آن حال جرم انجام دهد، در حالی که مسئولیتش از بین رفته است."
+];
+CRIMES.forEach((c,i)=>{
+  c.definitionFa=CRIME_DEFINITIONS_FA[i]||c.fa;
+  c.definitionDe=`Definition: ${c.name} (${c.para}). Entscheidende Merkmale: ${c.keywords}.`;
+  c.elements=c.keywords;
+  c.sentence=`Es liegt ${c.name} nach ${c.para} vor. Zuerst prüfe ich den Tatbestand, danach die Rechtswidrigkeit und zuletzt die Schuld.`;
+});
+
+const BGB_DEFINITIONS_FA=[
+"تصرف یعنی سلطه واقعی بر یک مال؛ مال فعلاً دست چه کسی است، حتی اگر مالک نباشد.",
+"نگهبان یا کارمند از طرف صاحب مال و طبق دستور او بر مال نظارت می‌کند؛ خودش مالک نیست.",
+"گرفتن تصرف یا مزاحمت برای متصرف بدون رضایت او و بدون اجازه قانون.",
+"دفاع فوری از تصرف و پس‌گرفتن مال در همان لحظه جرم، با نیروی لازم و متناسب.",
+"حق مالک برای استفاده و تصمیم‌گیری درباره مال خودش، تا جایی که قانون و حق دیگران اجازه می‌دهد.",
+"مالک می‌تواند توقف مزاحمت برای مالکیتش را بخواهد و از ادامه آن جلوگیری کند.",
+"کسی که عمداً یا از بی‌احتیاطی به جان، بدن، سلامتی، آزادی یا مال دیگری آسیب بزند، باید خسارت بدهد.",
+"کسی که بدون دلیل قانونی منفعت یا مال دیگری را گرفته است، باید آن را برگرداند.",
+"دفاع لازم در برابر حمله فعلی و غیرقانونی؛ در حقوق مدنی هم عمل دفاعی غیرقانونی نیست.",
+"آسیب‌زدن به شیء یا حیوانی که خودش خطر ساخته است، اگر برای رفع خطر لازم و متناسب باشد.",
+"استفاده یا آسیب به مال بی‌گناه دیگری برای رفع خطر فوری؛ خسارت مالک باید جبران شود.",
+"در شرایط سخت، برای حفظ طلب می‌توان بدهکار در حال فرار را نگه داشت، اگر کمک دولت به‌موقع نرسد.",
+"حق صاحب یا مسئول ملک برای اجازه‌دادن یا ممنوع‌کردن ورود و تعیین شرایط حضور."
+];
+BGB_ITEMS.forEach((b,i)=>{
+  b.definitionFa=BGB_DEFINITIONS_FA[i]||b.fa;
+  b.definitionDe=`Definition: ${b.name} (${b.para}). Entscheidende Merkmale: ${b.keywords}.`;
+  b.elements=b.keywords;
+  b.sentence=`Hier gilt ${b.name} nach ${b.para}. Entscheidend ist: ${b.keywords}.`;
+});
+
+const RECHT_DEFINITIONS_FA=[
+"دفاع لازم و متناسب در برابر حمله فعلی و غیرقانونی به خود.",
+"دفاع لازم و متناسب از شخص دیگری در برابر حمله فعلی و غیرقانونی.",
+"برای جلوگیری از خطر فعلی، آسیب کمتر و لازم وارد شود؛ منفعت نجات‌یافته مهم‌تر باشد.",
+"آسیب به شیء یا حیوان خطرساز برای رفع خطری که خودش ایجاد کرده است.",
+"استفاده از مال بی‌گناه دیگری برای نجات از خطر فوری، همراه جبران خسارت.",
+"رضایت آزاد و واقعی شخص، کاری را که بدون رضایت ممنوع بود مجاز می‌کند.",
+"در اضطرار، وقتی شخص نمی‌تواند رضایت بدهد ولی معلوم است قبول می‌کرد.",
+"نگه‌داشتن موقت مجرم تازه‌کار تا رسیدن پلیس، اگر خطر فرار یا هویت نامعلوم باشد.",
+"حفظ طلب در برابر بدهکار در حال فرار، وقتی کمک دولت به‌موقع ممکن نیست.",
+"دفاع فوری از تصرف و پس‌گرفتن مال در همان لحظه.",
+"حق صاحب ملک برای اجازه یا منع ورود و اخراج فرد مزاحم با نیروی متناسب.",
+"انجام کاری که اداره یا قانون رسماً اجازه داده است، در حدود همان اجازه.",
+"وقتی دو وظیفه هم‌زمان ممکن نیستند، وظیفه مهم‌تر انجام می‌شود.",
+"گزارش یا اظهار لازم، صادقانه و متناسب برای حفظ منفعت مشروع."
+];
+RECHT_ITEMS.forEach((r,i)=>{
+  r.definitionFa=RECHT_DEFINITIONS_FA[i]||r.fa;
+  r.definitionDe=`Definition: ${r.name} (${r.para}). Entscheidende Merkmale: ${r.keywords}.`;
+  r.elements=r.keywords;
+});
+
+const OWI_DEFINITIONS_FA=[
+"کار نگهبانی بدون اجازه رسمی، آموزش یا کارت شناسایی خدمتی؛ جریمه اداری دارد.",
+"حمل یا نگهداری سلاح و اشیای ممنوع برخلاف قانون سلاح.",
+"رفتار ممنوع در تجمع، مثل پوشاندن صورت یا حمل وسیله حفاظتی ممنوع.",
+"استفاده از آتش‌بازی یا مواد منفجره بدون اجازه یا در زمان و مکان ممنوع.",
+"پردازش، انتشار یا نگهداری اطلاعات شخصی و فیلم دوربین بدون دلیل قانونی.",
+"نقض قوانین ترافیک، مثل پارک در مسیر آتش‌نشانی یا محل توقف ممنوع.",
+"بستن راه فرار، قفل‌کردن در اضطراری یا نقض مقررات آتش و ساختمان.",
+"انجام‌ندادن ارزیابی خطر، آموزش ایمنی یا تأمین وسیله حفاظتی کارکنان.",
+"ساعت کار بیش از حد، استراحت ناکافی یا ثبت‌نکردن درست زمان کار.",
+"دادن الکل یا کالای ممنوع به نوجوان برخلاف حد سنی قانونی.",
+"سیگارکشیدن در محل ممنوع و نقض حمایت از غیرسیگاری‌ها.",
+"ایجاد صدای زیاد و مزاحم، به‌ویژه در ساعت آرامش شب.",
+"کار بدون ثبت قانونی یا پرداخت کمتر از حداقل دستمزد.",
+"فعالیت تجاری بدون ثبت یا اجازه لازم.",
+"پرواز پهپاد در منطقه ممنوع یا بدون ثبت و رعایت فاصله قانونی.",
+"رعایت‌نکردن دستور رسمی بهداشت و کنترل عفونت.",
+"ثبت‌نکردن آدرس محل سکونت در مهلت قانونی."
+];
+OWI_ITEMS.forEach((o,i)=>{
+  o.clue=o.fa;
+  o.definitionFa=OWI_DEFINITIONS_FA[i]||o.fa;
+  o.definitionDe=`Definition: ${o.name} (${o.para}). Ordnungswidrigkeit mit Bußgeld; entscheidende Merkmale: ${o.keywords}.`;
+  o.elements=o.keywords;
+  o.shortcut="Bußgeld, keine Freiheitsstrafe";
+  o.sentence=`Es handelt sich um eine Ordnungswidrigkeit: ${o.name} (${o.para}). Ich stelle den Verstoß fest, dokumentiere ihn und informiere den Vorgesetzten.`;
+});
+
+/* Allgemeine Begriffe, die in der Prüfung oft als Falle kommen */
+const GENERAL_CONCEPTS=[
+["Versuch","§§22, 23 StGB","شروع به جرم","شخص تصمیم جرم دارد و مستقیم شروع می‌کند، ولی جرم کامل نمی‌شود؛ مثلاً دستش را برای دزدیدن کیف دراز می‌کند و نگهبان می‌رسد.","Die Person hat den Entschluss zur Tat und setzt unmittelbar zur Tat an, die Tat wird aber nicht vollendet.","Er hat den Entschluss und setzt unmittelbar zur Tat an; das ist ein Versuch.","Tatentschluss, unmittelbares Ansetzen, keine Vollendung","شروع کرد ولی کامل نشد","Es liegt ein Versuch nach §22 StGB vor, weil der Täter unmittelbar zur Tat angesetzt hat."],
+["Anstiftung","§26 StGB","تحریک به جرم","شخص دیگری را عمداً وادار می‌کند جرم انجام دهد؛ مثلاً به دوستش می‌گوید کیف را بدزد.","Jemand bestimmt einen anderen vorsätzlich zu einer rechtswidrigen Tat.","Er überredet seinen Freund, eine Tasche zu stehlen.","einen anderen bestimmen, Vorsatz, Haupttat","دیگری را به جرم وادار کرد","Es liegt Anstiftung nach §26 StGB vor."],
+["Beihilfe","§27 StGB","کمک به جرم","شخص عمداً به مجرم کمک می‌کند؛ مثلاً هنگام دزدی نگهبانی می‌دهد یا ابزار می‌دهد.","Jemand leistet einem anderen vorsätzlich Hilfe zu einer rechtswidrigen Tat.","Er steht Schmiere, während sein Freund stiehlt.","Hilfe leisten, Vorsatz, Haupttat","به مجرم کمک کرد","Es liegt Beihilfe nach §27 StGB vor."],
+["Mittäterschaft","§25 Abs. 2 StGB","مشارکت در جرم","دو یا چند نفر با برنامه مشترک جرم را با هم انجام می‌دهند.","Mehrere begehen die Tat gemeinschaftlich aufgrund eines gemeinsamen Tatplans.","Zwei Personen brechen gemeinsam ein Lager auf.","gemeinsamer Tatplan, gemeinschaftlich","با هم و با برنامه مشترک","Es liegt Mittäterschaft nach §25 Abs. 2 StGB vor."],
+["Unterlassen","§13 StGB","ترک فعل","شخص وظیفه قانونی برای جلوگیری از نتیجه دارد ولی کاری نمی‌کند؛ مثلاً مسئول ایمنی خطر را می‌بیند و اقدام نمی‌کند.","Jemand verhindert einen Erfolg nicht, obwohl er rechtlich dafür einzustehen hat (Garantenstellung).","Die verantwortliche Person sieht die Gefahr und tut nichts.","Garantenstellung, Erfolg verhindern, Unterlassen","وظیفه داشت، کاری نکرد","Es liegt ein Unterlassen nach §13 StGB vor, weil eine Garantenstellung besteht."],
+["Fahrlässigkeit","§15 StGB","بی‌احتیاطی","شخص قصد جرم ندارد، ولی وظیفه مراقبت را نقض می‌کند و نتیجه قابل پیش‌بینی رخ می‌دهد.","Der Täter handelt ohne Vorsatz, verletzt aber eine Sorgfaltspflicht; der Erfolg war vorhersehbar.","Er wirft eine Leiter um, ohne zu schauen, und verletzt einen Kollegen.","kein Vorsatz, Sorgfaltspflicht, Vorhersehbarkeit","قصد نداشت، مراقب نبود","Der Täter handelt fahrlässig, weil er eine Sorgfaltspflicht verletzt."],
+["Vorsatz","§15 StGB","عمد","شخص می‌داند چه می‌کند و نتیجه را می‌خواهد یا دست‌کم قبول می‌کند.","Der Täter kennt die Umstände und will den Erfolg oder nimmt ihn billigend in Kauf.","Er schlägt den Kollegen absichtlich.","Wissen und Wollen der Tat","می‌دانست و می‌خواست","Der Täter handelt vorsätzlich."],
+["Schuldunfähigkeit","§19 StGB","نبود مسئولیت کیفری کودک","کودک زیر ۱۴ سال مسئولیت کیفری ندارد؛ پلیس، والدین و اداره جوانان درگیر می‌شوند.","Kinder unter 14 Jahren sind schuldunfähig und können nicht bestraft werden.","Ein 12-jähriges Kind nimmt ein Handy weg.","Kind unter 14 Jahren, keine Schuld","زیر ۱۴ سال، مجازات ندارد","Kinder unter 14 Jahren sind nach §19 StGB schuldunfähig."],
+["Notwehrüberschreitung","§33 StGB","زیاده‌روی در دفاع از ترس یا آشفتگی","شخص هنگام دفاع، از ترس، وحشت یا آشفتگی بیش از حد لازم دفاع می‌کند؛ موضوع Schuld است، نه Rechtfertigung.","Der Täter überschreitet die Grenzen der Notwehr aus Verwirrung, Furcht oder Schrecken; er wird nicht bestraft.","Aus Angst schlägt er den Angreifer zu stark.","Notwehr, Furcht, Schrecken, Schuld","دفاع زیاد از ترس؛ مرحله S","Es liegt eine Notwehrüberschreitung nach §33 StGB vor."],
+["Entschuldigender Notstand","§35 StGB","ضرورت عذرآور","شخص برای نجات جان خود یا نزدیکانش از خطر فعلی جرم می‌کند؛ عمل موجه نیست، ولی ممکن است مجازات نشود.","Der Täter begeht eine Tat, um eine gegenwärtige Gefahr für Leben, Leib oder Freiheit von sich oder einer nahestehenden Person abzuwenden.","Er bricht eine Tür auf, um sein Kind aus Lebensgefahr zu retten.","Gefahr für Leben oder Leib, nahestehende Person, Schuld","نجات خود/نزدیکان؛ مرحله S، نه R","Es liegt ein entschuldigender Notstand nach §35 StGB vor."]
+].map((a,i)=>({id:"concept-"+i,name:a[0],para:a[1],fa:a[2],definitionFa:a[3],definitionDe:a[4],clue:a[3],clueDe:a[5],keywords:a[6],elements:a[6],shortcut:a[7],sentence:a[8]}));
