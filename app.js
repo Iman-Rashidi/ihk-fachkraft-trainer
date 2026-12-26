@@ -1341,20 +1341,29 @@ function issueCertificate({type,sectionId="full",sectionFa,sectionDe,score}){
   }
   return ensureCertificateIdentity(cert);
 }
+function idkGlobeLogoSvg(className,idPrefix,label){
+  return `<svg class="${className}" viewBox="0 0 160 160" role="img" aria-label="${label}">
+      <defs>
+        <linearGradient id="${idPrefix}Gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b3"/><stop offset=".52" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6414"/></linearGradient>
+        <clipPath id="${idPrefix}GlobeClip"><circle cx="80" cy="80" r="62"/></clipPath>
+      </defs>
+      <rect width="160" height="160" rx="34" fill="#050505"/>
+      <circle cx="80" cy="80" r="68" fill="#080704" stroke="#ffe9a8" stroke-width="5"/>
+      <circle cx="80" cy="80" r="62" fill="none" stroke="url(#${idPrefix}Gold)" stroke-width="2.5"/>
+      <g clip-path="url(#${idPrefix}GlobeClip)" fill="none" stroke="#d4af37" stroke-width="2">
+        <ellipse cx="80" cy="80" rx="14" ry="62"/><ellipse cx="80" cy="80" rx="34" ry="62"/><ellipse cx="80" cy="80" rx="52" ry="62"/>
+        <ellipse cx="80" cy="80" rx="62" ry="14"/><ellipse cx="80" cy="80" rx="62" ry="34"/><ellipse cx="80" cy="80" rx="62" ry="52"/>
+        <path d="M80 18v124M18 80h124" stroke="#ffe9a8" stroke-width="2.5"/>
+      </g>
+      <rect x="34" y="63" width="92" height="34" rx="17" fill="#050505" stroke="#ffe9a8" stroke-width="3"/>
+      <rect x="39" y="68" width="82" height="24" rx="12" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      <text x="80" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="800" letter-spacing="2" fill="#ffe9a8">IDK</text>
+    </svg>`;
+}
 function certificateLogoHtml(){
   return `<div class="certificate-brand" dir="ltr">
-    <svg class="certificate-logo" viewBox="0 0 120 132" role="img" aria-label="Iman Rashidi IHK Fachkraft Trainer logo">
-      <defs><linearGradient id="certGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b3"/><stop offset=".52" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6414"/></linearGradient></defs>
-      <path d="M60 5 L108 20 V62 C108 94 88 114 60 127 C32 114 12 94 12 62 V20 Z" fill="#0b0905" stroke="url(#certGold)" stroke-width="5"/>
-      <path d="M60 15 L98 27 V61 C98 87 82 103 60 114 C38 103 22 87 22 61 V27 Z" fill="none" stroke="url(#certGold)" stroke-width="2"/>
-      <path d="M34 58 L27 34 L46 48 L60 27 L74 48 L93 34 L86 58 Z" fill="url(#certGold)"/>
-      <circle cx="27" cy="31" r="5" fill="url(#certGold)"/><circle cx="60" cy="23" r="6" fill="url(#certGold)"/><circle cx="93" cy="31" r="5" fill="url(#certGold)"/>
-      <rect x="34" y="61" width="52" height="7" rx="3" fill="url(#certGold)"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="27" font-weight="800" fill="#ffe9a8">IR</text>
-    </svg>
-    <div class="certificate-brand-name">Iman Rashidi</div>
-    <div class="certificate-brand-sub">IHK FACHKRAFT TRAINER</div>
-    <div class="certificate-brand-academy">SCHUTZ &amp; SICHERHEIT ACADEMY</div>
+    ${idkGlobeLogoSvg("certificate-logo","cert","IDK Academy logo")}
+    <div class="certificate-brand-name">IDK Academy</div>
   </div>`;
 }
 function certificateForModule(sectionId,score){
@@ -1389,7 +1398,7 @@ function renderCertificates(){
     <p class="small">${lang==="fa"?"این گواهی داخلی آموزش است، نه گواهی رسمی IHK.":"Interne Trainingsbescheinigung, kein offizielles IHK-Zertifikat."}</p>
   </section>
   ${certs.length?`<div class="grid" style="margin-top:16px">${certs.map(c=>{const d=certificateDate(c.date);return `<article class="card mode-card cert-list-card">
-    <div class="mode-icon">🏅</div><span class="badge">${esc(c.id)}</span><div class="small" dir="ltr">Verifizierungscode / کد تأیید: <b>${esc(c.verifyCode)}</b></div>
+    <div class="mode-icon">🏅</div><span class="badge">${esc(c.id)}</span><div class="small" dir="ltr">Verifizierungscode: <b>${esc(c.verifyCode)}</b></div>
     <h3>${esc(c.sectionFa)}</h3><p class="de" dir="ltr">${esc(c.sectionDe)}</p>
     <div class="small"><b>${c.score}/100</b> · ${lang==="fa"?"نمره":"Note"} ${c.grade} (${esc(lang==="fa"?c.gradeFa:c.gradeDe)})<br>${esc(lang==="fa"?d.fa:d.de)}</div>
     <button class="gold-btn big-btn" onclick="renderCertificate('${c.id}')">♛ ${lang==="fa"?"دیدن گواهی":"Bescheinigung ansehen"}</button>
@@ -1410,35 +1419,30 @@ function renderCertificate(id){
   const verifyUrl=cert.verifyUrl||certificateVerificationUrl(cert); const qr=`https://api.qrserver.com/v1/create-qr-code/?size=190x190&margin=8&color=111111&bgcolor=ffffff&data=${encodeURIComponent(verifyUrl)}`;
   $("#view").innerHTML=`
   <section class="certificate-wrap">
-    <article class="certificate" id="certificateCard" aria-label="Teilnahmebescheinigung / گواهی مشارکت در آموزش">
+    <article class="certificate" id="certificateCard" aria-label="Teilnahmebescheinigung">
       <div class="certificate-frame">
         ${certificateLogoHtml()}
         <h2 dir="ltr">Teilnahmebescheinigung</h2>
-        <div class="certificate-title-fa">گواهی مشارکت در آموزش</div>
         <div class="certificate-line"></div>
         <p dir="ltr">Hiermit wird bestätigt, dass</p>
-        <p>بدین‌وسیله تأیید می‌شود که</p>
         <div class="certificate-name" dir="ltr">Iman Rashidi</div>
         <p dir="ltr">am internen Training</p>
-        <p>در آموزش داخلی</p>
         <div class="certificate-course" dir="ltr">Iman Rashidi IHK Fachkraft Trainer</div>
         <p dir="ltr">erfolgreich teilgenommen und die Prüfung im Bereich</p>
-        <p>با موفقیت شرکت کرده و آزمون بخش زیر را گذرانده است:</p>
-        <div class="certificate-section"><span>${esc(cert.sectionFa)}</span><span dir="ltr">${esc(cert.sectionDe)}</span></div>
+        <div class="certificate-section" dir="ltr"><span>${esc(cert.sectionDe)}</span></div>
         <div class="certificate-score">
-          <div><strong>${cert.score}/100</strong><span>Punkte · نمره از ۱۰۰</span></div>
-          <div><strong>Note ${cert.grade}</strong><span>${esc(cert.gradeDe)} · ${esc(cert.gradeFa)}</span></div>
-          <div><strong>${esc(d.de)}</strong><span>${esc(d.fa)}</span></div>
+          <div><strong>${cert.score}/100</strong><span>Punkte</span></div>
+          <div><strong>Note ${cert.grade}</strong><span>${esc(cert.gradeDe)}</span></div>
+          <div><strong>${esc(d.de)}</strong><span>Datum</span></div>
         </div>
         <div class="certificate-footer">
-          <div class="certificate-seal" aria-hidden="true"><svg viewBox="0 0 120 132"><path d="M60 5 L108 20 V62 C108 94 88 114 60 127 C32 114 12 94 12 62 V20 Z" fill="rgba(212,175,55,.14)" stroke="#d4af37" stroke-width="5"/><path d="M34 58 L27 34 L46 48 L60 27 L74 48 L93 34 L86 58 Z" fill="#d4af37"/><text x="60" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="800" fill="#ffe9a8">IR</text></svg></div>
+          <div class="certificate-seal" aria-hidden="true">${idkGlobeLogoSvg("certificate-seal-logo","seal","IDK Academy seal")}</div>
           <div class="certificate-meta" dir="ltr">
-            <div>Zertifikatsnummer / شماره گواهی<br><b class="certificate-number">${esc(cert.id)}</b></div><div>Verifizierungscode / کد تأیید<br><b>${esc(cert.verifyCode)}</b></div><a href="${esc(verifyUrl)}" target="_blank" rel="noopener">${esc(verifyUrl)}</a>
+            <div>Zertifikatsnummer<br><b class="certificate-number">${esc(cert.id)}</b></div><div>Verifizierungscode<br><b>${esc(cert.verifyCode)}</b></div><a href="${esc(verifyUrl)}" target="_blank" rel="noopener">${esc(verifyUrl)}</a>
           </div>
-          <div class="certificate-qr"><img src="${qr}" alt="QR-Code zur Verifizierung / QR تأیید گواهی" width="118" height="118"><span>Verifizieren · تأیید گواهی</span></div>
+          <div class="certificate-qr"><img src="${qr}" alt="QR-Code zur Verifizierung" width="118" height="118"><span>Verifizieren</span></div>
         </div>
         <p class="certificate-note" dir="ltr">Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat.</p>
-        <p class="certificate-note">گواهی داخلی آموزش — این سند گواهی رسمی IHK نیست.</p>
       </div>
     </article>
     <div class="actions center-actions certificate-actions">
@@ -1487,7 +1491,7 @@ function printCertificate(){
 }
 async function shareCertificate(id){
   const cert=(state.certificates||[]).find(x=>x.id===id);if(!cert)return;ensureCertificateIdentity(cert);saveState();
-  const text=`🏅 Teilnahmebescheinigung / گواهی مشارکت در آموزش\nIman Rashidi\n${cert.sectionDe} / ${cert.sectionFa}\n${cert.score}/100 · Note ${cert.grade}\nZertifikatsnummer: ${cert.id}\nVerifizierungscode: ${cert.verifyCode}\n${cert.verifyUrl}`;
+  const text=`🏅 Teilnahmebescheinigung\nAussteller: IDK Academy\nIman Rashidi\n${cert.sectionDe}\n${cert.score}/100 · Note ${cert.grade}\nZertifikatsnummer: ${cert.id}\nVerifizierungscode: ${cert.verifyCode}\n${cert.verifyUrl}`;
   try{
     if(navigator.share){await navigator.share({title:"Teilnahmebescheinigung — Iman Rashidi",text,url:cert.verifyUrl});return;}
     throw new Error("share unavailable");

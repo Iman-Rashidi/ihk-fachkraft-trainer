@@ -118,10 +118,10 @@ Structure follows the official IHK examination for **Fachkraft für Schutz und S
 - **Deutsch:** Link in Android Chrome öffnen und oben **„📲 App installieren“** tippen; sonst ⋮ Menü → „App installieren“ / „Zum Startbildschirm hinzufügen“. Die App läuft danach eigenständig und offline.
 - Dateien: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` (alle im Repository-Root hochladen).
 
-## Teilnahmebescheinigung / گواهی مشارکت در آموزش
+## Teilnahmebescheinigung
 
-- **🏅 Teilnahmebescheinigung / گواهی مشارکت:** after passing a module final exam (at least 70%) or the complete mock exam across all five Prüfungsbereiche under the IHK pass rules, the app creates an elegant black-and-gold participation certificate with **Iman Rashidi**, course **Iman Rashidi IHK Fachkraft Trainer**, section, score /100, grade, date, unique stored certificate number in the format `IR-IHK-2026-XXXXXX`, verification code, QR code and verification link.
+- **🏅 Teilnahmebescheinigung / گواهی مشارکت:** after passing a module final exam (at least 70%) or the complete mock exam across all five Prüfungsbereiche under the IHK pass rules, the app creates an elegant white/ivory participation certificate with gold and black border, German text only, with **Iman Rashidi**, course **Iman Rashidi IHK Fachkraft Trainer**, section, score /100, grade, date, unique stored certificate number in the format `IR-IHK-2026-XXXXXX`, verification code, QR code and verification link.
 - Certificates are stored in `localStorage` and can be reopened from the certificate section, printed or saved as PDF via `window.print()` (A4 landscape print layout), and shared via the device share sheet or clipboard fallback.
-- Honest wording on the certificate: **Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat / گواهی داخلی آموزش — این سند گواهی رسمی IHK نیست.**
+- Honest wording on the certificate: **Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat.**
 
-- **Logo and verification:** gold crown-and-shield `IR` logo with **Iman Rashidi / IHK Fachkraft Trainer / Schutz & Sicherheit Academy** branding. Each certificate number is unique and stored in `localStorage`; the QR code and share link open the app with certificate number and verification code, and the app shows a bilingual verified / not-verified result.
+- **Issuer, logo and verification:** certificate issuer is exactly **IDK Academy**, shown with the circular gold globe logo with meridians and `IDK` in the center on black. Each certificate number is unique and stored in `localStorage`; the QR code and share link open the app with certificate number and verification code, and the app shows a bilingual verified / not-verified result.

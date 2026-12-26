@@ -18,7 +18,25 @@
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="crest" aria-hidden="true">♛</div>
+    <div class="crest" role="img" aria-label="IDK Academy logo">
+      <svg class="brand-logo" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="headerGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b3"/><stop offset=".52" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6414"/></linearGradient>
+          <clipPath id="headerGlobeClip"><circle cx="80" cy="80" r="62"/></clipPath>
+        </defs>
+        <rect width="160" height="160" rx="34" fill="#050505"/>
+        <circle cx="80" cy="80" r="68" fill="#080704" stroke="#ffe9a8" stroke-width="5"/>
+        <circle cx="80" cy="80" r="62" fill="none" stroke="url(#headerGold)" stroke-width="2.5"/>
+        <g clip-path="url(#headerGlobeClip)" fill="none" stroke="#d4af37" stroke-width="2">
+          <ellipse cx="80" cy="80" rx="14" ry="62"/><ellipse cx="80" cy="80" rx="34" ry="62"/><ellipse cx="80" cy="80" rx="52" ry="62"/>
+          <ellipse cx="80" cy="80" rx="62" ry="14"/><ellipse cx="80" cy="80" rx="62" ry="34"/><ellipse cx="80" cy="80" rx="62" ry="52"/>
+          <path d="M80 18v124M18 80h124" stroke="#ffe9a8" stroke-width="2.5"/>
+        </g>
+        <rect x="34" y="63" width="92" height="34" rx="17" fill="#050505" stroke="#ffe9a8" stroke-width="3"/>
+        <rect x="39" y="68" width="82" height="24" rx="12" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+        <text x="80" y="88" text-anchor="middle" font-family="Georgia,serif" font-size="25" font-weight="800" letter-spacing="2" fill="#ffe9a8">IDK</text>
+      </svg>
+    </div>
     <div class="brand-copy">
       <h1 id="appTitle">Iman Rashidi IHK Fachkraft Trainer</h1>
       <p id="appSub">Schutz & Sicherheit Academy — Deutsch / فارسی</p>
