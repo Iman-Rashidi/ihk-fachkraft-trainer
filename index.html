@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css?v=20261226-2">
+<link rel="stylesheet" href="styles.css?v=20261226-3">
 </head>
 <body>
 <header class="topbar">
@@ -51,8 +51,11 @@
   </div>
   <div class="top-actions">
     <button id="installBtn" class="gold-btn" type="button">📲 نصب اپ</button>
-    <button id="langToggle" class="gold-btn" type="button">DE</button>
-    <button id="resetBtn" class="ghost-btn" type="button" title="Reset progress">↺</button>
+    <div class="lang-switch" role="group" aria-label="زبان / Sprache">
+      <button type="button" class="lang-btn active" data-lang="fa" aria-pressed="true">فارسی</button>
+      <button type="button" class="lang-btn" data-lang="de" aria-pressed="false" dir="ltr">Deutsch</button>
+    </div>
+    <button id="resetBtn" class="ghost-btn" type="button" title="بازنشانی پیشرفت / Fortschritt zurücksetzen" aria-label="بازنشانی پیشرفت / Fortschritt zurücksetzen">↺</button>
   </div>
 </header>
 <section id="greetingHeader" class="greeting-header glass" aria-label="خوش‌آمد، ساعت و مأموریت امروز / Begrüßung, Uhrzeit und heutige Mission">
@@ -85,7 +88,7 @@
   <span>TRS = Tatbestand → Rechtswidrigkeit → Schuld</span>
   <span id="footerNote">Iman Rashidi IHK Fachkraft Trainer · Schutz & Sicherheit Academy — Deutsch / فارسی · یادگیری داستانی، جمله آماده آلمانی، تکرار هوشمند</span>
 </footer>
-<script src="data.js?v=20261226-2"></script>
-<script src="app.js?v=20261226-2"></script>
+<script src="data.js?v=20261226-3"></script>
+<script src="app.js?v=20261226-3"></script>
 </body>
 </html>

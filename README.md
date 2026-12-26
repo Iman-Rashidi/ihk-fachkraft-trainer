@@ -2,7 +2,7 @@
 
 ## Schutz & Sicherheit Academy — Deutsch / فارسی
 
-Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for the IHK examination **Fachkraft für Schutz und Sicherheit**. Every question is bilingual: Persian plus the German translation directly underneath (German first in DE mode).
+Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for the IHK examination **Fachkraft für Schutz und Sicherheit**. Persian is the default language on first load; the compact header always shows a visible **فارسی | Deutsch** switch and the chosen language is saved in `localStorage`. Navigation and key dashboard labels are bilingual, and every question is bilingual: Persian plus the German translation directly underneath (German first in DE mode).
 
 ## What it trains
 

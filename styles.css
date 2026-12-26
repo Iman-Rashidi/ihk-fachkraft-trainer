@@ -774,3 +774,26 @@ input,textarea,select{max-width:100%}
   .greeting-clock{font-size:17.5px}
   .brand h1{font-size:16px}
 }
+
+/* Visible فارسی | Deutsch language switch + bilingual UI labels */
+.lang-switch{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-width:132px;overflow:hidden;border:1.5px solid #d4af37;border-radius:999px;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(255,233,168,.18)}
+.lang-switch .lang-btn{min-width:0;min-height:42px;padding:6px 10px;border:0;border-radius:999px;background:transparent;color:#ffe9a8;font:inherit;font-size:14px;font-weight:800;line-height:1.2;cursor:pointer;white-space:nowrap}
+.lang-switch .lang-btn.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#171106;box-shadow:0 2px 10px rgba(212,175,55,.35)}
+.lang-switch .lang-btn:focus-visible{outline:3px solid #fff0b3;outline-offset:-3px}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.nav-primary{font-weight:800;line-height:1.2}
+.nav-secondary{font-size:10.5px;font-weight:600;line-height:1.2;opacity:.72}
+.bi-primary,.bi-secondary{display:block}
+.bi-secondary{font-size:.72em;font-weight:600;opacity:.72;line-height:1.3}
+.bi-line{font-size:.86em;opacity:.78}
+.mode-card h3 .bi-secondary,.stat .bi-secondary{margin-top:1px}
+@media(max-width:640px){
+  .top-actions{grid-template-columns:minmax(0,1fr) auto 42px}
+  .lang-switch{min-width:126px}
+  .lang-switch .lang-btn{min-height:42px;padding:6px 8px;font-size:13.5px}
+  .nav button{min-height:46px}
+}
+@media(max-width:360px){
+  .lang-switch{min-width:118px}
+  .lang-switch .lang-btn{padding-inline:6px;font-size:13px}
+}

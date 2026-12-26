@@ -29,7 +29,7 @@ const MODES = [
 ];
 
 let state = loadState();
-let lang = state.lang || "fa";
+let lang = state.lang === "de" ? "de" : "fa";
 let currentMode = "dashboard";
 let quiz = null;
 let cardSession = null;
@@ -38,16 +38,18 @@ let writingSession = null;
 let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{},certificates:[],trainee:{firstName:"",lastName:"",email:"",street:"",plz:"",ort:"",showContact:false},registration:{status:"pending",registeredAt:"",updatedAt:"",skippedAt:""}};}
+function defaultState(){return {lang:"fa",langVersion:2,xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{},certificates:[],trainee:{firstName:"",lastName:"",email:"",street:"",plz:"",ort:"",showContact:false},registration:{status:"pending",registeredAt:"",updatedAt:"",skippedAt:""}};}
 function loadState(){
   try{const loaded=JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}");const merged={...defaultState(),...loaded};
     merged.categories=loaded.categories||{};merged.history=Array.isArray(loaded.history)?loaded.history:[];
     merged.planChecks=loaded.planChecks||{};merged.reminder={...defaultState().reminder,...(loaded.reminder||{})};
-    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};merged.certificates=Array.isArray(loaded.certificates)?loaded.certificates:[];merged.trainee={...defaultState().trainee,...(loaded.trainee||{})};merged.registration={...defaultState().registration,...(loaded.registration||{})};if(!loaded.registration&&String(merged.trainee.firstName||"").trim()&&String(merged.trainee.lastName||"").trim())merged.registration.status="registered";return merged;}
+    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};merged.certificates=Array.isArray(loaded.certificates)?loaded.certificates:[];merged.trainee={...defaultState().trainee,...(loaded.trainee||{})};merged.registration={...defaultState().registration,...(loaded.registration||{})};if(!loaded.registration&&String(merged.trainee.firstName||"").trim()&&String(merged.trainee.lastName||"").trim())merged.registration.status="registered";if(loaded.langVersion!==2){merged.lang="fa";merged.langVersion=2;}if(merged.lang!=="de")merged.lang="fa";return merged;}
   catch(e){return defaultState();}
 }
-function saveState(){state.lang=lang;if(typeof recordProgressSnapshot==="function")recordProgressSnapshot();localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
+function saveState(){state.lang=lang;state.langVersion=2;if(typeof recordProgressSnapshot==="function")recordProgressSnapshot();localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
 function t(k){return I18N[lang][k]||k;}
+function biLabel(fa,de){const primary=lang==="fa"?fa:de,secondary=lang==="fa"?de:fa;return `<span class="bi-primary">${esc(primary)}</span><span class="bi-secondary" dir="${lang==="fa"?"ltr":"rtl"}">${esc(secondary)}</span>`;}
+function tBoth(k){return biLabel(I18N.fa[k]||k,I18N.de[k]||k);}
 function level(){return Math.floor(state.xp/250)+1;}
 function levelProgress(){return (state.xp%250)/250*100;}
 function touchDay(){
@@ -420,7 +422,7 @@ function openTodayLesson(autoplay=false){
 }
 
 function renderNav(){
-  $("#mainNav").innerHTML = MODES.map(([id,icon])=>`<button type="button" data-mode="${id}" class="${id==="sections"?"teach-nav":""} ${id===currentMode?"active":""}" ${id==="sections"?`aria-label="🎓 آموزش مرحله‌به‌مرحله / Lernen Schritt für Schritt"`:""}>${id==="sections"?"":icon+" "}${esc(t(id))}</button>`).join("");
+  $("#mainNav").innerHTML = MODES.map(([id,icon])=>`<button type="button" data-mode="${id}" class="${id==="sections"?"teach-nav":""} ${id===currentMode?"active":""}" aria-label="${esc(I18N.fa[id]||id)} / ${esc(I18N.de[id]||id)}"><span class="nav-primary">${id==="sections"?"":icon+" "}${esc(t(id))}</span><span class="nav-secondary" dir="${lang==="fa"?"ltr":"rtl"}">${esc(lang==="fa"?I18N.de[id]:I18N.fa[id])}</span></button>`).join("");
   $$("#mainNav button").forEach(b=>b.onclick=()=>go(b.dataset.mode));
   if(typeof updateGreetingHeader==="function")updateGreetingHeader();
 }
@@ -442,10 +444,10 @@ function dashboardCards(){
   }[lang];
   return MODES.filter(([id])=>id!=="dashboard").map(([id,icon])=>`
     <article class="card mode-card">
-      <div class="mode-icon">${icon}</div><h3>${esc(t(id))}</h3><p>${esc(desc[id]||"")}</p>
+      <div class="mode-icon">${icon}</div><h3>${tBoth(id)}</h3><p>${esc(desc[id]||"")}</p>
       <div class="progress"><i style="width:${modeAccuracy(id)}%"></i></div>
-      <div class="small">${t("accuracy")}: ${modeAccuracy(id)}%</div>
-      <button class="gold-btn big-btn" onclick="go('${id}')">${t("start")}</button>
+      <div class="small">${tBoth("accuracy")}: ${modeAccuracy(id)}%</div>
+      <button class="gold-btn big-btn" onclick="go('${id}')">${tBoth("start")}</button>
     </article>`).join("");
 }
 
@@ -1669,7 +1671,7 @@ function renderDashboard(){
   $("#view").innerHTML=`
   <section class="teach-hero glass">
     <button type="button" class="gold-btn teach-main-btn" onclick="go('sections')">🎓 ${lang==="fa"?"آموزش مرحله‌به‌مرحله":"Lernen Schritt für Schritt"}<span class="de" dir="ltr">${lang==="fa"?"Lernen Schritt für Schritt":"آموزش مرحله‌به‌مرحله"}</span></button>
-    <p>${lang==="fa"?"از اینجا شروع کن: پنج بخش امتحان جدا جدا؛ توضیح، شکل، کارت، تمرین و مینی‌امتحان.":"Hier starten: fünf Prüfungsbereiche getrennt; Erklärung, Bild, Karte, Übung und Mini-Prüfung."}</p>
+    <p>${lang==="fa"?"از اینجا شروع کن: پنج بخش امتحان جدا جدا؛ توضیح، شکل، کارت، تمرین و مینی‌امتحان.":"Hier starten: fünf Prüfungsbereiche getrennt; Erklärung, Bild, Karte, Übung und Mini-Prüfung."}<br><span class="bi-line" dir="${lang==="fa"?"ltr":"rtl"}">${lang==="fa"?"Hier starten: fünf Prüfungsbereiche getrennt; Erklärung, Bild, Karte, Übung und Mini-Prüfung.":"از اینجا شروع کن: پنج بخش امتحان جدا جدا؛ توضیح، شکل، کارت، تمرین و مینی‌امتحان."}</span></p>
     <button type="button" class="ghost-btn teach-today-btn" onclick="openTodayLesson(true)">🎧▶️ ${lang==="fa"?"درس امروز: صحبت کن و جلو برو":"Heutige Lektion: sprich und geh weiter"}${todayTarget.step?` · ${todayTarget.step.icon} ${esc(lang==="fa"?todayTarget.area.fa:todayTarget.area.de)} — ${esc(lang==="fa"?todayTarget.step.fa:todayTarget.step.de)}`:""}</button>
   </section>
   ${profilePanelHtml()}
@@ -1677,14 +1679,14 @@ function renderDashboard(){
     <div class="hero-glow"></div>
     <div class="badge">♛ ${esc(t("heroSub"))}</div>
     <h2>${esc(t("heroTitle"))}</h2>
-    <p>${esc(t("heroText"))}</p>
+    <p>${esc(t("heroText"))}<br><span class="bi-line" dir="${lang==="fa"?"ltr":"rtl"}">${esc(lang==="fa"?I18N.de.heroText:I18N.fa.heroText)}</span></p>
     <div class="formula" dir="ltr"><span>Tatbestand</span><b>→</b><span>Rechtswidrigkeit</span><b>→</b><span>Schuld</span></div>
     <div class="level-box">
       <div><strong>${t("level")} ${level()}</strong><span>${state.xp} ${t("xp")} · 🔥 ${state.streak||0} ${t("streak")}</span></div>
       <div class="progress xp-progress"><i style="width:${levelProgress()}%"></i></div>
     </div>
     <div class="mission-choice">
-      <h3>🎮 ${lang==="fa"?"مأموریت امروز را خودت انتخاب کن":"Wähle deine heutige Mission"}</h3>
+      <h3>🎮 ${biLabel("مأموریت امروز را خودت انتخاب کن","Wähle deine heutige Mission")}</h3>
       <p class="small">${lang==="fa"?"مرور سررسیدشده حافظه را قوی می‌کند؛ سؤال ترکیبی تشخیص را.":"Fällige Wiederholung stärkt das Gedächtnis; gemischte Fragen stärken die Unterscheidung."}</p>
       <div class="actions">
         <button class="gold-btn big-btn" onclick="go('cards')">🃏 ${lang==="fa"?`مرور سررسیدشده (${dueCount()})`:`Fällige Karten (${dueCount()})`}</button>
@@ -1703,11 +1705,11 @@ function renderDashboard(){
   </section>
   ${reminderBanner()}
   <section class="stats">
-    <div class="stat glass"><strong>${state.answered}</strong><span>${t("answered")}</span></div>
-    <div class="stat glass"><strong>${acc}%</strong><span>${t("accuracy")}</span></div>
-    <div class="stat glass"><strong>${masteredCount()}</strong><span>${t("mastered")}</span></div>
+    <div class="stat glass"><strong>${state.answered}</strong><span>${tBoth("answered")}</span></div>
+    <div class="stat glass"><strong>${acc}%</strong><span>${tBoth("accuracy")}</span></div>
+    <div class="stat glass"><strong>${masteredCount()}</strong><span>${tBoth("mastered")}</span></div>
     <div class="stat glass"><strong>${dueCount()}</strong><span>${lang==="fa"?"کارت سررسیدشده امروز":"heute fällige Karten"}</span></div>
-    <div class="stat glass"><strong>${state.mistakes.length}</strong><span>${t("mistakeCount")}</span></div>
+    <div class="stat glass"><strong>${state.mistakes.length}</strong><span>${tBoth("mistakeCount")}</span></div>
   </section>
   ${ihkStandardPanel(true)}
   ${timePlanPanel()}
@@ -2595,14 +2597,16 @@ function finishWritingExam(){
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==="fa"?"rtl":"ltr";
-  $("#langToggle").textContent=lang==="fa"?"DE":"فارسی";
+  $$(".lang-btn").forEach(btn=>{const active=btn.dataset.lang===lang;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",active?"true":"false");});
   $("#appTitle").textContent="Iman Rashidi IHK Fachkraft Trainer";
   $("#appSub").textContent="Schutz & Sicherheit Academy — Deutsch / فارسی";
   $("#footerNote").textContent="Iman Rashidi IHK Fachkraft Trainer · Schutz & Sicherheit Academy — Deutsch / فارسی · "+(lang==="fa"?"یادگیری داستانی، جمله آماده آلمانی، تکرار هوشمند":"Storybasiertes Lernen, Prüfungssätze, intelligente Wiederholung");
+  if(typeof updateInstallUi==="function")updateInstallUi();
   saveState(); renderNav();
 }
-$("#langToggle").onclick=()=>{lang=lang==="fa"?"de":"fa";applyLang();go(currentMode);};
-$("#resetBtn").onclick=()=>{if(confirm(t("reset"))){state=defaultState();state.lang=lang;profileEditing=false;saveState();go("registration");}};
+function setLanguage(next){lang=next==="de"?"de":"fa";state.lang=lang;state.langVersion=2;applyLang();go(currentMode);}
+$$(".lang-btn").forEach(btn=>btn.onclick=()=>setLanguage(btn.dataset.lang));
+$("#resetBtn").onclick=()=>{if(confirm(t("reset"))){state=defaultState();state.lang=lang;state.langVersion=2;profileEditing=false;saveState();go("registration");}};
 applyLang();
 const certParams=new URLSearchParams(location.search);
 if(certParams.get("cert"))renderCertificateVerification(certParams);else if(registrationDetails().status==="pending"&&!traineeReady())go("registration");else go("dashboard");
@@ -2922,10 +2926,10 @@ function renderStats(){
     <p>${lang==="fa"?"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت، درست و غلط هر بخش و تمرین هدفمند رفع ضعف.":"Tägliche Erinnerung, registrierter Lernplan, Erfolgskurve, richtig/falsch pro Bereich und gezieltes Schwächen-Training."}</p>
   </section>
   <section class="stats">
-    <div class="stat glass"><strong>${state.answered}</strong><span>${t("answered")}</span></div>
+    <div class="stat glass"><strong>${state.answered}</strong><span>${tBoth("answered")}</span></div>
     <div class="stat glass"><strong>${state.correct}</strong><span>✅ ${lang==="fa"?"درست":"Richtig"}</span></div>
     <div class="stat glass"><strong>${Math.max(0,state.answered-state.correct)}</strong><span>❌ ${lang==="fa"?"غلط":"Falsch"}</span></div>
-    <div class="stat glass"><strong>${acc}%</strong><span>${t("accuracy")}</span></div>
+    <div class="stat glass"><strong>${acc}%</strong><span>${tBoth("accuracy")}</span></div>
     <div class="stat glass"><strong>🔥 ${state.streak||0}</strong><span>${t("streak")}</span></div>
   </section>
   ${reminderBanner()}
@@ -3817,8 +3821,7 @@ window.addEventListener("appinstalled", () => {
       if(!help.hidden) help.scrollIntoView({behavior:"smooth", block:"nearest"});
     }
   });
-  const langBtn = $("#langToggle");
-  if(langBtn) langBtn.addEventListener("click", () => setTimeout(updateInstallUi, 0));
+  $$(".lang-btn").forEach(btn => btn.addEventListener("click", () => setTimeout(updateInstallUi, 0)));
   updateInstallUi();
 })();
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
@@ -3831,7 +3834,7 @@ if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
   });
   window.addEventListener("load", async () => {
     try{
-      const reg=await navigator.serviceWorker.register("./sw.js?v=20261226-2",{updateViaCache:"none"});
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261226-3",{updateViaCache:"none"});
       await reg.update();
     }catch(e){}
   });
