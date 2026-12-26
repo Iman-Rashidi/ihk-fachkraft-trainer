@@ -1307,7 +1307,7 @@ function certificateNumber(type,sectionId,score,date,salt=0){
   return `IR-IHK-${year}-${code}`;
 }
 function certificateVerificationCode(cert){
-  const raw=[cert.id,cert.name||"Iman Rashidi",cert.course||"Iman Rashidi IHK Fachkraft Trainer",cert.sectionId,cert.score,cert.date].join("|");
+  const raw=[cert.id,cert.name||"Iman Rashidi",cert.course||"Fachkraft für Schutz und Sicherheit",cert.sectionId,cert.score,cert.date].join("|");
   const code=certificateHash("verify|"+raw).slice(-8).padStart(8,"0");
   return code.slice(0,4)+"-"+code.slice(4);
 }
@@ -1323,7 +1323,7 @@ function ensureCertificateIdentity(cert){
     cert.oldId=oldId;cert.id=id;
   }
   cert.name=cert.name||"Iman Rashidi";
-  cert.course=cert.course||"Iman Rashidi IHK Fachkraft Trainer";
+  cert.course="Fachkraft für Schutz und Sicherheit";
   cert.verifyCode=certificateVerificationCode(cert);
   cert.verifyUrl=certificateVerificationUrl(cert);
   return cert;
@@ -1336,12 +1336,12 @@ function issueCertificate({type,sectionId="full",sectionFa,sectionDe,score}){
   if(!cert){
     let salt=0,id=certificateNumber(type,sectionId,points,date,salt);
     while(state.certificates.some(x=>x.id===id)){salt++;id=certificateNumber(type,sectionId,points,date,salt);}
-    cert={id,type,sectionId,sectionFa,sectionDe,score:points,grade:ihkGrade(points).grade,gradeFa:ihkGrade(points).fa,gradeDe:ihkGrade(points).de,date,name:"Iman Rashidi",course:"Iman Rashidi IHK Fachkraft Trainer"};
+    cert={id,type,sectionId,sectionFa,sectionDe,score:points,grade:ihkGrade(points).grade,gradeFa:ihkGrade(points).fa,gradeDe:ihkGrade(points).de,date,name:"Iman Rashidi",course:"Fachkraft für Schutz und Sicherheit"};
     state.certificates.unshift(cert);
   }
   return ensureCertificateIdentity(cert);
 }
-function idkGlobeLogoSvg(className,idPrefix,label){
+function idkGlobeLogoSvg(className,idPrefix,label,transparent=false){
   const ticks=Array.from({length:24},(_,i)=>`<line x1="80" y1="9" x2="80" y2="15" transform="rotate(${i*15} 80 80)"/>`).join("");
   return `<svg class="${className}" viewBox="0 0 160 160" role="img" aria-label="${label}">
       <defs>
@@ -1349,7 +1349,7 @@ function idkGlobeLogoSvg(className,idPrefix,label){
         <radialGradient id="${idPrefix}Navy" cx=".35" cy=".28" r=".9"><stop offset="0" stop-color="#17365f"/><stop offset=".58" stop-color="#0a1d38"/><stop offset="1" stop-color="#050d1d"/></radialGradient>
         <clipPath id="${idPrefix}GlobeClip"><circle cx="80" cy="80" r="57"/></clipPath>
       </defs>
-      <rect width="160" height="160" rx="34" fill="#05070d"/>
+      ${transparent?"":`<rect width="160" height="160" rx="34" fill="#05070d"/>`}
       <circle cx="80" cy="80" r="72" fill="url(#${idPrefix}Navy)" stroke="url(#${idPrefix}Gold)" stroke-width="4"/>
       <g stroke="#d4af37" stroke-width="2" opacity=".85">${ticks}</g>
       <circle cx="80" cy="80" r="62" fill="none" stroke="#ffe9a8" stroke-width="2"/>
@@ -1368,22 +1368,30 @@ function idkGlobeLogoSvg(className,idPrefix,label){
       <circle cx="80" cy="18" r="3" fill="#ffe9a8"/><circle cx="43" cy="31" r="2.2" fill="#d4af37"/><circle cx="117" cy="31" r="2.2" fill="#d4af37"/>
     </svg>`;
 }
-const CERTIFICATE_COURSE={name:"Iman Rashidi IHK Fachkraft Trainer",duration:"16 Wochen",hours:"132 Stunden",weekly:"8,25 Stunden pro Woche",topics:["Situationsgerechtes Verhalten und Handeln","Anwendung von Rechtsgrundlagen für Sicherheitsdienste","Konzepte für Schutz und Sicherheit","Wirtschafts- und Sozialkunde","Sicherheitsorientiertes Kundengespräch"]};
+const CERTIFICATE_COURSE={name:"Fachkraft für Schutz und Sicherheit",duration:"16 Wochen",hours:"132 Stunden",weekly:"8,25 Stunden pro Woche",topics:["Situationsgerechtes Verhalten und Handeln","Anwendung von Rechtsgrundlagen für Sicherheitsdienste","Konzepte für Schutz und Sicherheit","Wirtschafts- und Sozialkunde","Sicherheitsorientiertes Kundengespräch"]};
 function certificateCourseHtml(cert){
   const d=certificateDate(cert.date);
   const start=state.progressStart?certificateDate(state.progressStart).de:"Flexibler Online-Kurs";
   return `<div class="certificate-details" dir="ltr">
-    <div><span>Kurs</span><strong>${CERTIFICATE_COURSE.name}</strong></div>
+    <div><span>Format</span><strong>Online</strong></div>
     <div><span>Dauer</span><strong>${CERTIFICATE_COURSE.duration}</strong></div>
     <div><span>Unterrichtsstunden</span><strong>${CERTIFICATE_COURSE.hours}</strong><small>${CERTIFICATE_COURSE.weekly}</small></div>
     <div><span>Kursbeginn</span><strong>${esc(start)}</strong></div>
-    <div><span>Ausstellungsdatum</span><strong>${esc(d.de)}</strong></div>
   </div>
   <div class="certificate-topics" dir="ltr"><h3>Inhalte</h3><ol>${CERTIFICATE_COURSE.topics.map(topic=>`<li>${esc(topic)}</li>`).join("")}</ol></div>`;
 }
+function certificateHeaderHtml(){
+  return `<header class="certificate-header" dir="ltr">
+    <div class="certificate-brand-left">${idkGlobeLogoSvg("certificate-logo","cert","IDK Academy logo",true)}<div><div class="certificate-brand-name">IDK Academy</div><div class="certificate-brand-sub">Online-Akademie</div></div></div>
+    <div class="certificate-mark-right"><span>IDK</span>${idkGlobeLogoSvg("certificate-mark-logo","mark","IDK",true)}</div>
+  </header>`;
+}
+function certificateSealHtml(){
+  return `<div class="certificate-seal" aria-hidden="true">${idkGlobeLogoSvg("certificate-seal-logo","seal","IDK Academy seal",true)}<span>IDK ACADEMY</span><small>TEILNAHME</small></div>`;
+}
 function certificateLogoHtml(){
   return `<div class="certificate-brand" dir="ltr">
-    ${idkGlobeLogoSvg("certificate-logo","cert","IDK Academy logo")}
+    ${idkGlobeLogoSvg("certificate-logo","cert","IDK Academy logo",true)}
     <div class="certificate-brand-name">IDK Academy</div>
   </div>`;
 }
@@ -1415,7 +1423,7 @@ function renderCertificates(){
   <section class="hero glass center">
     <div class="badge">🏅 Teilnahmebescheinigung · گواهی مشارکت در آموزش</div>
     <h2>${lang==="fa"?"گواهی‌های مشارکت تو":"Deine Teilnahmebescheinigungen"}</h2>
-    <p>${lang==="fa"?"بعد از قبولی امتحان نهایی هر ماژول یا امتحان آزمایشی کامل، گواهی شیک مشکی‌طلایی با نام، بخش، نمره، تاریخ و شماره گواهی صادر می‌شود.":"Nach bestandener Modul-Abschlussprüfung oder kompletter Probeprüfung wird eine elegante schwarz-goldene Bescheinigung mit Name, Bereich, Punkten, Datum und Zertifikats-ID erstellt."}</p>
+    <p>${lang==="fa"?"بعد از قبولی امتحان نهایی هر ماژول یا امتحان آزمایشی کامل، گواهی شیک سفید عمودی با نام، بخش، نمره، تاریخ و شماره گواهی صادر می‌شود.":"Nach bestandener Modul-Abschlussprüfung oder kompletter Probeprüfung wird eine elegante weiße Bescheinigung im Hochformat mit Name, Bereich, Punkten, Datum und Zertifikats-ID erstellt."}</p>
     <p class="small">${lang==="fa"?"این گواهی داخلی آموزش است، نه گواهی رسمی IHK.":"Interne Trainingsbescheinigung, kein offizielles IHK-Zertifikat."}</p>
   </section>
   ${certs.length?`<div class="grid" style="margin-top:16px">${certs.map(c=>{const d=certificateDate(c.date);return `<article class="card mode-card cert-list-card">
@@ -1440,31 +1448,36 @@ function renderCertificate(id){
   const verifyUrl=cert.verifyUrl||certificateVerificationUrl(cert); const qr=`https://api.qrserver.com/v1/create-qr-code/?size=190x190&margin=8&color=111111&bgcolor=ffffff&data=${encodeURIComponent(verifyUrl)}`;
   $("#view").innerHTML=`
   <section class="certificate-wrap">
-    <article class="certificate" id="certificateCard" aria-label="Teilnahmebescheinigung">
+    <article class="certificate" id="certificateCard" dir="ltr" aria-label="Teilnahmebescheinigung">
+      <div class="certificate-watermark" aria-hidden="true">${idkGlobeLogoSvg("certificate-watermark-logo","wm","",true)}</div>
       <div class="certificate-frame">
-        ${certificateLogoHtml()}
-        <h2 dir="ltr">Teilnahmebescheinigung</h2>
-        <div class="certificate-line"></div>
-        <p dir="ltr">Hiermit wird bestätigt, dass</p>
-        <div class="certificate-name" dir="ltr">Iman Rashidi</div>
-        <p dir="ltr">am internen Training</p>
-        <div class="certificate-course" dir="ltr">Iman Rashidi IHK Fachkraft Trainer</div>
-        <p dir="ltr">erfolgreich teilgenommen und die Prüfung im Bereich</p>
-        <div class="certificate-section" dir="ltr"><span>${esc(cert.sectionDe)}</span></div>
+        ${certificateHeaderHtml()}
+        <h2>TEILNAHMEBESCHEINIGUNG</h2>
+        <p class="certificate-intro">ausgestellt für</p>
+        <div class="certificate-name">Iman Rashidi</div>
+        <div class="certificate-name-line"></div>
+        <p class="certificate-text">für die erfolgreiche Teilnahme an der Online-Weiterbildung</p>
+        <div class="certificate-course">Fachkraft für Schutz und Sicherheit</div>
+        <div class="certificate-course-line"></div>
+        <p class="certificate-format">Online &nbsp;·&nbsp; ${CERTIFICATE_COURSE.duration} &nbsp;·&nbsp; ${CERTIFICATE_COURSE.hours}</p>
+        <p class="certificate-section"><span>Prüfungsbereich:</span> ${esc(cert.sectionDe)}</p>
+        ${certificateCourseHtml(cert)}
         <div class="certificate-score">
-          <div><strong>${cert.score}/100</strong><span>Punkte</span></div>
+          <div><strong>${cert.score} / 100</strong><span>Punkte</span></div>
           <div><strong>Note ${cert.grade}</strong><span>${esc(cert.gradeDe)}</span></div>
-          <div><strong>${esc(d.de)}</strong><span>Datum</span></div>
         </div>
-        <div class="certificate-footer">
-          <div class="certificate-seal" aria-hidden="true">${idkGlobeLogoSvg("certificate-seal-logo","seal","IDK Academy seal")}</div>
-          <div class="certificate-meta" dir="ltr">
-            <div>Zertifikatsnummer<br><b class="certificate-number">${esc(cert.id)}</b></div><div>Verifizierungscode<br><b>${esc(cert.verifyCode)}</b></div><a href="${esc(verifyUrl)}" target="_blank" rel="noopener">${esc(verifyUrl)}</a>
-          </div>
-          <div class="certificate-qr"><img src="${qr}" alt="QR-Code zur Verifizierung" width="118" height="118"><span>Verifizieren</span></div>
+        <p class="certificate-note">Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat.</p>
+        <p class="certificate-auto-note">Dieses Zertifikat wurde automatisch ausgestellt und ist auch ohne Unterschrift gültig.</p>
+        <div class="certificate-signatures">
+          <div><strong>${esc(d.de)}</strong><div class="certificate-sign-line"></div><span>Datum</span></div>
+          <div><strong class="certificate-sign-space">&nbsp;</strong><div class="certificate-sign-line"></div><span>Kursleitung</span><small>IDK Academy</small></div>
         </div>
-        <p class="certificate-note" dir="ltr">Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat.</p>
+        <div class="certificate-bottom">
+          <div class="certificate-qr"><img src="${qr}" alt="QR-Code zur Verifizierung" width="104" height="104"><div><span>Ref.</span><b>${esc(cert.id)}</b><small>Verifizierungscode: ${esc(cert.verifyCode)}</small></div></div>
+          ${certificateSealHtml()}
+        </div>
       </div>
+      <svg class="certificate-wave" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48 C140 12 260 78 420 48 C580 18 700 82 850 48 C920 32 965 38 1000 28 L1000 90 L0 90 Z" fill="#0a2a5e"/><path d="M0 58 C150 28 280 86 430 58 C580 30 710 90 860 58 C925 44 968 48 1000 40" fill="none" stroke="#d4af37" stroke-width="5"/></svg>
     </article>
     <div class="actions center-actions certificate-actions">
       <button class="gold-btn big-btn" onclick="printCertificate()">🖨️ ${lang==="fa"?"چاپ / دانلود PDF":"Drucken / PDF herunterladen"}</button>
@@ -1482,7 +1495,7 @@ function renderCertificateVerification(params){
   if(!cert){
     const sectionId=params.get("section")||"full",score=Number(params.get("score"))||0,date=params.get("date")||todayKey();
     const area=EXAM_AREAS.find(a=>a.id===sectionId);
-    cert={id,type:sectionId==="full"?"full":"module",sectionId,sectionFa:area?area.fa:"امتحان آزمایشی کامل هر پنج بخش",sectionDe:area?area.de:"Komplette Probeprüfung aller fünf Prüfungsbereiche",score,grade:ihkGrade(score).grade,gradeFa:ihkGrade(score).fa,gradeDe:ihkGrade(score).de,date,name:params.get("name")||"Iman Rashidi",course:"Iman Rashidi IHK Fachkraft Trainer"};
+    cert={id,type:sectionId==="full"?"full":"module",sectionId,sectionFa:area?area.fa:"امتحان آزمایشی کامل هر پنج بخش",sectionDe:area?area.de:"Komplette Probeprüfung aller fünf Prüfungsbereiche",score,grade:ihkGrade(score).grade,gradeFa:ihkGrade(score).fa,gradeDe:ihkGrade(score).de,date,name:params.get("name")||"Iman Rashidi",course:"Fachkraft für Schutz und Sicherheit"};
     cert.verifyCode=certificateVerificationCode(cert);cert.verifyUrl=certificateVerificationUrl(cert);
   }
   const valid=/^IR-IHK-\d{4}-[A-Z0-9]{6}$/.test(id)&&code===cert.verifyCode&&cert.name==="Iman Rashidi";
