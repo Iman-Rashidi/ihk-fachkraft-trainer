@@ -2,7 +2,7 @@
 
 ## Schutz & Sicherheit Academy — Deutsch / فارسی
 
-Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for the IHK examination **Fachkraft für Schutz und Sicherheit**.
+Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for the IHK examination **Fachkraft für Schutz und Sicherheit**. Every question is bilingual: Persian plus the German translation directly underneath (German first in DE mode).
 
 ## What it trains
 
@@ -11,11 +11,12 @@ Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for 
 - **BGB oder StGB** — civil law vs. criminal law
 - **Rechtfertigungsgründe** — Notwehr, Notstand, Hausrecht, vorläufige Festnahme and more
 - **Ordnungswidrigkeiten** — administrative offences, Bußgeld and the security guard's duty
-- **Flashcards with spaced repetition** — wrong answers return sooner
+- **Picture flashcards with spaced repetition** — every card front has a large memorable inline-SVG scene with an icon story and Persian/German memory caption; wrong answers return sooner
 - **German Sentence Builder** — build ready-made German exam sentences
 - **Sicherheitskonzept Builder** — Ausgangslage → Schutzziele → Gefährdungen → Maßnahmen → Ablauf → Kontrolle
 - **Kundengespräch** — professional answers to customer objections
-- **Timed Exam Simulator** — 20 questions in 15 minutes
+- **Timed Exam Simulator** — 20 multiple-choice questions in 15 minutes plus a clearly labelled timed written exam (**امتحان کتبی زمان‌دار / Schriftliche Prüfung**): 4 bilingual story questions, German written answers, 60-minute countdown, submit all, then correction and model answers
+- **Time-based preparation dashboard** — countdown to registration deadline 1 February 2027 and written exam 27–28 April 2027, dated study phases, today's mission and recommended session length, weekly plan, timed-practice progression (untimed → 10 min/chapter → 60-min written exam → full section timing 60/90/90/60/30) and readiness % per Prüfungsbereich
 - **Daily 10**, mistake notebook, XP, level and streak
 - First aid 5W, fire procedure, situational behaviour and WiSo basics
 
@@ -47,5 +48,18 @@ No login. Progress, XP, streak, mistakes and flashcard repetition are stored loc
 
 ## Deutsch schreiben / تایپ آلمانی
 
-Story-based German writing missions: the exam question is shown in Persian and German, the learner first types the answer in German, and only after submitting sees the correction below the question — score, correct/missing keywords, spelling/grammar hints, model German answer, Persian meaning, key vocabulary with Persian meanings and a grammar note. Keywords are hidden behind an optional hint button. Includes 14 writing chapters, XP, combo, badges and a 4-question / 60-minute written-exam Boss Challenge. Attempts and best scores are saved in localStorage.
+Story-based German writing missions: the exam question is shown in Persian and German, the learner first types the answer in German, and only after submitting sees the correction below the question — score, correct/missing keywords, spelling/grammar hints, model German answer, Persian meaning, key vocabulary with Persian meanings and a grammar note. Keywords are hidden behind an optional hint button. Includes 25 writing chapters modelled on the five official IHK Prüfungsbereiche (original questions in the same style, not copied past papers): Situationsgerechtes Verhalten 60 min/20%, Rechtsgrundlagen 90/20%, Konzepte für Schutz und Sicherheit 90/30%, Wirtschafts- und Sozialkunde 60/10%, Kundengespräch 30/20% (oral exam, practised here in writing). Sicherheitskonzept tasks include risk-matrix calculation, 24/7 personnel calculation, TOP measures and cost-offer basics. XP, combo, badges and a 4-question / 60-minute timed written exam with one question from four different areas. Attempts and best scores are saved in localStorage.
 
+
+## Learning science built in
+
+Based on Dunlosky et al. (2013): retrieval practice and distributed practice have the highest utility; interleaving, self-explanation and elaborative interrogation add moderate gains; dual coding pairs words with pictures.
+
+- **Spaced repetition (SRS):** known cards return after 1 / 3 / 7 / 14 / 30 days; hard cards tomorrow; wrong items are due again today. The dashboard shows today's due count.
+- **Interleaved Daily 10:** story, StGB, BGB, Rechtfertigung and Ordnungswidrigkeiten mixed in two rounds, due items first.
+- **Retrieval first:** keywords and answers stay hidden until you attempt; you rate confidence (مطمئنم / شک دارم / حدس زدم) before feedback and get calibration feedback.
+- **Self-explanation:** after every answer, «چرا؟» — write your reason in one sentence, then reveal the model why, keywords and German exam sentence.
+- **Dual-coding picture flashcards:** large inline-SVG memory scene plus bilingual caption on every card.
+- **Successive relearning:** a wrong item returns later in the same session until you get it right once.
+- **Adaptive difficulty:** three correct in a row raises difficulty; two wrong lowers it.
+- **Mastery gamification:** XP and badges reward calibrated correct answers, self-explanation, relearning and growing SRS intervals — not mere clicks. The dashboard lets you choose today's mission.
