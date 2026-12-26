@@ -125,3 +125,10 @@ Structure follows the official IHK examination for **Fachkraft für Schutz und S
 - Honest wording on the certificate: **Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat.**
 
 - **Issuer, logo and verification:** certificate issuer is exactly **IDK Academy**, shown with an original circular navy-and-gold globe logo with latitude/longitude grid, segmented outer ring, open-book mark and `IDK` in the center. Each certificate number is unique and stored in `localStorage`; the QR code and share link open the app with certificate number and verification code, and the app shows a bilingual verified / not-verified result.
+
+## مشخصات آموزش‌گیرنده و گواهی / Angaben und Bescheinigung
+
+- قبل از صدور گواهی هر بخش، فرم مشخصات نمایش داده می‌شود: Vorname، Nachname، E-Mail، Straße، PLZ و Ort؛ نام و نام خانوادگی اجباری و ایمیل (در صورت وارد کردن) بررسی می‌شود.
+- مشخصات قابل ویرایش است و فقط در `localStorage` همین گوشی/مرورگر ذخیره می‌شود؛ به سرور ارسال نمی‌شود.
+- ایمیل و آدرس فقط وقتی کوچک روی گواهی چاپ می‌شود که کاربر وارد کرده باشد و گزینه نمایش را خودش تأیید کند.
+- Vor Ausstellung der Bescheinigung für jeden Bereich werden Vorname, Nachname, E-Mail, Straße, PLZ und Ort abgefragt; die Angaben sind editierbar und bleiben nur im `localStorage` dieses Geräts.

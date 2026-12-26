@@ -38,12 +38,12 @@ let writingSession = null;
 let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{},certificates:[]};}
+function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{},certificates:[],trainee:{firstName:"",lastName:"",email:"",street:"",plz:"",ort:"",showContact:false}};}
 function loadState(){
   try{const loaded=JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}");const merged={...defaultState(),...loaded};
     merged.categories=loaded.categories||{};merged.history=Array.isArray(loaded.history)?loaded.history:[];
     merged.planChecks=loaded.planChecks||{};merged.reminder={...defaultState().reminder,...(loaded.reminder||{})};
-    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};merged.certificates=Array.isArray(loaded.certificates)?loaded.certificates:[];return merged;}
+    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};merged.certificates=Array.isArray(loaded.certificates)?loaded.certificates:[];merged.trainee={...defaultState().trainee,...(loaded.trainee||{})};return merged;}
   catch(e){return defaultState();}
 }
 function saveState(){state.lang=lang;if(typeof recordProgressSnapshot==="function")recordProgressSnapshot();localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
@@ -1297,22 +1297,30 @@ function calcIhkResult(){
 
 /* ---------- Chic participation certificate / Teilnahmebescheinigung ---------- */
 const CERT_APP_URL="https://iman-rashidi.github.io/ihk-fachkraft-trainer/";
+let pendingCertificateRequest=null;
+function traineeDetails(){state.trainee={firstName:"",lastName:"",email:"",street:"",plz:"",ort:"",showContact:false,...(state.trainee||{})};return state.trainee;}
+function traineeFullName(){const t=traineeDetails();return [t.firstName,t.lastName].map(x=>String(x||"").trim()).filter(Boolean).join(" ");}
+function validEmail(v){return !v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());}
+function traineeReady(){const t=traineeDetails();return !!(String(t.firstName||"").trim()&&String(t.lastName||"").trim()&&validEmail(t.email)&&(!t.plz||/^\d{5}$/.test(String(t.plz).trim())));}
+function traineeAddress(){const t=traineeDetails();const city=[t.plz,t.ort].map(x=>String(x||"").trim()).filter(Boolean).join(" ");return [String(t.street||"").trim(),city].filter(Boolean).join(", ");}
+function certificateContactLine(cert){if(!cert||!cert.showContact)return "";return [cert.contactEmail,cert.contactAddress].map(x=>String(x||"").trim()).filter(Boolean).join(" · ");}
+function applyTraineeToCertificate(cert){const t=traineeDetails(),name=traineeFullName();if(name)cert.name=name;cert.showContact=!!t.showContact;if(t.showContact){cert.contactEmail=String(t.email||"").trim();cert.contactAddress=traineeAddress();}else{delete cert.contactEmail;delete cert.contactAddress;}return cert;}
 function certificateHash(raw){
   let h=2166136261;for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}
   return (h>>>0).toString(36).toUpperCase().padStart(7,"0");
 }
-function certificateNumber(type,sectionId,score,date,salt=0){
+function certificateNumber(type,sectionId,score,date,salt=0,name=""){
   const year=String(date).slice(0,4)||new Date().getFullYear();
-  const code=certificateHash(`${type}|${sectionId}|${score}|${date}|Iman Rashidi|${salt}`).slice(-6);
+  const code=certificateHash(`${type}|${sectionId}|${score}|${date}|${name||traineeFullName()||"Teilnehmer"}|${salt}`).slice(-6);
   return `IR-IHK-${year}-${code}`;
 }
 function certificateVerificationCode(cert){
-  const raw=[cert.id,cert.name||"Iman Rashidi",cert.course||"Fachkraft für Schutz und Sicherheit",cert.sectionId,cert.score,cert.date].join("|");
+  const raw=[cert.id,cert.name||traineeFullName()||"Teilnehmer",cert.course||"Fachkraft für Schutz und Sicherheit",cert.sectionId,cert.score,cert.date].join("|");
   const code=certificateHash("verify|"+raw).slice(-8).padStart(8,"0");
   return code.slice(0,4)+"-"+code.slice(4);
 }
 function certificateVerificationUrl(cert){
-  const q=new URLSearchParams({cert:cert.id,code:cert.verifyCode||certificateVerificationCode(cert),name:cert.name||"Iman Rashidi",section:cert.sectionId,score:String(cert.score),date:cert.date});
+  const q=new URLSearchParams({cert:cert.id,code:cert.verifyCode||certificateVerificationCode(cert),name:cert.name||traineeFullName()||"Teilnehmer",section:cert.sectionId,score:String(cert.score),date:cert.date});
   return CERT_APP_URL+"?"+q.toString();
 }
 function ensureCertificateIdentity(cert){
@@ -1322,13 +1330,14 @@ function ensureCertificateIdentity(cert){
     while(state.certificates.some(x=>x!==cert&&x.id===id)){salt++;id=certificateNumber(cert.type||"module",cert.sectionId||"full",cert.score||0,cert.date||todayKey(),salt);}
     cert.oldId=oldId;cert.id=id;
   }
-  cert.name=cert.name||"Iman Rashidi";
+  cert.name=cert.name||traineeFullName()||"Teilnehmer";
   cert.course="Fachkraft für Schutz und Sicherheit";
   cert.verifyCode=certificateVerificationCode(cert);
   cert.verifyUrl=certificateVerificationUrl(cert);
   return cert;
 }
 function issueCertificate({type,sectionId="full",sectionFa,sectionDe,score}){
+  if(!traineeReady())return {pending:true,type,sectionId,sectionFa,sectionDe,score:Math.max(0,Math.min(100,Math.round(Number(score)||0)))};
   const points=Math.max(0,Math.min(100,Math.round(Number(score)||0)));
   const date=todayKey();
   state.certificates=Array.isArray(state.certificates)?state.certificates:[];
@@ -1336,9 +1345,9 @@ function issueCertificate({type,sectionId="full",sectionFa,sectionDe,score}){
   if(!cert){
     let salt=0,id=certificateNumber(type,sectionId,points,date,salt);
     while(state.certificates.some(x=>x.id===id)){salt++;id=certificateNumber(type,sectionId,points,date,salt);}
-    cert={id,type,sectionId,sectionFa,sectionDe,score:points,grade:ihkGrade(points).grade,gradeFa:ihkGrade(points).fa,gradeDe:ihkGrade(points).de,date,name:"Iman Rashidi",course:"Fachkraft für Schutz und Sicherheit"};
+    cert={id,type,sectionId,sectionFa,sectionDe,score:points,grade:ihkGrade(points).grade,gradeFa:ihkGrade(points).fa,gradeDe:ihkGrade(points).de,date,name:traineeFullName(),course:"Fachkraft für Schutz und Sicherheit"};applyTraineeToCertificate(cert);
     state.certificates.unshift(cert);
-  }
+  }else applyTraineeToCertificate(cert);
   return ensureCertificateIdentity(cert);
 }
 function idkGlobeLogoSvg(className,idPrefix,label,transparent=false){
@@ -1407,7 +1416,53 @@ function fullMockCertificate(){
 }
 function certificateButton(cert){
   if(!cert)return "";
+  if(cert.pending)return `<button class="gold-btn big-btn" onclick="openCertificateForm('${cert.type}','${cert.sectionId}',${cert.score})">🏅 ${lang==="fa"?"مشخصات را کامل کن و گواهی بگیر":"Angaben ausfüllen und Bescheinigung erhalten"}</button>`;
   return `<button class="gold-btn big-btn" onclick="renderCertificate('${cert.id}')">🏅 ${lang==="fa"?"گواهی مشارکت شیک":"Teilnahmebescheinigung"}</button>`;
+}
+function openCertificateForm(type,sectionId,score){
+  const area=EXAM_AREAS.find(a=>a.id===sectionId);
+  pendingCertificateRequest={type,sectionId,score,sectionFa:type==="full"?"امتحان آزمایشی کامل هر پنج بخش":(area?area.fa:sectionId),sectionDe:type==="full"?"Komplette Probeprüfung aller fünf Prüfungsbereiche":(area?area.de:sectionId)};
+  renderCertificates();
+  setTimeout(()=>{const el=document.querySelector("#traineeFirstName");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus();}},60);
+}
+function traineeFormHtml(){
+  const t=traineeDetails(),fa=lang==="fa";
+  const field=(id,labelFa,labelDe,value,attrs="")=>`<div class="trainee-field"><label for="${id}">${fa?labelFa:labelDe} <span class="de" dir="ltr">${fa?labelDe:labelFa}</span></label><input id="${id}" type="text" value="${esc(value||"")}" ${attrs}></div>`;
+  return `<section class="panel glass trainee-panel" id="traineePanel">
+    <div class="badge">👤 ${fa?"مشخصات آموزش‌گیرنده":"Angaben der teilnehmenden Person"}</div>
+    <h3>${fa?"قبل از صدور گواهی، مشخصاتت را کامل کن":"Vor Ausstellung der Bescheinigung bitte Angaben ausfüllen"}</h3>
+    ${pendingCertificateRequest?`<p class="feedback good">🏅 ${fa?"بخش قبول شد":"Bereich bestanden"}: <b>${esc(fa?pendingCertificateRequest.sectionFa:pendingCertificateRequest.sectionDe)}</b> · ${pendingCertificateRequest.score}/100<br>${fa?"بعد از تأیید مشخصات، گواهی همین بخش صادر می‌شود.":"Nach Bestätigung der Angaben wird die Bescheinigung für diesen Bereich ausgestellt."}</p>`:""}
+    <form id="traineeForm" novalidate onsubmit="return saveTraineeDetails(event)">
+      <div class="trainee-grid">
+        ${field("traineeFirstName","نام","Vorname *",t.firstName,'autocomplete="given-name" required')}
+        ${field("traineeLastName","نام خانوادگی","Nachname *",t.lastName,'autocomplete="family-name" required')}
+        <div class="trainee-field"><label for="traineeEmail">${fa?"ایمیل":"E-Mail"} <span class="de" dir="ltr">E-Mail</span></label><input id="traineeEmail" type="email" value="${esc(t.email||"")}" autocomplete="email" inputmode="email" placeholder="name@example.de"></div>
+        ${field("traineeStreet","آدرس: خیابان و شماره خانه","Adresse: Straße und Hausnummer",t.street,'autocomplete="street-address"')}
+        ${field("traineePlz","کد پستی","PLZ",t.plz,'autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="45127"')}
+        ${field("traineeOrt","شهر","Ort",t.ort,'autocomplete="address-level2"')}
+      </div>
+      <label class="trainee-check"><input id="traineeShowContact" type="checkbox" ${t.showContact?"checked":""}> <span>${fa?"ایمیل و آدرس کوچک روی گواهی نمایش داده شود":"E-Mail und Adresse klein auf der Bescheinigung anzeigen"}<br><span class="de" dir="ltr">${fa?"E-Mail und Adresse klein auf der Bescheinigung anzeigen":"ایمیل و آدرس کوچک روی گواهی نمایش داده شود"}</span></span></label>
+      <p class="small privacy-note">🔒 ${fa?"حریم خصوصی: مشخصات فقط در حافظه همین گوشی/مرورگر (localStorage) ذخیره می‌شود و به سرور ارسال نمی‌شود. ایمیل و آدرس فقط وقتی روی گواهی می‌آید که خودت وارد کرده باشی و گزینه نمایش را تأیید کنی.":"Datenschutz: Die Angaben werden nur im Speicher dieses Geräts/Browsers (localStorage) gespeichert und nicht an einen Server gesendet. E-Mail und Adresse erscheinen nur auf der Bescheinigung, wenn du sie eingetragen und die Anzeige bestätigt hast."}<br><span dir="${fa?"ltr":"rtl"}">${fa?"Datenschutz: Die Angaben werden nur im Speicher dieses Geräts/Browsers (localStorage) gespeichert und nicht an einen Server gesendet.":"حریم خصوصی: مشخصات فقط در حافظه همین گوشی/مرورگر ذخیره می‌شود و به سرور ارسال نمی‌شود."}</span></p>
+      <p class="trainee-error" id="traineeError" role="alert" aria-live="polite"></p>
+      <div class="actions center-actions"><button type="submit" class="gold-btn big-btn">✅ ${fa?"ذخیره و تأیید مشخصات":"Angaben speichern und bestätigen"}</button></div>
+    </form>
+  </section>`;
+}
+function saveTraineeDetails(event){
+  if(event)event.preventDefault();
+  const val=id=>String(document.querySelector("#"+id)?.value||"").trim();
+  const data={firstName:val("traineeFirstName"),lastName:val("traineeLastName"),email:val("traineeEmail"),street:val("traineeStreet"),plz:val("traineePlz"),ort:val("traineeOrt"),showContact:!!document.querySelector("#traineeShowContact")?.checked};
+  const err=document.querySelector("#traineeError");const fa=lang==="fa";let msg="",focusId="";
+  if(!data.firstName){msg=fa?"نام (Vorname) را وارد کن.":"Bitte Vorname eingeben.";focusId="traineeFirstName";}
+  else if(!data.lastName){msg=fa?"نام خانوادگی (Nachname) را وارد کن.":"Bitte Nachname eingeben.";focusId="traineeLastName";}
+  else if(!validEmail(data.email)){msg=fa?"ایمیل درست نیست؛ نمونه: name@example.de":"E-Mail ist ungültig; Beispiel: name@example.de";focusId="traineeEmail";}
+  else if(data.plz&&!/^\d{5}$/.test(data.plz)){msg=fa?"کد پستی (PLZ) باید ۵ رقم باشد.":"PLZ muss aus 5 Ziffern bestehen.";focusId="traineePlz";}
+  if(msg){if(err)err.textContent="⚠️ "+msg;const el=document.querySelector("#"+focusId);if(el){el.focus();el.setAttribute("aria-invalid","true");}return false;}
+  state.trainee=data;
+  (state.certificates||[]).forEach(c=>{applyTraineeToCertificate(c);ensureCertificateIdentity(c);});
+  saveState();
+  if(pendingCertificateRequest){const req=pendingCertificateRequest;pendingCertificateRequest=null;const cert=issueCertificate(req);saveState();if(cert&&!cert.pending){renderCertificate(cert.id);return false;}}
+  renderCertificates();return false;
 }
 function certificateDate(date){
   const d=new Date(date+"T12:00:00");
@@ -1417,7 +1472,8 @@ function renderCertificates(){
   clearInterval(examTimer);clearInterval(writingTimer);
   currentMode="certificate";renderNav();
   const full=fullMockCertificate();
-  if(full)saveState();
+  if(full&&!full.pending)saveState();
+  if(full&&full.pending&&!pendingCertificateRequest)pendingCertificateRequest=full;
   const certs=(Array.isArray(state.certificates)?state.certificates:[]).map(ensureCertificateIdentity); if(certs.length)saveState();
   $("#view").innerHTML=`
   <section class="hero glass center">
@@ -1426,6 +1482,7 @@ function renderCertificates(){
     <p>${lang==="fa"?"بعد از قبولی امتحان نهایی هر ماژول یا امتحان آزمایشی کامل، گواهی شیک سفید عمودی با نام، بخش، نمره، تاریخ و شماره گواهی صادر می‌شود.":"Nach bestandener Modul-Abschlussprüfung oder kompletter Probeprüfung wird eine elegante weiße Bescheinigung im Hochformat mit Name, Bereich, Punkten, Datum und Zertifikats-ID erstellt."}</p>
     <p class="small">${lang==="fa"?"این گواهی داخلی آموزش است، نه گواهی رسمی IHK.":"Interne Trainingsbescheinigung, kein offizielles IHK-Zertifikat."}</p>
   </section>
+  ${traineeFormHtml()}
   ${certs.length?`<div class="grid" style="margin-top:16px">${certs.map(c=>{const d=certificateDate(c.date);return `<article class="card mode-card cert-list-card">
     <div class="mode-icon">🏅</div><span class="badge">${esc(c.id)}</span><div class="small" dir="ltr">Verifizierungscode: <b>${esc(c.verifyCode)}</b></div>
     <h3>${esc(c.sectionFa)}</h3><p class="de" dir="ltr">${esc(c.sectionDe)}</p>
@@ -1454,7 +1511,7 @@ function renderCertificate(id){
         ${certificateHeaderHtml()}
         <h2>TEILNAHMEBESCHEINIGUNG</h2>
         <p class="certificate-intro">ausgestellt für</p>
-        <div class="certificate-name">Iman Rashidi</div>
+        <div class="certificate-name">${esc(cert.name||traineeFullName()||"Teilnehmer")}</div>${certificateContactLine(cert)?`<p class="certificate-contact" dir="ltr">${esc(certificateContactLine(cert))}</p>`:""}
         <div class="certificate-name-line"></div>
         <p class="certificate-text">für die erfolgreiche Teilnahme an der Online-Weiterbildung</p>
         <div class="certificate-course">Fachkraft für Schutz und Sicherheit</div>
@@ -1482,6 +1539,7 @@ function renderCertificate(id){
     <div class="actions center-actions certificate-actions">
       <button class="gold-btn big-btn" onclick="printCertificate()">🖨️ ${lang==="fa"?"چاپ / دانلود PDF":"Drucken / PDF herunterladen"}</button>
       <button class="gold-btn big-btn" onclick="shareCertificate('${cert.id}')">📤 ${lang==="fa"?"اشتراک‌گذاری":"Teilen"}</button>
+      <button class="ghost-btn big-btn" onclick="go('certificate')">✏️ ${lang==="fa"?"ویرایش مشخصات":"Angaben bearbeiten"}</button>
       <button class="ghost-btn big-btn" onclick="go('certificate')">🏅 ${lang==="fa"?"همه گواهی‌ها":"Alle Bescheinigungen"}</button>
     </div>
     <p class="small center">${lang==="fa"?"برای PDF: دکمه چاپ را بزن و در پنجره چاپ «ذخیره به‌صورت PDF» را انتخاب کن.":"Für PDF: Drucken tippen und im Druckdialog „Als PDF speichern“ wählen."}</p>
@@ -1495,10 +1553,10 @@ function renderCertificateVerification(params){
   if(!cert){
     const sectionId=params.get("section")||"full",score=Number(params.get("score"))||0,date=params.get("date")||todayKey();
     const area=EXAM_AREAS.find(a=>a.id===sectionId);
-    cert={id,type:sectionId==="full"?"full":"module",sectionId,sectionFa:area?area.fa:"امتحان آزمایشی کامل هر پنج بخش",sectionDe:area?area.de:"Komplette Probeprüfung aller fünf Prüfungsbereiche",score,grade:ihkGrade(score).grade,gradeFa:ihkGrade(score).fa,gradeDe:ihkGrade(score).de,date,name:params.get("name")||"Iman Rashidi",course:"Fachkraft für Schutz und Sicherheit"};
+    cert={id,type:sectionId==="full"?"full":"module",sectionId,sectionFa:area?area.fa:"امتحان آزمایشی کامل هر پنج بخش",sectionDe:area?area.de:"Komplette Probeprüfung aller fünf Prüfungsbereiche",score,grade:ihkGrade(score).grade,gradeFa:ihkGrade(score).fa,gradeDe:ihkGrade(score).de,date,name:params.get("name")||"Teilnehmer",course:"Fachkraft für Schutz und Sicherheit"};
     cert.verifyCode=certificateVerificationCode(cert);cert.verifyUrl=certificateVerificationUrl(cert);
   }
-  const valid=/^IR-IHK-\d{4}-[A-Z0-9]{6}$/.test(id)&&code===cert.verifyCode&&cert.name==="Iman Rashidi";
+  const valid=/^IR-IHK-\d{4}-[A-Z0-9]{6}$/.test(id)&&code===cert.verifyCode&&!!cert.name;
   clearInterval(examTimer);clearInterval(writingTimer);currentMode="certificate";renderNav();
   const d=certificateDate(cert.date);
   $("#view").innerHTML=`<section class="panel glass center certificate-verify">
@@ -1525,9 +1583,9 @@ function printCertificate(){
 }
 async function shareCertificate(id){
   const cert=(state.certificates||[]).find(x=>x.id===id);if(!cert)return;ensureCertificateIdentity(cert);saveState();
-  const text=`🏅 Teilnahmebescheinigung\nAussteller: IDK Academy\nIman Rashidi\nKurs: ${CERTIFICATE_COURSE.name}\nDauer: ${CERTIFICATE_COURSE.duration} · ${CERTIFICATE_COURSE.hours}\nInhalte: ${CERTIFICATE_COURSE.topics.join("; ")}\n${cert.sectionDe}\n${cert.score}/100 · Note ${cert.grade}\nZertifikatsnummer: ${cert.id}\nVerifizierungscode: ${cert.verifyCode}\n${cert.verifyUrl}`;
+  const text=`🏅 Teilnahmebescheinigung\nAussteller: IDK Academy\n${cert.name}\nKurs: ${CERTIFICATE_COURSE.name}\nDauer: ${CERTIFICATE_COURSE.duration} · ${CERTIFICATE_COURSE.hours}\nInhalte: ${CERTIFICATE_COURSE.topics.join("; ")}\n${cert.sectionDe}\n${cert.score}/100 · Note ${cert.grade}\nZertifikatsnummer: ${cert.id}\nVerifizierungscode: ${cert.verifyCode}\n${cert.verifyUrl}`;
   try{
-    if(navigator.share){await navigator.share({title:"Teilnahmebescheinigung — Iman Rashidi",text,url:cert.verifyUrl});return;}
+    if(navigator.share){await navigator.share({title:"Teilnahmebescheinigung — "+cert.name,text,url:cert.verifyUrl});return;}
     throw new Error("share unavailable");
   }catch(e){
     try{await navigator.clipboard.writeText(text);alert(lang==="fa"?"متن گواهی و لینک اپ کپی شد.":"Bescheinigungstext und App-Link wurden kopiert.");}

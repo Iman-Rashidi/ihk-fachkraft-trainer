@@ -646,3 +646,16 @@ html[dir="rtl"] .quiz-panel .option-btn{padding:18px 18px 18px 54px}
   body.printing-certificate .certificate-name{font-size:44px}
   body.printing-certificate .certificate-course{font-size:31px}
 }
+
+/* Trainee details form before certificate issue */
+.trainee-panel{margin-top:16px}
+.trainee-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.trainee-field label{margin-top:12px}
+.trainee-field input[type="text"],.trainee-field input[type="email"]{width:100%;border:1px solid var(--line);border-radius:16px;background:#0d0c08;color:var(--text);padding:14px 16px;min-height:58px;font-size:19px}
+.trainee-field input[aria-invalid="true"]{border-color:#e5534b;box-shadow:0 0 0 2px rgba(229,83,75,.35)}
+.trainee-check{display:flex;gap:12px;align-items:flex-start;margin:20px 0 6px;color:var(--text);font-weight:700;cursor:pointer}
+.trainee-check input{width:30px;height:30px;flex:0 0 30px;accent-color:var(--gold);margin-top:2px}
+.privacy-note{border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:12px 14px;background:rgba(212,175,55,.06);line-height:1.8}
+.trainee-error{color:#ff9d97;font-weight:800;min-height:1.4em;margin:8px 0 0}
+.certificate-contact{font-family:Arial,Helvetica,sans-serif;font-size:11.5px;color:#64748b;margin:-6px 0 10px;word-break:break-word}
+@media(max-width:640px){.trainee-grid{grid-template-columns:1fr}}
