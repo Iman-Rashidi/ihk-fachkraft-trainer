@@ -7,14 +7,14 @@ const sample = (arr,n,excludeId) => shuffle(arr.filter(x=>x.id!==excludeId)).sli
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 const I18N = {
-  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",spelling:"املای کلمات مهم",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",sections:"🎓 آموزش مرحله‌به‌مرحله",ihk:"استاندارد IHK",schedule:"برنامه زمان‌بندی",
+  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",spelling:"املای کلمات مهم",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",sections:"🎓 آموزش مرحله‌به‌مرحله",ihk:"استاندارد IHK",schedule:"برنامه زمان‌بندی",certificate:"گواهی مشارکت",
   start:"شروع",next:"بعدی",back:"بازگشت",correct:"درست است",wrong:"اشتباه شد",answer:"پاسخ",explain:"توضیح",keywords:"کلمات کلیدی آلمانی",score:"امتیاز",progress:"پیشرفت",reset:"پیشرفت پاک شود؟",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"یادگیری داستانی و قدرتمند برای آزمون Fachkraft für Schutz und Sicherheit؛ جرم را پیدا کن، قانون را تشخیص بده، جمله آلمانی امتحان را بساز و هر روز قوی‌تر شو.",
   level:"سطح",xp:"XP",streak:"روز پیاپی",accuracy:"دقت",answered:"پاسخ داده‌شده",mastered:"کارت مسلط",mistakeCount:"اشتباه ثبت‌شده",
   choose:"گزینه درست را انتخاب کن",finished:"تمام شد",again:"دوباره تمرین کن",show:"نمایش پاسخ",known:"بلدم",hard:"سخت بود",unknown:"بلد نیستم",
   copy:"کپی متن آلمانی",check:"بررسی کن",build:"ساختن متن",time:"زمان",question:"سؤال",of:"از"},
-  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",spelling:"Rechtschreibung",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",sections:"🎓 Lernen Schritt für Schritt",ihk:"IHK-Standard",schedule:"Zeitplan",
+  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",spelling:"Rechtschreibung",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",sections:"🎓 Lernen Schritt für Schritt",ihk:"IHK-Standard",schedule:"Zeitplan",certificate:"Teilnahmebescheinigung",
   start:"Start",next:"Weiter",back:"Zurück",correct:"Richtig",wrong:"Nicht richtig",answer:"Antwort",explain:"Erklärung",keywords:"Deutsche Schlüsselwörter",score:"Punkte",progress:"Fortschritt",reset:"Fortschritt löschen?",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"Starkes, storybasiertes Training für die IHK-Prüfung Fachkraft für Schutz und Sicherheit: Straftaten erkennen, Rechtsgrundlagen anwenden und prüfungssichere deutsche Sätze formulieren.",
@@ -25,7 +25,7 @@ const I18N = {
 
 const MODES = [
   ["sections","🎓"],["dashboard","♛"],["ihk","📐"],["schedule","🗓️"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
-  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["spelling","✏️"],["definitions","📖"],["muster","📝"],["mistakes","📓"]
+  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["certificate","🏅"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["spelling","✏️"],["definitions","📖"],["muster","📝"],["mistakes","📓"]
 ];
 
 let state = loadState();
@@ -38,12 +38,12 @@ let writingSession = null;
 let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{}};}
+function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{},certificates:[]};}
 function loadState(){
   try{const loaded=JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}");const merged={...defaultState(),...loaded};
     merged.categories=loaded.categories||{};merged.history=Array.isArray(loaded.history)?loaded.history:[];
     merged.planChecks=loaded.planChecks||{};merged.reminder={...defaultState().reminder,...(loaded.reminder||{})};
-    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};return merged;}
+    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};merged.certificates=Array.isArray(loaded.certificates)?loaded.certificates:[];return merged;}
   catch(e){return defaultState();}
 }
 function saveState(){state.lang=lang;if(typeof recordProgressSnapshot==="function")recordProgressSnapshot();localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
@@ -430,15 +430,15 @@ function go(mode){
   const views={dashboard:renderDashboard,sections:renderSections,ihk:renderIhkStandard,schedule:renderSchedule,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),cards:renderCards,sentence:renderSentence,konzept:renderKonzept,
-    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,spelling:renderSpellingHome,definitions:renderDefinitionsHome,muster:renderMusterHome,mistakes:renderMistakes};
+    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,certificate:renderCertificates,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,spelling:renderSpellingHome,definitions:renderDefinitionsHome,muster:renderMusterHome,mistakes:renderMistakes};
   (views[mode]||renderDashboard)();
   $("#view").focus({preventScroll:true}); window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function dashboardCards(){
   const desc={
-    fa:{ihk:"استاندارد رسمی IHK: بخش اول ۴۰٪، بخش دوم ۶۰٪، هر حوزه از ۱۰۰ نمره، جدول نمره و قانون قبولی و ماشین‌حساب نتیجه.",sections:"پنج بخش امتحان جدا جدا، مرحله‌به‌مرحله: آموزش، شکل، کارت، تمرین و مینی‌امتحان؛ قبولی مرحله بعد را باز می‌کند.",schedule:"برنامه تاریخ‌دار تا ثبت‌نام و امتحان، جدول هفتگی هر بخش در روز جدا، موعدها و امتحان‌های آزمایشی.",daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",spelling:"معنی فارسی را ببین، کلمه آلمانی را دقیق بنویس؛ اشتباه حرف‌به‌حرف نشان داده می‌شود و تا درست ننویسی تکرار می‌کنی.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح.",definitions:"همه تعریف‌ها: ۵۶ جرم StGB، ۱۳ ماده BGB، دلیل‌های موجه، تخلف‌های اداری و مفاهیم عمومی، با داستان و جمله امتحانی."},
-    de:{ihk:"Offizieller IHK-Standard: Teil 1 = 40%, Teil 2 = 60%, jeder Bereich 100 Punkte, Notenschlüssel, Bestehensregeln und Ergebnisrechner.",sections:"Fünf Prüfungsbereiche getrennt, Schritt für Schritt: Erklärung, Bild, Karte, Übung und Mini-Prüfung; Bestehen schaltet den nächsten Schritt frei.",schedule:"Datierter Plan bis Anmeldung und Prüfung, Wochenplan mit getrennten Tagen pro Bereich, Meilensteine und Probeprüfungen.",daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",spelling:"Persische Bedeutung sehen, deutsches Wort exakt schreiben; Fehler werden Buchstabe für Buchstabe gezeigt und bis zur richtigen Schreibweise wiederholt.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur.",definitions:"Alle Definitionen: 56 Straftaten StGB, 13 BGB-Regeln, Rechtfertigungsgründe, Ordnungswidrigkeiten und allgemeine Begriffe, mit Geschichte und Prüfungssatz."}
+    fa:{ihk:"استاندارد رسمی IHK: بخش اول ۴۰٪، بخش دوم ۶۰٪، هر حوزه از ۱۰۰ نمره، جدول نمره و قانون قبولی و ماشین‌حساب نتیجه.",sections:"پنج بخش امتحان جدا جدا، مرحله‌به‌مرحله: آموزش، شکل، کارت، تمرین و مینی‌امتحان؛ قبولی مرحله بعد را باز می‌کند.",schedule:"برنامه تاریخ‌دار تا ثبت‌نام و امتحان، جدول هفتگی هر بخش در روز جدا، موعدها و امتحان‌های آزمایشی.",daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",spelling:"معنی فارسی را ببین، کلمه آلمانی را دقیق بنویس؛ اشتباه حرف‌به‌حرف نشان داده می‌شود و تا درست ننویسی تکرار می‌کنی.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح.",certificate:"گواهی مشارکت شیک مشکی‌طلایی بعد از قبولی امتحان نهایی ماژول یا امتحان آزمایشی کامل؛ با نمره، تاریخ، شماره گواهی و چاپ/PDF.",definitions:"همه تعریف‌ها: ۵۶ جرم StGB، ۱۳ ماده BGB، دلیل‌های موجه، تخلف‌های اداری و مفاهیم عمومی، با داستان و جمله امتحانی."},
+    de:{ihk:"Offizieller IHK-Standard: Teil 1 = 40%, Teil 2 = 60%, jeder Bereich 100 Punkte, Notenschlüssel, Bestehensregeln und Ergebnisrechner.",sections:"Fünf Prüfungsbereiche getrennt, Schritt für Schritt: Erklärung, Bild, Karte, Übung und Mini-Prüfung; Bestehen schaltet den nächsten Schritt frei.",schedule:"Datierter Plan bis Anmeldung und Prüfung, Wochenplan mit getrennten Tagen pro Bereich, Meilensteine und Probeprüfungen.",daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",spelling:"Persische Bedeutung sehen, deutsches Wort exakt schreiben; Fehler werden Buchstabe für Buchstabe gezeigt und bis zur richtigen Schreibweise wiederholt.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur.",certificate:"Elegante schwarz-goldene Teilnahmebescheinigung nach bestandener Modul-Abschlussprüfung oder kompletter Probeprüfung; mit Punkten, Datum, Zertifikats-ID und Druck/PDF.",definitions:"Alle Definitionen: 56 Straftaten StGB, 13 BGB-Regeln, Rechtfertigungsgründe, Ordnungswidrigkeiten und allgemeine Begriffe, mit Geschichte und Prüfungssatz."}
   }[lang];
   return MODES.filter(([id])=>id!=="dashboard").map(([id,icon])=>`
     <article class="card mode-card">
@@ -725,6 +725,7 @@ function submitModuleFinal(auto=false){
   const old=state.moduleFinals[s.sectionId];
   if(!old||pct>=(old.pct||0))state.moduleFinals[s.sectionId]={score:s.score,total:s.questions.length,pct,passed:passed||!!(old&&old.passed),date:todayKey()};
   if(passed&&!(old&&old.passed))state.xp+=150;
+  s.certificate=passed?certificateForModule(s.sectionId,pct):null;
   saveState();renderModuleFinal();window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderModuleFinal(){
@@ -745,7 +746,7 @@ function renderModuleFinal(){
       ${pct>=70?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"}: ${s.score}/${s.questions.length} · ${ihkGradeLabel(pct)}</h4>
         <p>${nextArea?(lang==="fa"?`ماژول بعدی باز شد: ${esc(nextArea.fa)}`:`Nächstes Modul offen: ${esc(nextArea.de)}`):(lang==="fa"?"هر پنج ماژول تمام شد؛ حالا امتحان آزمایشی کامل و مرور.":"Alle fünf Module fertig; jetzt komplette Probeprüfung und Wiederholung.")}</p>
         <div class="actions">${nextArea?`<button class="gold-btn big-btn" onclick="renderSection('${nextArea.id}')">▶️ ${esc(lang==="fa"?nextArea.fa:nextArea.de)}</button>`:`<button class="gold-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button>`}
-        <button class="ghost-btn big-btn" onclick="go('sections')">🏛️ ${t("sections")}</button></div></div>`
+        <button class="ghost-btn big-btn" onclick="go('sections')">🏛️ ${t("sections")}</button>${certificateButton(s.certificate||certificateForModule(s.sectionId,pct))}</div></div>`
       :`<div class="feedback bad"><h4>🌱 ${lang==="fa"?"هنوز قبول نشدی":"Noch nicht bestanden"}: ${s.score}/${s.questions.length} · ${ihkGradeLabel(pct)}</h4>
         <p>${lang==="fa"?"ماژول بعدی قفل می‌ماند. ضعف‌ها را تمرین کن و دوباره امتحان نهایی بده.":"Das nächste Modul bleibt gesperrt. Schwächen trainieren und Abschlussprüfung wiederholen."}</p>
         <div class="actions"><button class="gold-btn big-btn" onclick="repairDrill('${sp.repair}')">🎯 ${lang==="fa"?"رفع نقطه‌ضعف":"Schwäche trainieren"}</button>
@@ -1293,6 +1294,209 @@ function calcIhkResult(){
     ${r.supplementary?`<p>🗣️ ${lang==="fa"?"فقط یک حوزه از بخش دوم ضعیف است؛ ممکن است IHK امتحان شفاهی تکمیلی (mündliche Ergänzungsprüfung) پیشنهاد کند، ولی قطعی نیست.":"Nur ein Bereich in Teil 2 ist schwach; die IHK kann eine mündliche Ergänzungsprüfung anbieten, aber das ist nicht sicher."}</p>`:""}
   </div>`;
 }
+
+/* ---------- Chic participation certificate / Teilnahmebescheinigung ---------- */
+const CERT_APP_URL="https://iman-rashidi.github.io/ihk-fachkraft-trainer/";
+function certificateHash(raw){
+  let h=2166136261;for(let i=0;i<raw.length;i++){h^=raw.charCodeAt(i);h=Math.imul(h,16777619);}
+  return (h>>>0).toString(36).toUpperCase().padStart(7,"0");
+}
+function certificateNumber(type,sectionId,score,date,salt=0){
+  const year=String(date).slice(0,4)||new Date().getFullYear();
+  const code=certificateHash(`${type}|${sectionId}|${score}|${date}|Iman Rashidi|${salt}`).slice(-6);
+  return `IR-IHK-${year}-${code}`;
+}
+function certificateVerificationCode(cert){
+  const raw=[cert.id,cert.name||"Iman Rashidi",cert.course||"Iman Rashidi IHK Fachkraft Trainer",cert.sectionId,cert.score,cert.date].join("|");
+  const code=certificateHash("verify|"+raw).slice(-8).padStart(8,"0");
+  return code.slice(0,4)+"-"+code.slice(4);
+}
+function certificateVerificationUrl(cert){
+  const q=new URLSearchParams({cert:cert.id,code:cert.verifyCode||certificateVerificationCode(cert),name:cert.name||"Iman Rashidi",section:cert.sectionId,score:String(cert.score),date:cert.date});
+  return CERT_APP_URL+"?"+q.toString();
+}
+function ensureCertificateIdentity(cert){
+  state.certificates=Array.isArray(state.certificates)?state.certificates:[];
+  if(!/^IR-IHK-\d{4}-[A-Z0-9]{6}$/.test(cert.id||"")){
+    const oldId=cert.id;let salt=0,id=certificateNumber(cert.type||"module",cert.sectionId||"full",cert.score||0,cert.date||todayKey(),salt);
+    while(state.certificates.some(x=>x!==cert&&x.id===id)){salt++;id=certificateNumber(cert.type||"module",cert.sectionId||"full",cert.score||0,cert.date||todayKey(),salt);}
+    cert.oldId=oldId;cert.id=id;
+  }
+  cert.name=cert.name||"Iman Rashidi";
+  cert.course=cert.course||"Iman Rashidi IHK Fachkraft Trainer";
+  cert.verifyCode=certificateVerificationCode(cert);
+  cert.verifyUrl=certificateVerificationUrl(cert);
+  return cert;
+}
+function issueCertificate({type,sectionId="full",sectionFa,sectionDe,score}){
+  const points=Math.max(0,Math.min(100,Math.round(Number(score)||0)));
+  const date=todayKey();
+  state.certificates=Array.isArray(state.certificates)?state.certificates:[];
+  let cert=state.certificates.find(x=>x.type===type&&x.sectionId===sectionId&&x.score===points&&x.date===date);
+  if(!cert){
+    let salt=0,id=certificateNumber(type,sectionId,points,date,salt);
+    while(state.certificates.some(x=>x.id===id)){salt++;id=certificateNumber(type,sectionId,points,date,salt);}
+    cert={id,type,sectionId,sectionFa,sectionDe,score:points,grade:ihkGrade(points).grade,gradeFa:ihkGrade(points).fa,gradeDe:ihkGrade(points).de,date,name:"Iman Rashidi",course:"Iman Rashidi IHK Fachkraft Trainer"};
+    state.certificates.unshift(cert);
+  }
+  return ensureCertificateIdentity(cert);
+}
+function certificateLogoHtml(){
+  return `<div class="certificate-brand" dir="ltr">
+    <svg class="certificate-logo" viewBox="0 0 120 132" role="img" aria-label="Iman Rashidi IHK Fachkraft Trainer logo">
+      <defs><linearGradient id="certGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b3"/><stop offset=".52" stop-color="#d4af37"/><stop offset="1" stop-color="#8a6414"/></linearGradient></defs>
+      <path d="M60 5 L108 20 V62 C108 94 88 114 60 127 C32 114 12 94 12 62 V20 Z" fill="#0b0905" stroke="url(#certGold)" stroke-width="5"/>
+      <path d="M60 15 L98 27 V61 C98 87 82 103 60 114 C38 103 22 87 22 61 V27 Z" fill="none" stroke="url(#certGold)" stroke-width="2"/>
+      <path d="M34 58 L27 34 L46 48 L60 27 L74 48 L93 34 L86 58 Z" fill="url(#certGold)"/>
+      <circle cx="27" cy="31" r="5" fill="url(#certGold)"/><circle cx="60" cy="23" r="6" fill="url(#certGold)"/><circle cx="93" cy="31" r="5" fill="url(#certGold)"/>
+      <rect x="34" y="61" width="52" height="7" rx="3" fill="url(#certGold)"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Georgia,serif" font-size="27" font-weight="800" fill="#ffe9a8">IR</text>
+    </svg>
+    <div class="certificate-brand-name">Iman Rashidi</div>
+    <div class="certificate-brand-sub">IHK FACHKRAFT TRAINER</div>
+    <div class="certificate-brand-academy">SCHUTZ &amp; SICHERHEIT ACADEMY</div>
+  </div>`;
+}
+function certificateForModule(sectionId,score){
+  const a=EXAM_AREAS.find(x=>x.id===sectionId);if(!a||score<70)return null;
+  return issueCertificate({type:"module",sectionId,sectionFa:a.fa,sectionDe:a.de,score});
+}
+function fullMockCertificate(){
+  const scores={};let done=0;EXAM_AREAS.forEach(a=>{const m=ihkMockBest(a.id);scores[a.id]=m?m.points:0;if(m)done++;});
+  if(done!==5)return null;
+  const r=ihkResult(scores);if(!r.passed)return null;
+  return issueCertificate({type:"full",sectionId:"full",sectionFa:"امتحان آزمایشی کامل هر پنج بخش",sectionDe:"Komplette Probeprüfung aller fünf Prüfungsbereiche",score:r.total});
+}
+function certificateButton(cert){
+  if(!cert)return "";
+  return `<button class="gold-btn big-btn" onclick="renderCertificate('${cert.id}')">🏅 ${lang==="fa"?"گواهی مشارکت شیک":"Teilnahmebescheinigung"}</button>`;
+}
+function certificateDate(date){
+  const d=new Date(date+"T12:00:00");
+  return {fa:d.toLocaleDateString("fa-IR",{day:"numeric",month:"long",year:"numeric"}),de:d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"})};
+}
+function renderCertificates(){
+  clearInterval(examTimer);clearInterval(writingTimer);
+  currentMode="certificate";renderNav();
+  const full=fullMockCertificate();
+  if(full)saveState();
+  const certs=(Array.isArray(state.certificates)?state.certificates:[]).map(ensureCertificateIdentity); if(certs.length)saveState();
+  $("#view").innerHTML=`
+  <section class="hero glass center">
+    <div class="badge">🏅 Teilnahmebescheinigung · گواهی مشارکت در آموزش</div>
+    <h2>${lang==="fa"?"گواهی‌های مشارکت تو":"Deine Teilnahmebescheinigungen"}</h2>
+    <p>${lang==="fa"?"بعد از قبولی امتحان نهایی هر ماژول یا امتحان آزمایشی کامل، گواهی شیک مشکی‌طلایی با نام، بخش، نمره، تاریخ و شماره گواهی صادر می‌شود.":"Nach bestandener Modul-Abschlussprüfung oder kompletter Probeprüfung wird eine elegante schwarz-goldene Bescheinigung mit Name, Bereich, Punkten, Datum und Zertifikats-ID erstellt."}</p>
+    <p class="small">${lang==="fa"?"این گواهی داخلی آموزش است، نه گواهی رسمی IHK.":"Interne Trainingsbescheinigung, kein offizielles IHK-Zertifikat."}</p>
+  </section>
+  ${certs.length?`<div class="grid" style="margin-top:16px">${certs.map(c=>{const d=certificateDate(c.date);return `<article class="card mode-card cert-list-card">
+    <div class="mode-icon">🏅</div><span class="badge">${esc(c.id)}</span><div class="small" dir="ltr">Verifizierungscode / کد تأیید: <b>${esc(c.verifyCode)}</b></div>
+    <h3>${esc(c.sectionFa)}</h3><p class="de" dir="ltr">${esc(c.sectionDe)}</p>
+    <div class="small"><b>${c.score}/100</b> · ${lang==="fa"?"نمره":"Note"} ${c.grade} (${esc(lang==="fa"?c.gradeFa:c.gradeDe)})<br>${esc(lang==="fa"?d.fa:d.de)}</div>
+    <button class="gold-btn big-btn" onclick="renderCertificate('${c.id}')">♛ ${lang==="fa"?"دیدن گواهی":"Bescheinigung ansehen"}</button>
+  </article>`;}).join("")}</div>`
+  :`<section class="panel glass center" style="margin-top:16px"><div class="mode-icon">🔒🏅</div>
+    <h3>${lang==="fa"?"هنوز گواهی صادر نشده است":"Noch keine Bescheinigung erstellt"}</h3>
+    <p>${lang==="fa"?"یک ماژول را کامل کن و در امتحان نهایی حداقل ۷۰٪ بگیر؛ یا هر پنج بخش امتحان آزمایشی را با قانون قبولی IHK رد کن.":"Ein Modul abschließen und in der Abschlussprüfung mindestens 70% erreichen; oder alle fünf Bereiche der Probeprüfung nach IHK-Bestehensregeln bestehen."}</p>
+    <div class="actions center-actions"><button class="gold-btn big-btn" onclick="go('sections')">🎓 ${t("sections")}</button><button class="ghost-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button></div>
+  </section>`}`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderCertificate(id){
+  const cert=(state.certificates||[]).find(x=>x.id===id||x.oldId===id); if(cert){ensureCertificateIdentity(cert);saveState();}
+  if(!cert){renderCertificates();return;}
+  clearInterval(examTimer);clearInterval(writingTimer);
+  currentMode="certificate";renderNav();
+  const d=certificateDate(cert.date);
+  const verifyUrl=cert.verifyUrl||certificateVerificationUrl(cert); const qr=`https://api.qrserver.com/v1/create-qr-code/?size=190x190&margin=8&color=111111&bgcolor=ffffff&data=${encodeURIComponent(verifyUrl)}`;
+  $("#view").innerHTML=`
+  <section class="certificate-wrap">
+    <article class="certificate" id="certificateCard" aria-label="Teilnahmebescheinigung / گواهی مشارکت در آموزش">
+      <div class="certificate-frame">
+        ${certificateLogoHtml()}
+        <h2 dir="ltr">Teilnahmebescheinigung</h2>
+        <div class="certificate-title-fa">گواهی مشارکت در آموزش</div>
+        <div class="certificate-line"></div>
+        <p dir="ltr">Hiermit wird bestätigt, dass</p>
+        <p>بدین‌وسیله تأیید می‌شود که</p>
+        <div class="certificate-name" dir="ltr">Iman Rashidi</div>
+        <p dir="ltr">am internen Training</p>
+        <p>در آموزش داخلی</p>
+        <div class="certificate-course" dir="ltr">Iman Rashidi IHK Fachkraft Trainer</div>
+        <p dir="ltr">erfolgreich teilgenommen und die Prüfung im Bereich</p>
+        <p>با موفقیت شرکت کرده و آزمون بخش زیر را گذرانده است:</p>
+        <div class="certificate-section"><span>${esc(cert.sectionFa)}</span><span dir="ltr">${esc(cert.sectionDe)}</span></div>
+        <div class="certificate-score">
+          <div><strong>${cert.score}/100</strong><span>Punkte · نمره از ۱۰۰</span></div>
+          <div><strong>Note ${cert.grade}</strong><span>${esc(cert.gradeDe)} · ${esc(cert.gradeFa)}</span></div>
+          <div><strong>${esc(d.de)}</strong><span>${esc(d.fa)}</span></div>
+        </div>
+        <div class="certificate-footer">
+          <div class="certificate-seal" aria-hidden="true"><svg viewBox="0 0 120 132"><path d="M60 5 L108 20 V62 C108 94 88 114 60 127 C32 114 12 94 12 62 V20 Z" fill="rgba(212,175,55,.14)" stroke="#d4af37" stroke-width="5"/><path d="M34 58 L27 34 L46 48 L60 27 L74 48 L93 34 L86 58 Z" fill="#d4af37"/><text x="60" y="98" text-anchor="middle" font-family="Georgia,serif" font-size="28" font-weight="800" fill="#ffe9a8">IR</text></svg></div>
+          <div class="certificate-meta" dir="ltr">
+            <div>Zertifikatsnummer / شماره گواهی<br><b class="certificate-number">${esc(cert.id)}</b></div><div>Verifizierungscode / کد تأیید<br><b>${esc(cert.verifyCode)}</b></div><a href="${esc(verifyUrl)}" target="_blank" rel="noopener">${esc(verifyUrl)}</a>
+          </div>
+          <div class="certificate-qr"><img src="${qr}" alt="QR-Code zur Verifizierung / QR تأیید گواهی" width="118" height="118"><span>Verifizieren · تأیید گواهی</span></div>
+        </div>
+        <p class="certificate-note" dir="ltr">Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat.</p>
+        <p class="certificate-note">گواهی داخلی آموزش — این سند گواهی رسمی IHK نیست.</p>
+      </div>
+    </article>
+    <div class="actions center-actions certificate-actions">
+      <button class="gold-btn big-btn" onclick="printCertificate()">🖨️ ${lang==="fa"?"چاپ / دانلود PDF":"Drucken / PDF herunterladen"}</button>
+      <button class="gold-btn big-btn" onclick="shareCertificate('${cert.id}')">📤 ${lang==="fa"?"اشتراک‌گذاری":"Teilen"}</button>
+      <button class="ghost-btn big-btn" onclick="go('certificate')">🏅 ${lang==="fa"?"همه گواهی‌ها":"Alle Bescheinigungen"}</button>
+    </div>
+    <p class="small center">${lang==="fa"?"برای PDF: دکمه چاپ را بزن و در پنجره چاپ «ذخیره به‌صورت PDF» را انتخاب کن.":"Für PDF: Drucken tippen und im Druckdialog „Als PDF speichern“ wählen."}</p>
+  </section>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderCertificateVerification(params){
+  const id=params.get("cert")||"",code=(params.get("code")||"").toUpperCase();
+  const stored=(state.certificates||[]).find(x=>x.id===id||x.oldId===id);
+  let cert=stored?ensureCertificateIdentity(stored):null;
+  if(!cert){
+    const sectionId=params.get("section")||"full",score=Number(params.get("score"))||0,date=params.get("date")||todayKey();
+    const area=EXAM_AREAS.find(a=>a.id===sectionId);
+    cert={id,type:sectionId==="full"?"full":"module",sectionId,sectionFa:area?area.fa:"امتحان آزمایشی کامل هر پنج بخش",sectionDe:area?area.de:"Komplette Probeprüfung aller fünf Prüfungsbereiche",score,grade:ihkGrade(score).grade,gradeFa:ihkGrade(score).fa,gradeDe:ihkGrade(score).de,date,name:params.get("name")||"Iman Rashidi",course:"Iman Rashidi IHK Fachkraft Trainer"};
+    cert.verifyCode=certificateVerificationCode(cert);cert.verifyUrl=certificateVerificationUrl(cert);
+  }
+  const valid=/^IR-IHK-\d{4}-[A-Z0-9]{6}$/.test(id)&&code===cert.verifyCode&&cert.name==="Iman Rashidi";
+  clearInterval(examTimer);clearInterval(writingTimer);currentMode="certificate";renderNav();
+  const d=certificateDate(cert.date);
+  $("#view").innerHTML=`<section class="panel glass center certificate-verify">
+    ${certificateLogoHtml()}
+    <div class="badge">${valid?"✅ Verifiziert · تأیید شد":"❌ Nicht verifiziert · تأیید نشد"}</div>
+    <h2>${valid?(lang==="fa"?"گواهی معتبر است":"Bescheinigung ist gültig"):(lang==="fa"?"شماره یا کد تأیید درست نیست":"Nummer oder Verifizierungscode ist falsch")}</h2>
+    ${valid?`<p><b dir="ltr">${esc(cert.name)}</b><br>${esc(cert.sectionFa)}<br><span dir="ltr">${esc(cert.sectionDe)}</span></p>
+    <div class="stats"><div class="stat glass"><strong>${cert.score}/100</strong><span>Note ${cert.grade} · ${esc(cert.gradeDe)} / ${esc(cert.gradeFa)}</span></div>
+    <div class="stat glass"><strong dir="ltr">${esc(cert.id)}</strong><span>Zertifikatsnummer · شماره گواهی</span></div>
+    <div class="stat glass"><strong dir="ltr">${esc(cert.verifyCode)}</strong><span>Verifizierungscode · کد تأیید</span></div></div>
+    <p>${esc(d.fa)} · <span dir="ltr">${esc(d.de)}</span></p>`:`<p dir="ltr">${esc(id)} · ${esc(code)}</p>`}
+    <p class="small">${lang==="fa"?"گواهی داخلی آموزش؛ گواهی رسمی IHK نیست.":"Interne Trainingsbescheinigung; kein offizielles IHK-Zertifikat."}</p>
+    <div class="actions center-actions"><button class="gold-btn big-btn" onclick="go('certificate')">🏅 ${t("certificate")}</button><button class="ghost-btn big-btn" onclick="go('dashboard')">♛ ${t("dashboard")}</button></div>
+  </section>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function printCertificate(){
+  document.body.classList.add("printing-certificate");
+  const done=()=>{document.body.classList.remove("printing-certificate");window.removeEventListener("afterprint",done);};
+  window.addEventListener("afterprint",done);
+  window.print();
+  setTimeout(done,1200);
+}
+async function shareCertificate(id){
+  const cert=(state.certificates||[]).find(x=>x.id===id);if(!cert)return;ensureCertificateIdentity(cert);saveState();
+  const text=`🏅 Teilnahmebescheinigung / گواهی مشارکت در آموزش\nIman Rashidi\n${cert.sectionDe} / ${cert.sectionFa}\n${cert.score}/100 · Note ${cert.grade}\nZertifikatsnummer: ${cert.id}\nVerifizierungscode: ${cert.verifyCode}\n${cert.verifyUrl}`;
+  try{
+    if(navigator.share){await navigator.share({title:"Teilnahmebescheinigung — Iman Rashidi",text,url:cert.verifyUrl});return;}
+    throw new Error("share unavailable");
+  }catch(e){
+    try{await navigator.clipboard.writeText(text);alert(lang==="fa"?"متن گواهی و لینک اپ کپی شد.":"Bescheinigungstext und App-Link wurden kopiert.");}
+    catch(_){alert(text);}
+  }
+}
+
 
 function renderDashboard(){
   const acc=state.answered?Math.round(state.correct/state.answered*100):0;
@@ -2039,6 +2243,7 @@ function submitWrittenExam(timeout=false){
   s.results.forEach(r=>{const id=r.task.area||"situation";(areaPoints[id]=areaPoints[id]||[]).push(r.score);});
   Object.keys(areaPoints).forEach(id=>{areaPoints[id]=Math.round(areaPoints[id].reduce((a,x)=>a+x,0)/areaPoints[id].length);saveIhkMock(id,areaPoints[id]);});
   s.areaPoints=areaPoints;
+  s.certificate=fullMockCertificate()||(s.section&&avg>=50?issueCertificate({type:"mock",sectionId:s.section.id,sectionFa:s.section.fa,sectionDe:s.section.de,score:avg}):null);
   saveState();
   $("#view").innerHTML=`
   <section class="hero glass center">
@@ -2047,7 +2252,7 @@ function submitWrittenExam(timeout=false){
     <p><b>📐 ${ihkGradeLabel(avg)}</b>${s.section?` · Teil ${s.section.teil} · ${s.section.minutes} Min. · ${lang==="fa"?"وزن":"Gewichtung"} ${s.section.weight}% · ${lang==="fa"?"سهم در نتیجه کلی":"Anteil am Gesamtergebnis"}: ${(avg*s.section.weight/100).toFixed(1)}`:""}</p>
     ${Object.keys(s.areaPoints||{}).length?`<div class="table-wrap"><table class="stats-table"><thead><tr><th>${lang==="fa"?"حوزه امتحان":"Prüfungsbereich"}</th><th>${lang==="fa"?"نمره از ۱۰۰":"Punkte / 100"}</th><th>${lang==="fa"?"وزن":"Gewicht"}</th><th>${lang==="fa"?"سهم وزن‌دار":"Gewichteter Anteil"}</th><th>${lang==="fa"?"نمره آلمانی":"Note"}</th></tr></thead><tbody>${Object.keys(s.areaPoints).map(id=>{const a=EXAM_AREAS.find(x=>x.id===id)||{fa:id,de:id,weight:0,teil:""};const pts=s.areaPoints[id];return `<tr><td>${esc(lang==="fa"?a.fa:a.de)} <span class="small">(Teil ${a.teil})</span></td><td><b>${pts}</b></td><td>${a.weight}%</td><td>${(pts*a.weight/100).toFixed(1)}</td><td>${ihkGrade(pts).grade} · ${esc(lang==="fa"?ihkGrade(pts).fa:ihkGrade(pts).de)}</td></tr>`;}).join("")}</tbody></table></div>
     <p class="small">${lang==="fa"?"نتیجه کلی کامل وقتی حساب می‌شود که هر پنج حوزه امتحان آزمایشی داشته باشند؛ در صفحه استاندارد IHK نتیجه وزن‌دار و قانون قبولی را ببین.":"Das vollständige Gesamtergebnis entsteht, wenn alle fünf Bereiche eine Probeprüfung haben; gewichtetes Ergebnis und Bestehensregeln stehen auf der IHK-Standard-Seite."}</p>
-    <div class="actions center-actions"><button class="gold-btn big-btn" onclick="go('ihk')">📐 ${t("ihk")}</button></div>`:""}
+    <div class="actions center-actions"><button class="gold-btn big-btn" onclick="go('ihk')">📐 ${t("ihk")}</button>${certificateButton(s.certificate)}</div>`:""}
     <p>${avg>=80?"👑 "+(lang==="fa"?"عالی! این سطح، سطح قبولی قدرتمند در امتحان کتبی است.":"Stark! Das ist ein sicheres Bestehensniveau in der schriftlichen Prüfung."):avg>=60?"🛡️ "+(lang==="fa"?"امتحان کتبی را رد کردی؛ حالا نکته‌های جاافتاده را تکرار کن تا طلایی شوی.":"Schriftliche Prüfung bestanden; wiederhole jetzt die fehlenden Punkte."):lang==="fa"?"🌱 هنوز قبول نیست، ولی نقشه راه روشن است: جواب‌های نمونه و لغت‌ها را یاد بگیر و دوباره امتحان بده.":"🌱 Noch nicht bestanden, aber der Weg ist klar: Musterantworten und Wörter lernen und erneut versuchen."}</p>
     <div class="progress"><i style="width:${avg}%;display:block;height:100%;background:linear-gradient(90deg,#b8860b,#ffd700);border-radius:99px"></i></div>
   </section>
@@ -2233,7 +2438,8 @@ function applyLang(){
 $("#langToggle").onclick=()=>{lang=lang==="fa"?"de":"fa";applyLang();go(currentMode);};
 $("#resetBtn").onclick=()=>{if(confirm(t("reset"))){state=defaultState();state.lang=lang;saveState();go("dashboard");}};
 applyLang();
-go("dashboard");
+const certParams=new URLSearchParams(location.search);
+if(certParams.get("cert"))renderCertificateVerification(certParams);else go("dashboard");
 
 /* ---------- Flashcard memory pictures: inline SVG scene + big icon story ---------- */
 const CARD_SCENES={
