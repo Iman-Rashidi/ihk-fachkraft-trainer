@@ -7,14 +7,14 @@ const sample = (arr,n,excludeId) => shuffle(arr.filter(x=>x.id!==excludeId)).sli
 const todayKey = () => new Date().toISOString().slice(0,10);
 
 const I18N = {
-  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",
+  fa:{dashboard:"داشبورد",story:"داستان",trs:"TRS Detective",bgb:"BGB یا StGB",recht:"دلیل موجه",owi:"تخلف اداری",cards:"کارت یادگیری",sentence:"جمله‌سازی آلمانی",writing:"تایپ آلمانی",konzept:"طرح امنیتی",kunde:"گفت‌وگو با مشتری",exam:"امتحان زمان‌دار",mistakes:"دفتر اشتباه‌ها",stats:"پیشرفت و نقطه‌ضعف",grammar:"گرامر و جمله‌سازی",vocab:"واژگان امتحان",spelling:"املای کلمات مهم",muster:"نمونه سؤالات",definitions:"تعریف‌ها",daily:"۱۰ سؤال امروز",sections:"۵ بخش امتحان",schedule:"برنامه زمان‌بندی",
   start:"شروع",next:"بعدی",back:"بازگشت",correct:"درست است",wrong:"اشتباه شد",answer:"پاسخ",explain:"توضیح",keywords:"کلمات کلیدی آلمانی",score:"امتیاز",progress:"پیشرفت",reset:"پیشرفت پاک شود؟",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"یادگیری داستانی و قدرتمند برای آزمون Fachkraft für Schutz und Sicherheit؛ جرم را پیدا کن، قانون را تشخیص بده، جمله آلمانی امتحان را بساز و هر روز قوی‌تر شو.",
   level:"سطح",xp:"XP",streak:"روز پیاپی",accuracy:"دقت",answered:"پاسخ داده‌شده",mastered:"کارت مسلط",mistakeCount:"اشتباه ثبت‌شده",
   choose:"گزینه درست را انتخاب کن",finished:"تمام شد",again:"دوباره تمرین کن",show:"نمایش پاسخ",known:"بلدم",hard:"سخت بود",unknown:"بلد نیستم",
   copy:"کپی متن آلمانی",check:"بررسی کن",build:"ساختن متن",time:"زمان",question:"سؤال",of:"از"},
-  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",
+  de:{dashboard:"Dashboard",story:"Story Mode",trs:"TRS Detective",bgb:"BGB oder StGB",recht:"Rechtfertigungsgründe",owi:"Ordnungswidrigkeiten",cards:"Lernkarten",sentence:"Satzbau",writing:"Deutsch schreiben",konzept:"Sicherheitskonzept",kunde:"Kundengespräch",exam:"Prüfungssimulator",mistakes:"Fehlerheft",stats:"Fortschritt & Schwächen",grammar:"Grammatik & Satzbau",vocab:"Prüfungswortschatz",spelling:"Rechtschreibung",muster:"Musterfragen",definitions:"Definitionen",daily:"Tägliche 10",sections:"5 Prüfungsbereiche",schedule:"Zeitplan",
   start:"Start",next:"Weiter",back:"Zurück",correct:"Richtig",wrong:"Nicht richtig",answer:"Antwort",explain:"Erklärung",keywords:"Deutsche Schlüsselwörter",score:"Punkte",progress:"Fortschritt",reset:"Fortschritt löschen?",
   heroTitle:"Iman Rashidi IHK Fachkraft Trainer",heroSub:"Schutz & Sicherheit Academy — Deutsch / فارسی",
   heroText:"Starkes, storybasiertes Training für die IHK-Prüfung Fachkraft für Schutz und Sicherheit: Straftaten erkennen, Rechtsgrundlagen anwenden und prüfungssichere deutsche Sätze formulieren.",
@@ -24,8 +24,8 @@ const I18N = {
 };
 
 const MODES = [
-  ["dashboard","♛"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
-  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["definitions","📖"],["muster","📝"],["mistakes","📓"]
+  ["dashboard","♛"],["sections","🏛️"],["schedule","🗓️"],["daily","🔥"],["story","🎬"],["trs","🕵️"],["bgb","⚖️"],["recht","🛡️"],["owi","🏛️"],
+  ["cards","🃏"],["sentence","🧩"],["writing","✍️"],["konzept","🏰"],["kunde","🤝"],["exam","⏱️"],["stats","📊"],["grammar","📚"],["vocab","🗣️"],["spelling","✏️"],["definitions","📖"],["muster","📝"],["mistakes","📓"]
 ];
 
 let state = loadState();
@@ -38,15 +38,15 @@ let writingSession = null;
 let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},musterQuestions:[]};}
+function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{}};}
 function loadState(){
   try{const loaded=JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}");const merged={...defaultState(),...loaded};
     merged.categories=loaded.categories||{};merged.history=Array.isArray(loaded.history)?loaded.history:[];
     merged.planChecks=loaded.planChecks||{};merged.reminder={...defaultState().reminder,...(loaded.reminder||{})};
-    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];return merged;}
+    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};return merged;}
   catch(e){return defaultState();}
 }
-function saveState(){state.lang=lang;localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
+function saveState(){state.lang=lang;if(typeof recordProgressSnapshot==="function")recordProgressSnapshot();localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
 function t(k){return I18N[lang][k]||k;}
 function level(){return Math.floor(state.xp/250)+1;}
 function levelProgress(){return (state.xp%250)/250*100;}
@@ -144,18 +144,18 @@ function renderNav(){
 function go(mode){
   currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer);
   renderNav();
-  const views={dashboard:renderDashboard,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
+  const views={dashboard:renderDashboard,sections:renderSections,schedule:renderSchedule,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),cards:renderCards,sentence:renderSentence,konzept:renderKonzept,
-    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,definitions:renderDefinitionsHome,muster:renderMusterHome,mistakes:renderMistakes};
+    kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,spelling:renderSpellingHome,definitions:renderDefinitionsHome,muster:renderMusterHome,mistakes:renderMistakes};
   (views[mode]||renderDashboard)();
   $("#view").focus({preventScroll:true}); window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function dashboardCards(){
   const desc={
-    fa:{daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح.",definitions:"همه تعریف‌ها: ۵۶ جرم StGB، ۱۳ ماده BGB، دلیل‌های موجه، تخلف‌های اداری و مفاهیم عمومی، با داستان و جمله امتحانی."},
-    de:{daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur.",definitions:"Alle Definitionen: 56 Straftaten StGB, 13 BGB-Regeln, Rechtfertigungsgründe, Ordnungswidrigkeiten und allgemeine Begriffe, mit Geschichte und Prüfungssatz."}
+    fa:{sections:"پنج بخش امتحان جدا جدا، مرحله‌به‌مرحله: آموزش، شکل، کارت، تمرین و مینی‌امتحان؛ قبولی مرحله بعد را باز می‌کند.",schedule:"برنامه تاریخ‌دار تا ثبت‌نام و امتحان، جدول هفتگی هر بخش در روز جدا، موعدها و امتحان‌های آزمایشی.",daily:"۱۰ سؤال ترکیبی امروز؛ آتش روزانه‌ات را روشن نگه دار.",story:"داستان نگهبانی را بخوان و جرم یا اقدام درست را پیدا کن.",trs:"با Tatbestand، Rechtswidrigkeit و Schuld مثل کارآگاه تحلیل کن.",bgb:"تشخیص بده موضوع مدنی BGB است یا جرم StGB.",recht:"Notwehr، Notstand، Hausrecht و بقیه دلیل‌های موجه.",owi:"تخلف اداری، جریمه و وظیفه نگهبان.",cards:"کارت هوشمند؛ اشتباه‌ها زودتر برمی‌گردند.",sentence:"جمله آلمانی امتحان را تکه‌تکه بساز.",writing:"سؤال فارسی و آلمانی؛ جواب را آلمانی بنویس و تصحیح بگیر.",konzept:"طرح امنیتی کامل با فرمول شش‌مرحله‌ای.",kunde:"جواب حرفه‌ای به اعتراض مشتری.",exam:"دو بخش: ۲۰ سؤال تستی در ۱۵ دقیقه + امتحان کتبی زمان‌دار / Schriftliche Prüfung با ۴ سؤال داستانی و نوشتن آلمانی در ۶۰ دقیقه.",mistakes:"اشتباه‌هایت را دوباره تمرین کن.",stats:"یادآوری روزانه، برنامه ثبت‌شده، نمودار موفقیت و پیدا کردن نقطه‌ضعف‌ها.",grammar:"گرامر آسان برای فارسی‌زبان و نردبان جمله‌سازی از کلمات ساده تا جمله امتحانی.",vocab:"کلمات و جمله‌های مهم امتحان با معنی فارسی، جست‌وجو، فلش‌کارت و آزمون.",spelling:"معنی فارسی را ببین، کلمه آلمانی را دقیق بنویس؛ اشتباه حرف‌به‌حرف نشان داده می‌شود و تا درست ننویسی تکرار می‌کنی.",muster:"جای نمونه سؤال‌هایی که فردا می‌فرستی؛ سؤال فارسی و آلمانی، جواب تایپی و تصحیح.",definitions:"همه تعریف‌ها: ۵۶ جرم StGB، ۱۳ ماده BGB، دلیل‌های موجه، تخلف‌های اداری و مفاهیم عمومی، با داستان و جمله امتحانی."},
+    de:{sections:"Fünf Prüfungsbereiche getrennt, Schritt für Schritt: Erklärung, Bild, Karte, Übung und Mini-Prüfung; Bestehen schaltet den nächsten Schritt frei.",schedule:"Datierter Plan bis Anmeldung und Prüfung, Wochenplan mit getrennten Tagen pro Bereich, Meilensteine und Probeprüfungen.",daily:"10 gemischte Fragen für heute.",story:"Lies die Geschichte und erkenne Straftat oder Maßnahme.",trs:"Analysiere wie ein Detektiv mit Tatbestand, Rechtswidrigkeit und Schuld.",bgb:"Erkenne BGB oder StGB.",recht:"Notwehr, Notstand, Hausrecht und weitere Gründe.",owi:"Bußgeld, Behörde und Aufgabe der Sicherheitskraft.",cards:"Intelligente Karten: Fehler kommen früher zurück.",sentence:"Baue prüfungssichere deutsche Sätze.",writing:"Frage Persisch und Deutsch; antworte schriftlich auf Deutsch und erhalte Korrektur.",konzept:"Sicherheitskonzept in sechs Schritten.",kunde:"Professionell auf Kundeneinwände antworten.",exam:"Zwei Teile: 20 Fragen in 15 Minuten + Schriftliche Prüfung / امتحان کتبی زمان‌دار: 4 Story-Fragen, Antworten auf Deutsch, 60 Minuten.",mistakes:"Wiederhole deine Fehler.",stats:"Tägliche Erinnerung, Lernplan, Erfolgskurve und Schwächen finden.",grammar:"Einfache Grammatik und Satzbau-Leiter von einfachen Wörtern zum Prüfungssatz.",vocab:"Wichtige Prüfungswörter und Sätze mit persischer Bedeutung, Suche, Karten und Quiz.",spelling:"Persische Bedeutung sehen, deutsches Wort exakt schreiben; Fehler werden Buchstabe für Buchstabe gezeigt und bis zur richtigen Schreibweise wiederholt.",muster:"Platz für deine Musterfragen von morgen: Frage Persisch und Deutsch, schriftliche Antwort und Korrektur.",definitions:"Alle Definitionen: 56 Straftaten StGB, 13 BGB-Regeln, Rechtfertigungsgründe, Ordnungswidrigkeiten und allgemeine Begriffe, mit Geschichte und Prüfungssatz."}
   }[lang];
   return MODES.filter(([id])=>id!=="dashboard").map(([id,icon])=>`
     <article class="card mode-card">
@@ -244,6 +244,548 @@ function startSectionExam(areaId){
   writingTimer=setInterval(()=>{if(!writingSession)return;writingSession.left--;const el=$("#writingTimer");if(el)el.textContent=formatTime(Math.max(0,writingSession.left));if(writingSession.left<=0){clearInterval(writingTimer);submitWrittenExam(true);}},1000);
 }
 
+
+/* ---------- Five exam-section paths: teach -> visual -> card -> practice -> mini-exam (locked) ---------- */
+const SECTION_PATHS=[
+ {id:"situation",icon:"🎬",vocab:"action",repair:"situation",visual:["🚨🧍↔️🛡️","خطر + فاصله + آرام‌سازی + کمک","Gefahr + Abstand + Deeskalation + Hilfe"],
+  formula:"Gefahr erkennen → Personen schützen → Abstand → deeskalieren → Hilfe → dokumentieren",
+  basicsFa:"در این بخش داستان می‌خوانی و باید اقدام درست نگهبان را بنویسی: اول خطر و افراد، بعد فاصله و آرام‌سازی، بعد خبرکردن کمک و در آخر ثبت. قهرمان‌بازی ممنوع؛ حفاظت از خودت اول است.",
+  basicsDe:"Hier lesen Sie eine Situation und beschreiben die richtige Maßnahme: zuerst Gefahr und Personen, dann Abstand und Deeskalation, Hilfe alarmieren und dokumentieren. Eigenschutz geht vor.",
+  tipsFa:["فرمول خطر را اول جواب بنویس؛ نمره ساختار می‌گیری.","افراد را قبل از مال نجات بده؛ مال بعد از جان است.","بازرسی کیف فقط با رضایت یا پلیس؛ زور نزن.","آتش: ۱۱۲، تخلیه، آسانسور ممنوع. کمک اولیه: 5W."],
+  tipsDe:["Zuerst die Gefahren-Formel schreiben.","Personen vor Eigentum schützen.","Durchsuchung nur mit Einwilligung oder Polizei.","Feuer: 112, evakuieren, kein Aufzug. Erste Hilfe: 5W."]},
+ {id:"recht",icon:"⚖️",vocab:"law",repair:"recht",visual:["⚖️📖🛡️","قانون + کتاب + سپر دلیل موجه","Recht + Buch + Rechtfertigung"],
+  formula:"Sachverhalt → Straftat → TRS: Tatbestand → Rechtswidrigkeit → Schuld → Maßnahme",
+  basicsFa:"قانون یعنی جرم را با اسم و پاراگراف بشناسی، TRS را بررسی کنی و اقدام مجاز نگهبان را بگویی. نگهبان پلیس نیست: Hausrecht، رضایت، بازداشت موقت §127 و دفاع مشروع §32 ابزارهای اوست.",
+  basicsDe:"Recht heißt: Straftat mit Name und Paragraph erkennen, TRS prüfen und die erlaubte Maßnahme nennen. Sicherheitskräfte sind keine Polizei: Hausrecht, Einwilligung, §127 StPO und Notwehr §32 StGB.",
+  tipsFa:["دام سن: زیر ۱۴ سال §19، بدون مسئولیت کیفری.","حمله تمام شده = Notwehr نیست.","فقط شک = بازداشت موقت نیست؛ جرم تازه + فرار یا هویت نامعلوم.","BGB پول و مال است؛ StGB جرم و مجازات."],
+  tipsDe:["Unter 14 Jahren: §19 StGB, schuldunfähig.","Angriff vorbei = keine Notwehr.","Verdacht allein reicht nicht für §127 StPO.","BGB: Geld und Eigentum. StGB: Straftat und Strafe."]},
+ {id:"konzept",icon:"🏰",vocab:"concept",repair:"konzept",visual:["🏰📐🛡️💶","قلعه + نقشه + سپر + هزینه","Objekt + Plan + Schutz + Kosten"],
+  formula:"Ausgangslage → Schutzziele → Gefährdungen → Maßnahmen (TOP) → Ablauf → Kontrolle → Kosten/Angebot",
+  basicsFa:"مهم‌ترین بخش امتحان، ۳۰٪. برای یک محل طرح می‌نویسی: وضعیت، هدف حفاظت، خطرها با ماتریس ریسک، اقدام‌های فنی/سازمانی/پرسنلی، روند اجرا، کنترل و هزینه. محاسبه‌ها نمره قطعی دارند.",
+  basicsDe:"Wichtigster Bereich, 30%. Sie erstellen ein Konzept: Ausgangslage, Schutzziele, Gefährdungen mit Risikomatrix, technische/organisatorische/personelle Maßnahmen, Ablauf, Kontrolle und Kosten.",
+  tipsFa:["ریسک = احتمال × خسارت؛ ۴×۵=۲۰، بعد از اقدام ۲×۵=۱۰.","پست ۲۴/۷: ۱۶۸ ساعت در هفته ÷ ۴۰ = ۴٫۲، در عمل حداقل ۵ نفر.","TOP: اول فنی، بعد سازمانی، بعد پرسنلی.","هزینه: ۱۶۸×۲۵=۴۲۰۰ یورو خالص، با مالیات ۴۹۹۸ یورو."],
+  tipsDe:["Risiko = Wahrscheinlichkeit × Schaden; 4×5=20, danach 2×5=10.","24/7-Posten: 168 Stunden ÷ 40 = 4,2, praktisch mindestens 5 Personen.","TOP: technisch, organisatorisch, personell.","Kosten: 168×25=4.200 € netto, mit MwSt. 4.998 €."]},
+ {id:"wiso",icon:"💶",vocab:"wiso",repair:"wiso",visual:["💶📄🏥","پول + قرارداد + بیمه","Geld + Vertrag + Versicherung"],
+  formula:"Arbeitsvertrag → Rechte/Pflichten → Lohn brutto/netto → Sozialversicherung → Kündigung/Betriebsrat",
+  basicsFa:"اقتصاد و اجتماعی یعنی قرارداد کار، حقوق ناخالص و خالص، بیمه‌های اجتماعی، اخراج کتبی و شورای کارکنان. سؤال‌ها کوتاه‌اند؛ تعریف ساده و مثال بزن.",
+  basicsDe:"WiSo heißt Arbeitsvertrag, Brutto und Netto, Sozialversicherung, schriftliche Kündigung und Betriebsrat. Kurze Fragen: einfache Definition plus Beispiel.",
+  tipsFa:["Brutto قبل از کسورات، Netto پول داخل حساب.","بیمه حوادث کار با Berufsgenossenschaft است.","اخراج باید کتبی باشد و مهلت رعایت شود.","Betriebsrat نماینده کارکنان در شرکت است."],
+  tipsDe:["Brutto vor Abzügen, Netto auf dem Konto.","Unfallversicherung: Berufsgenossenschaft.","Kündigung schriftlich und mit Frist.","Betriebsrat vertritt die Arbeitnehmer."]},
+ {id:"kunde",icon:"🤝",vocab:"customer",repair:"kunde",visual:["🤝💬🛡️","دست‌دادن + گفت‌وگو + امنیت","Begrüßung + Gespräch + Sicherheit"],
+  formula:"Begrüßung → Bedarf → Konzept → Nutzen → Einwand → Abschluss/Angebot",
+  basicsFa:"بخش شفاهی، حداکثر ۳۰ دقیقه. مشتری اعتراض می‌کند؛ تو آرام گوش می‌دهی، نیازش را می‌فهمی، طرح و فایده را ساده می‌گویی و با پیشنهاد کتبی تمام می‌کنی. اینجا کتبی تمرین می‌کنی تا شفاهی آماده شوی.",
+  basicsDe:"Mündlicher Bereich, maximal 30 Minuten. Der Kunde hat Einwände; Sie hören ruhig zu, verstehen den Bedarf, erklären Konzept und Nutzen einfach und schließen mit einem schriftlichen Angebot ab.",
+  tipsFa:["اول نیاز مشتری، بعد قیمت؛ فایده را با پول و خسارت بگو.","دوربین ثبت می‌کند، نگهبان همان لحظه واکنش نشان می‌دهد.","قیمت بالا؟ مرحله‌ای: اول پرخطرترین نقطه.","پایان همیشه با قدم بعدی: پیشنهاد کتبی و قرار."],
+  tipsDe:["Erst Bedarf, dann Preis; Nutzen in Geld und Schaden erklären.","Kamera dokumentiert, Personal reagiert sofort.","Preis zu hoch? Schritt für Schritt, größtes Risiko zuerst.","Abschluss mit nächstem Schritt: Angebot und Termin."]}
+];
+const SECTION_STEPS=[
+ {id:"basics",icon:"🌱",fa:"پایه‌ها و آموزش",de:"Grundlagen und Erklärung",descFa:"اول مفهوم را ساده و داستانی یاد بگیر.",descDe:"Zuerst das Thema einfach und als Geschichte lernen."},
+ {id:"tips",icon:"💡",fa:"نکته‌های مهم و دام‌ها",de:"Wichtige Tipps und Fallen",descFa:"نکته‌هایی که در امتحان نمره می‌دهند و دام‌هایی که نمره می‌گیرند.",descDe:"Tipps für Punkte und Fallen, die Punkte kosten."},
+ {id:"story",icon:"🎬",fa:"یادگیری داستانی",de:"Story-Lernen",descFa:"داستان واقعی نگهبانی؛ تصمیم درست را پیدا کن.",descDe:"Echte Wachgeschichte; die richtige Entscheidung finden."},
+ {id:"cards",icon:"🃏",fa:"فلش‌کارت تصویری",de:"Bild-Lernkarten",descFa:"کارت با شکل و تصویر ذهنی؛ اشتباه زودتر برمی‌گردد.",descDe:"Karten mit Bild und Merkhilfe; Fehler kommen früher zurück."},
+ {id:"vocab",icon:"🗣️",fa:"واژگان و املا",de:"Wortschatz und Rechtschreibung",descFa:"کلمات مهم همین بخش و املای دقیق آن‌ها.",descDe:"Wichtige Wörter dieses Bereichs und ihre genaue Schreibweise."},
+ {id:"writing",icon:"✍️",fa:"نوشتن آلمانی",de:"Deutsch schreiben",descFa:"سؤال فارسی و آلمانی؛ جواب را آلمانی تایپ کن و تصحیح بگیر.",descDe:"Frage Persisch und Deutsch; Antwort auf Deutsch schreiben und Korrektur erhalten."},
+ {id:"timed",icon:"⏱️",fa:"امتحان زمان‌دار بخش",de:"Bereichsprüfung mit Zeitlimit",descFa:"با زمان واقعی همین بخش امتحان بده.",descDe:"Prüfung mit der echten Zeit dieses Bereichs."},
+ {id:"repair",icon:"🎯",fa:"رفع نقطه‌ضعف",de:"Schwächen beheben",descFa:"ضعف همین بخش را پیدا و هدفمند تمرین کن.",descDe:"Schwäche dieses Bereichs finden und gezielt trainieren."}
+];
+function sectionPath(id){return SECTION_PATHS.find(x=>x.id===id);}
+function sectionArea(id){return EXAM_AREAS.find(x=>x.id===id);}
+function sectionStepDone(sectionId,stepId){return !!(state.sectionSteps&&state.sectionSteps[sectionId]&&state.sectionSteps[sectionId][stepId]);}
+function sectionStepsDone(sectionId){return SECTION_STEPS.filter(st=>sectionStepDone(sectionId,st.id)).length;}
+function sectionProgress(sectionId){
+  const steps=sectionStepsDone(sectionId)/SECTION_STEPS.length*100;
+  return Math.round(steps*0.5+areaReadiness(sectionId)*0.5);
+}
+function overallReadiness(){
+  const total=EXAM_AREAS.reduce((a,x)=>a+x.weight,0);
+  return Math.round(EXAM_AREAS.reduce((a,x)=>a+sectionProgress(x.id)*x.weight,0)/total);
+}
+function recordProgressSnapshot(){
+  if(!state.progressStart)state.progressStart=todayKey();
+  state.progressSnapshots=state.progressSnapshots||{};
+  if(!(state.progressStart in state.progressSnapshots))state.progressSnapshots[state.progressStart]=0;
+  state.progressSnapshots[todayKey()]=overallReadiness();
+}
+function nextSectionStep(sectionId){return SECTION_STEPS.find(st=>!sectionStepDone(sectionId,st.id))||null;}
+function sectionUnlocked(sectionId,stepId){
+  const i=SECTION_STEPS.findIndex(x=>x.id===stepId);
+  return i<=0||sectionStepDone(sectionId,SECTION_STEPS[i-1].id);
+}
+function overallProgressPanel(){
+  recordProgressSnapshot();
+  const start=new Date(state.progressStart+"T00:00:00"),exam=new Date("2027-04-27T00:00:00"),now=new Date();
+  const pct=overallReadiness();
+  const W=760,H=280,pad=44;
+  const xFor=d=>pad+Math.min(1,Math.max(0,(d-start)/(exam-start)))*(W-2*pad);
+  const yFor=v=>H-pad-(v/100)*(H-2*pad);
+  const snaps=Object.entries(state.progressSnapshots).sort().map(([d,v])=>({d:new Date(d+"T00:00:00"),v}));
+  if(!snaps.length||snaps[0].v!==0)snaps.unshift({d:start,v:0});
+  const line=snaps.map(x=>xFor(x.d)+","+yFor(x.v)).join(" ");
+  const fmt=d=>d.toLocaleDateString(lang==="fa"?"fa-IR":"de-DE",{day:"numeric",month:"long",year:"numeric"});
+  const milestones=[25,50,75,100];
+  return `<section class="panel glass" style="margin:18px 0">
+    <h3>📈♛ ${lang==="fa"?"نمودار پیشرفت از صفر تا صد":"Fortschritt von 0 bis 100 Prozent"} · <span class="de" dir="ltr">Prüfungsbereitschaft</span></h3>
+    <p>${lang==="fa"?`روز اول ثبت نمودار: <b>${fmt(start)}</b> با <b>۰٪</b>. امروز: <b>${pct}٪</b> آمادگی کلی. خط طلایی پیشرفت توست؛ خط‌چین هدف تا روز امتحان کتبی ۲۷ آوریل ۲۰۲۷ است.`:`Start der Aufzeichnung: <b>${fmt(start)}</b> mit <b>0%</b>. Heute: <b>${pct}%</b> Gesamtbereitschaft. Goldene Linie: dein Fortschritt; gestrichelt: Ziel bis 27. April 2027.`}</p>
+    <div class="progress" style="height:22px"><i style="width:${pct}%"></i></div>
+    <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Overall progress 0 to 100 percent">
+      ${[0,25,50,75,100].map(v=>`<line x1="${pad}" y1="${yFor(v)}" x2="${W-pad}" y2="${yFor(v)}" class="chart-grid"/><text x="4" y="${yFor(v)+5}" class="chart-text">${v}%</text>`).join("")}
+      <line x1="${xFor(start)}" y1="${yFor(0)}" x2="${xFor(exam)}" y2="${yFor(100)}" class="chart-target"/>
+      ${line?`<polyline points="${line}" class="chart-line"/>`:""}
+      ${snaps.map(x=>`<circle cx="${xFor(x.d)}" cy="${yFor(x.v)}" r="6" class="chart-dot"><title>${x.d.toISOString().slice(0,10)}: ${x.v}%</title></circle>`).join("")}
+      <circle cx="${xFor(now)}" cy="${yFor(pct)}" r="9" class="chart-now"><title>${pct}%</title></circle>
+      <text x="${xFor(now)}" y="${Math.max(18,yFor(pct)-16)}" text-anchor="middle" class="chart-value">${pct}%</text>
+      <text x="${pad}" y="${H-10}" class="chart-text">${fmt(start)}</text>
+      <text x="${W-pad}" y="${H-10}" text-anchor="end" class="chart-text">27.04.2027 · 100%</text>
+    </svg>
+    <div class="badges">${milestones.map(m=>`<span>${pct>=m?"🏆":"🔒"} ${m}%</span>`).join("")}</div>
+    <h4>🏛️ ${lang==="fa"?"پیشرفت هر بخش":"Fortschritt pro Prüfungsbereich"}</h4>
+    ${EXAM_AREAS.map(a=>{const r=sectionProgress(a.id);return `<div class="bar-row"><span>${sectionPath(a.id).icon} ${esc(lang==="fa"?a.fa:a.de)}</span><div class="progress"><i style="width:${r}%"></i></div><b>${r}%</b><span class="small">${sectionStepsDone(a.id)}/${SECTION_STEPS.length} ${lang==="fa"?"مرحله":"Schritte"} · ${a.minutes} Min. · ${a.weight}%</span></div>`;}).join("")}
+    <p class="small">${lang==="fa"?"درصد کلی از مرحله‌های تمام‌شده هر پنج بخش و نمره سؤال‌های کتبی همان بخش حساب می‌شود و هر روز در همین مرورگر ذخیره می‌شود.":"Die Gesamtprozentzahl kommt aus erledigten Schritten aller fünf Bereiche und den Schreibaufgaben; sie wird täglich in diesem Browser gespeichert."}</p>
+  </section>`;
+}
+
+function moduleFinal(sectionId){return (state.moduleFinals||{})[sectionId]||null;}
+function modulePassed(sectionId){const f=moduleFinal(sectionId);return !!(f&&f.passed);}
+function moduleUnlocked(sectionId){
+  const i=EXAM_AREAS.findIndex(a=>a.id===sectionId);
+  if(i<=0)return true;
+  if(modulePassed(EXAM_AREAS[i-1].id))return true;
+  /* grandfather: existing progress in this module keeps it open */
+  return sectionStepsDone(sectionId)>0||areaReadiness(sectionId)>0;
+}
+function moduleFinalReady(sectionId){return sectionStepsDone(sectionId)>=SECTION_STEPS.length;}
+let moduleFinalSession=null;
+function startModuleFinal(sectionId){
+  if(!moduleUnlocked(sectionId)||!moduleFinalReady(sectionId)){renderSection(sectionId);return;}
+  const pool=shuffle(sectionQuestions(sectionId));
+  const questions=[];const seen=new Set();
+  for(const q of pool){if(seen.has(q.id))continue;seen.add(q.id);questions.push(q);if(questions.length>=10)break;}
+  moduleFinalSession={sectionId,questions,answers:{},submitted:false,score:0,left:15*60};
+  renderModuleFinal();
+  clearInterval(examTimer);
+  examTimer=setInterval(()=>{if(!moduleFinalSession||moduleFinalSession.submitted)return;moduleFinalSession.left--;
+    const el=$("#moduleFinalTimer");if(el)el.textContent=formatTime(Math.max(0,moduleFinalSession.left));
+    if(moduleFinalSession.left<=0){clearInterval(examTimer);submitModuleFinal(true);}},1000);
+}
+function moduleFinalAnswer(qi,oi){moduleFinalSession.answers[qi]=oi;renderModuleFinal();}
+function submitModuleFinal(auto=false){
+  const s=moduleFinalSession;if(!s||s.submitted)return;
+  if(!auto&&Object.keys(s.answers).length<s.questions.length){
+    alert(lang==="fa"?"اول همه سؤال‌های امتحان نهایی ماژول را جواب بده.":"Bitte zuerst alle Fragen der Modul-Abschlussprüfung beantworten.");return;}
+  clearInterval(examTimer);
+  s.score=s.questions.filter((q,i)=>s.answers[i]===q.answer).length;
+  s.submitted=true;
+  const pct=Math.round(s.score/s.questions.length*100),passed=pct>=70;
+  s.questions.forEach((q,i)=>{if(s.answers[i]!==undefined)record(s.sectionId,s.answers[i]===q.answer,q,optionText(q.options[s.answers[i]]));});
+  state.moduleFinals=state.moduleFinals||{};
+  const old=state.moduleFinals[s.sectionId];
+  if(!old||pct>=(old.pct||0))state.moduleFinals[s.sectionId]={score:s.score,total:s.questions.length,pct,passed:passed||!!(old&&old.passed),date:todayKey()};
+  if(passed&&!(old&&old.passed))state.xp+=150;
+  saveState();renderModuleFinal();
+}
+function renderModuleFinal(){
+  const s=moduleFinalSession,a=sectionArea(s.sectionId),sp=sectionPath(s.sectionId);
+  const idx=EXAM_AREAS.findIndex(x=>x.id===s.sectionId),nextArea=EXAM_AREAS[idx+1];
+  const pct=s.questions.length?Math.round(s.score/s.questions.length*100):0;
+  currentMode="sections";renderNav();
+  $("#view").innerHTML=`
+  <section class="panel glass">
+    <div class="mode-head"><div><span class="badge">🎓 IWCF-Style · ${lang==="fa"?"امتحان نهایی ماژول":"Modul-Abschlussprüfung"}</span>
+      <h2>${sp.icon} ${esc(lang==="fa"?a.fa:a.de)}</h2>
+      <p class="small">${lang==="fa"?`${s.questions.length} سؤال، ۱۵ دقیقه، قبولی از ۷۰٪. قبولی ماژول بعدی را باز می‌کند.`:`${s.questions.length} Fragen, 15 Minuten, bestanden ab 70%. Bestehen schaltet das nächste Modul frei.`}</p></div>
+      <div class="timer" id="moduleFinalTimer">${formatTime(Math.max(0,s.left))}</div></div>
+    <div class="progress"><i style="width:${Object.keys(s.answers).length/s.questions.length*100}%"></i></div>
+    ${s.questions.map((q,qi)=>`<article class="card" style="margin:14px 0">
+      <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${qi+1}/${s.questions.length}</span>
+      ${bilingualQuestion(q.promptFa,q.promptDe)}
+      <div class="options">${q.options.map((o,oi)=>{
+        const chosen=s.answers[qi]===oi,correct=s.submitted&&oi===q.answer,wrong=s.submitted&&chosen&&oi!==q.answer;
+        return `<button type="button" class="option-btn bilingual-option ${chosen?"selected":""} ${correct?"correct":""} ${wrong?"wrong":""}" ${s.submitted?"disabled":""} onclick="moduleFinalAnswer(${qi},${oi})">${bilingualOption(o)}</button>`;
+      }).join("")}</div>
+      ${s.submitted?`<div class="feedback ${s.answers[qi]===q.answer?"good":"bad"}"><p>${esc(lang==="fa"?q.explainFa:q.explainDe)}</p><div class="sentence de" dir="ltr">🇩🇪 ${esc(q.sentence||"")}</div></div>`:""}
+    </article>`).join("")}
+    ${s.submitted?(pct>=70?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"}: ${s.score}/${s.questions.length} · ${pct}%</h4>
+        <p>${nextArea?(lang==="fa"?`ماژول بعدی باز شد: ${esc(nextArea.fa)}`:`Nächstes Modul offen: ${esc(nextArea.de)}`):(lang==="fa"?"هر پنج ماژول تمام شد؛ حالا امتحان آزمایشی کامل و مرور.":"Alle fünf Module fertig; jetzt komplette Probeprüfung und Wiederholung.")}</p>
+        <div class="actions">${nextArea?`<button class="gold-btn big-btn" onclick="renderSection('${nextArea.id}')">▶️ ${esc(lang==="fa"?nextArea.fa:nextArea.de)}</button>`:`<button class="gold-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button>`}
+        <button class="ghost-btn big-btn" onclick="go('sections')">🏛️ ${t("sections")}</button></div></div>`
+      :`<div class="feedback bad"><h4>🌱 ${lang==="fa"?"هنوز قبول نشدی":"Noch nicht bestanden"}: ${s.score}/${s.questions.length} · ${pct}%</h4>
+        <p>${lang==="fa"?"ماژول بعدی قفل می‌ماند. ضعف‌ها را تمرین کن و دوباره امتحان نهایی بده.":"Das nächste Modul bleibt gesperrt. Schwächen trainieren und Abschlussprüfung wiederholen."}</p>
+        <div class="actions"><button class="gold-btn big-btn" onclick="repairDrill('${sp.repair}')">🎯 ${lang==="fa"?"رفع نقطه‌ضعف":"Schwäche trainieren"}</button>
+        <button class="ghost-btn big-btn" onclick="startModuleFinal('${s.sectionId}')">↺ ${lang==="fa"?"امتحان نهایی تازه":"Neue Abschlussprüfung"}</button>
+        <button class="ghost-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"مسیر ماژول":"Modulweg"}</button></div></div>`)
+      :`<div class="actions"><button class="gold-btn big-btn" onclick="submitModuleFinal()">📨 ${lang==="fa"?"تحویل امتحان نهایی ماژول":"Modul-Abschlussprüfung abgeben"}</button></div>`}
+  </section>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function sectionsPanel(){
+  return `<section class="panel glass" style="margin:18px 0">
+    <h3>🏛️ ${lang==="fa"?"پنج بخش امتحان، جدا جدا و مرحله‌به‌مرحله":"Fünf Prüfungsbereiche, getrennt und Schritt für Schritt"}</h3>
+    <p>${lang==="fa"?"سبک IWCF: ماژول‌ها ترتیبی‌اند؛ ۱ رفتار موقعیتی، ۲ قانون، ۳ طرح امنیتی، ۴ WiSo، ۵ گفت‌وگوی مشتری. هر درس: اسلاید آموزش، شکل با نقطه‌های داغ، کارت، تمرین و چک دانش؛ پایان هر ماژول امتحان نهایی دارد و قبولی، ماژول بعدی را باز می‌کند.":"IWCF-Stil: Module laufen der Reihe nach; 1 Situation, 2 Recht, 3 Konzept, 4 WiSo, 5 Kundengespräch. Jede Lektion: Erklärungs-Slide, Bild mit Hotspots, Karte, Übung und Wissenscheck; am Modulende steht die Abschlussprüfung, Bestehen schaltet das nächste Modul frei."}</p>
+    <div class="grid">${EXAM_AREAS.map((a,i)=>{const sp=sectionPath(a.id),next=nextSectionStep(a.id),r=sectionProgress(a.id),unlocked=moduleUnlocked(a.id),fin=moduleFinal(a.id);return `
+      <article class="card mode-card section-card ${unlocked?"":"locked-module"}">
+        <div class="mode-icon">${unlocked?sp.icon:"🔒"}</div>
+        <span class="badge">${lang==="fa"?"ماژول":"Modul"} ${i+1} · ${a.minutes} Min. · ${a.weight}%${fin&&fin.passed?" · 🏆 "+fin.pct+"%":""}</span>
+        <h3>${esc(a.fa)}</h3><p class="de" dir="ltr">${esc(a.de)}</p>
+        <div class="progress"><i style="width:${r}%"></i></div>
+        <div class="small">${lang==="fa"?"آمادگی":"Bereitschaft"}: <b>${r}%</b> · ${sectionStepsDone(a.id)}/${SECTION_STEPS.length} ${lang==="fa"?"مرحله":"Schritte"}</div>
+        <div class="actions">
+          ${!unlocked?`<button class="ghost-btn big-btn" disabled>🔒 ${lang==="fa"?"اول ماژول قبلی را قبول شو":"Zuerst vorheriges Modul bestehen"}</button>`
+            :next?`<button class="gold-btn big-btn" onclick="openSectionLesson('${a.id}','${next.id}')">▶️ ${lang==="fa"?"درس بعد":"Nächste Lektion"}: ${next.icon} ${esc(lang==="fa"?next.fa:next.de)}</button>`
+            :modulePassed(a.id)?`<button class="gold-btn big-btn" onclick="renderSection('${a.id}')">🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"}</button>`
+            :`<button class="gold-btn big-btn" onclick="startModuleFinal('${a.id}')">🎓 ${lang==="fa"?"امتحان نهایی ماژول":"Modul-Abschlussprüfung"}</button>`}
+          <button class="ghost-btn big-btn" ${unlocked?"":"disabled"} onclick="renderSection('${a.id}')">${lang==="fa"?"مسیر کامل ماژول":"Ganzer Modulweg"}</button>
+        </div>
+      </article>`;}).join("")}</div>
+  </section>`;
+}
+function renderSections(){
+  currentMode="sections";renderNav();
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">🏛️ ${t("sections")}</div>
+    <h2>${lang==="fa"?"هر بخش جدا، قدم‌به‌قدم تا قبولی":"Jeder Bereich getrennt, Schritt für Schritt zum Bestehen"}</h2>
+    <p>${lang==="fa"?"امتحان تئوری پنج بخش دارد: چهار بخش کتبی در دو روز و گفت‌وگوی مشتری شفاهی. اینجا هر بخش مسیر خودش را دارد و مرحله‌ها قفل‌اند تا با مینی‌امتحان باز شوند.":"Die Theorieprüfung hat fünf Bereiche: vier schriftlich an zwei Tagen und das mündliche Kundengespräch. Jeder Bereich hat seinen eigenen Weg; Schritte sind gesperrt, bis die Mini-Prüfung bestanden ist."}</p>
+  </section>
+  ${overallProgressPanel()}
+  ${sectionsPanel()}`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderSection(sectionId){
+  if(!moduleUnlocked(sectionId)){renderSections();return;}
+  currentMode="sections";renderNav();
+  const a=sectionArea(sectionId),sp=sectionPath(sectionId),next=nextSectionStep(sectionId),r=sectionProgress(sectionId);
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">${sp.icon} ${a.minutes} Min. · ${a.weight}%${sectionId==="kunde"?" · "+(lang==="fa"?"شفاهی":"mündlich"):" · "+(lang==="fa"?"کتبی":"schriftlich")}</div>
+    <h2>${esc(a.fa)}</h2><p class="de" dir="ltr">${esc(a.de)}</p>
+    <p>${esc(lang==="fa"?sp.basicsFa:sp.basicsDe)}</p>
+    <div class="formula" dir="ltr"><span>${esc(sp.formula)}</span></div>
+    <div class="progress" style="height:20px"><i style="width:${r}%"></i></div>
+    <p><b>${r}%</b> · ${sectionStepsDone(sectionId)}/${SECTION_STEPS.length} ${lang==="fa"?"مرحله تمام شده":"Schritte fertig"}</p>
+    <div class="actions">
+      ${next?`<button class="gold-btn big-btn" onclick="openSectionLesson('${sectionId}','${next.id}')">▶️ ${lang==="fa"?"ادامه از درس بعد":"Weiter mit der nächsten Lektion"}: ${next.icon} ${esc(lang==="fa"?next.fa:next.de)}</button>`
+        :modulePassed(sectionId)?`<span class="badge">🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"} · ${moduleFinal(sectionId).pct}%</span>`
+        :`<button class="gold-btn big-btn" onclick="startModuleFinal('${sectionId}')">🎓 ${lang==="fa"?"امتحان نهایی ماژول، قبولی از ۷۰٪":"Modul-Abschlussprüfung, bestanden ab 70%"}</button>`}
+      <button class="ghost-btn big-btn" onclick="go('sections')">🏛️ ${t("sections")}</button>
+      <button class="ghost-btn big-btn" onclick="go('schedule')">🗓️ ${t("schedule")}</button>
+    </div>
+  </section>
+  <section class="panel glass" style="margin-top:18px">
+    <h3>🪜 ${lang==="fa"?"مسیر مرحله‌به‌مرحله":"Schritt-für-Schritt-Weg"}</h3>
+    <p class="small">${lang==="fa"?"سبک IWCF؛ هر درس پنج اسلاید دارد: ۱ آموزش آلمانی/فارسی، ۲ شکل با نقطه‌های داغ، ۳ کارت کلیدی، ۴ تمرین، ۵ چک دانش. حداقل ۲ از ۳ درست یعنی قبولی درس؛ پایان ماژول امتحان نهایی ۱۰ سؤالی با قبولی ۷۰٪ ماژول بعدی را باز می‌کند.":"IWCF-Stil; jede Lektion hat fünf Slides: 1 Erklärung Deutsch/Persisch, 2 Bild mit Hotspots, 3 Schlüsselkarte, 4 Übung, 5 Wissenscheck. Mindestens 2 von 3 richtig bedeutet Lektion bestanden; die Modul-Abschlussprüfung mit 10 Fragen und 70% schaltet das nächste Modul frei."}</p>
+    <div class="step-timeline">${SECTION_STEPS.map((st,i)=>{
+      const done=sectionStepDone(sectionId,st.id),unlocked=sectionUnlocked(sectionId,st.id),isNext=next&&next.id===st.id;
+      return `<article class="step-card ${done?"done":unlocked?"open":"locked"} ${isNext?"next":""}">
+        <div class="step-num">${done?"✅":unlocked?st.icon:"🔒"}</div>
+        <div class="step-body">
+          <h4>${i+1}. ${esc(st.fa)} · <span class="de" dir="ltr">${esc(st.de)}</span></h4>
+          <p>${esc(lang==="fa"?st.descFa:st.descDe)}</p>
+          <p class="small">${done?(lang==="fa"?"تمام شد؛ برای مرور دوباره بازش کن.":"Fertig; zum Wiederholen erneut öffnen."):unlocked?(lang==="fa"?"باز است؛ آموزش را شروع کن.":"Offen; starte die Erklärung."):(lang==="fa"?"قفل است؛ اول مرحله قبلی را با مینی‌امتحان قبول شو.":"Gesperrt; bestehe zuerst die Mini-Prüfung des vorherigen Schritts.")}</p>
+          <button class="${isNext?"gold-btn":"ghost-btn"} big-btn" ${unlocked?"":"disabled"} onclick="openSectionLesson('${sectionId}','${st.id}')">${done?"↺":unlocked?"▶️":"🔒"} ${esc(lang==="fa"?st.fa:st.de)}</button>
+        </div>
+      </article>`;}).join("")}</div>
+  </section>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function konzeptQuestions(){
+  return [
+   mc("konzept-q1","ترتیب درست طرح امنیتی چیست؟","Was ist die richtige Reihenfolge im Sicherheitskonzept?",opt("وضعیت، هدف، خطر، اقدام، اجرا، کنترل","Ausgangslage, Schutzziele, Gefährdungen, Maßnahmen, Ablauf, Kontrolle"),
+     [opt("قیمت، تبلیغ، فروش","Preis, Werbung, Verkauf"),opt("فقط دوربین و قفل","Nur Kamera und Schloss"),opt("اول مجازات، بعد خطر","Erst Strafe, dann Gefahr")],
+     "فرمول طرح: وضعیت، هدف، خطر، اقدام، اجرا، کنترل.","Ausgangslage, Schutzziele, Gefährdungen, Maßnahmen, Ablauf, Kontrolle.","Sicherheitskonzept, Ausgangslage, Schutzziele","Das Sicherheitskonzept beginnt mit der Ausgangslage."),
+   mc("konzept-q2","احتمال ۴ و خسارت ۵؛ ارزش ریسک چند است؟","Wahrscheinlichkeit 4, Schaden 5: Wie hoch ist der Risikowert?",opt("۲۰","20"),
+     [opt("۹","9"),opt("۴۵","45"),opt("۱","1")],"ریسک = احتمال × خسارت = ۴×۵=۲۰.","Risiko = Wahrscheinlichkeit × Schaden = 4×5=20.","Risikowert, Wahrscheinlichkeit, Schaden","Der Risikowert ist 20."),
+   mc("konzept-q3","پست ۲۴/۷ چند ساعت در هفته است و حداقل چند نفر لازم دارد؟","Wie viele Stunden hat ein 24/7-Posten pro Woche und wie viele Personen mindestens?",opt("۱۶۸ ساعت، حداقل ۵ نفر","168 Stunden, mindestens 5 Personen"),
+     [opt("۴۰ ساعت، ۱ نفر","40 Stunden, 1 Person"),opt("۱۲۰ ساعت، ۳ نفر","120 Stunden, 3 Personen"),opt("۲۴ ساعت، ۲ نفر","24 Stunden, 2 Personen")],
+     "۲۴×۷=۱۶۸؛ ۱۶۸÷۴۰=۴٫۲ و با مرخصی و بیماری حداقل ۵ نفر.","24×7=168; 168÷40=4,2, mit Urlaub und Krankheit mindestens 5 Personen.","Personalberechnung, 168 Stunden","Für einen 24/7-Posten braucht man mindestens 5 Personen."),
+   mc("konzept-q4","در TOP ترتیب اقدام‌ها چیست؟","Was bedeutet TOP bei den Maßnahmen?",opt("فنی، سازمانی، پرسنلی","technisch, organisatorisch, personell"),
+     [opt("پرسنلی، فنی، سازمانی","personell, technisch, organisatorisch"),opt("فقط پرسنلی","nur personell"),opt("ارزان، سریع، زیبا","billig, schnell, schön")],
+     "اول فنی، بعد سازمانی، بعد پرسنلی.","Technisch, organisatorisch, personell.","TOP, Maßnahmen","Die Maßnahmen sind technisch, organisatorisch und personell."),
+   mc("konzept-q5","۱۶۸ ساعت با نرخ ۲۵ یورو؛ هزینه خالص و با مالیات؟","168 Stunden zu 25 Euro: netto und brutto?","4.200 € netto, 4.998 € brutto",
+     ["4.200 € brutto, 5.000 € netto","1.680 € netto","25.000 € brutto"].map(x=>opt(x,x)),
+     "۱۶۸×۲۵=۴۲۰۰ خالص؛ با ۱۹٪ مالیات ۴۹۹۸ ناخالص.","168×25=4.200 € netto; mit 19% MwSt. 4.998 € brutto.","Kosten, netto, brutto, Angebot","Die Kosten betragen 4.200 Euro netto und 4.998 Euro brutto."),
+   mc("konzept-q6","هدف حفاظت اول چیست؟","Was ist das erste Schutzziel?",opt("جان و سلامت افراد","Leben und Gesundheit der Personen"),
+     [opt("فقط مال شرکت","Nur Firmeneigentum"),opt("تبلیغ شرکت","Firmenwerbung"),opt("ارزان‌ترین قیمت","Der billigste Preis")],
+     "جان و سلامت قبل از مال است.","Leben und Gesundheit stehen vor Eigentum.","Schutzziele, Personen, Eigentum","Schutzziele sind der Schutz von Personen, Eigentum und Ordnung.")
+  ].map(q=>{q.category="konzept";return q;});
+}
+function kundeQuestions(){
+  const germanPrompts=["Kunde: Warum brauchen wir einen Nachtdienst?","Kunde: Reicht eine Kamera nicht aus?","Kunde: Der Preis ist zu hoch.","Kunde: Was machen Sie bei einem Vorfall?","Kunde: Woher weiß ich, dass die Kontrollgänge stattfinden?"];
+  return KUNDE_STEPS.map((k,i)=>{
+    const wrong=sample(KUNDE_STEPS.map((x,j)=>({id:"kunde-"+j,fa:x[1],de:x[2]})),3,"kunde-"+i).map(x=>opt(x.fa,x.de));
+    const q=mc("kunde-"+i,k[0],germanPrompts[i],opt(k[1],k[2]),wrong,"فرمول مشتری: نیاز، طرح، فایده، پاسخ به اعتراض، جمع‌بندی.","Bedarf, Konzept, Nutzen, Einwand, Abschluss.","Kundengespräch, Nutzen, Sicherheit",k[2]);
+    q.category="kunde";return q;
+  });
+}
+function sectionQuestions(sectionId){
+  if(sectionId==="situation")return tagCategory(SCENARIOS.map(scenarioQuestion),"situation");
+  if(sectionId==="recht")return shuffle([...trsQuestions(),...bgbQuestions(),...rechtQuestions(),...owiQuestions()]);
+  if(sectionId==="konzept")return konzeptQuestions();
+  if(sectionId==="wiso")return wisoQuestions();
+  if(sectionId==="kunde")return kundeQuestions();
+  return dailyQuestions();
+}
+function sectionCards(sectionId){
+  if(sectionId==="situation")return SCENARIOS.map(s=>({id:s.id,category:"situation",name:"Situation",visual:["🚨🧍↔️🛡️","داستان نگهبانی + فاصله + اقدام درست","Wachgeschichte + Abstand + richtige Maßnahme"],frontFa:s.clue+"\nاقدام درست چیست؟",frontDe:s.clueDe+"\nWas ist die richtige Maßnahme?",back:s.answerDe||s.keywords,fa:s.answer,definitionFa:"فرمول: خطر، افراد، فاصله، آرام‌سازی، کمک، ثبت.",shortcut:"Gefahr → Personen → Abstand → Hilfe → dokumentieren",keywords:s.keywords,sentence:s.keywords+"."}));
+  if(sectionId==="recht"){const all=allCards().map(c=>({...c,category:"recht"}));const due=new Set(dueCards().map(c=>c.id));
+    return [...all.filter(c=>due.has(c.id)),...shuffle(all.filter(c=>!due.has(c.id)))].slice(0,20);}
+  if(sectionId==="konzept")return KONZEPT_STEPS.map((s,i)=>({id:"konzept-card-"+i,category:"konzept",name:s[0],visual:["🏰📐🛡️","مرحله "+(i+1)+" طرح امنیتی: "+s[1],"Schritt "+(i+1)+" Sicherheitskonzept: "+s[0]],frontFa:"مرحله "+(i+1)+" طرح امنیتی چیست و چه می‌نویسی؟",frontDe:"Was ist Schritt "+(i+1)+" im Sicherheitskonzept?",back:s[0]+" — "+s[1],fa:s[1],definitionFa:s[2],shortcut:"Ausgangslage → Schutzziele → Gefährdungen → Maßnahmen → Ablauf → Kontrolle",keywords:s[0],sentence:s[3]}));
+  if(sectionId==="wiso")return WISO.map(w=>({id:w.id,category:"wiso",name:w.answer,visual:["💶📄🏥","پول + قرارداد + بیمه اجتماعی","Geld + Vertrag + Sozialversicherung"],frontFa:w.qFa,frontDe:w.q,back:w.answer,fa:w.fa,definitionFa:w.keywords,shortcut:"Arbeitsvertrag, Lohn, Sozialversicherung",keywords:w.keywords,sentence:w.answer+"."}));
+  return KUNDE_STEPS.map((k,i)=>({id:"kunde-card-"+i,category:"kunde",name:"Kundengespräch",visual:["🤝💬🛡️","مشتری + اعتراض + پاسخ آرام و حرفه‌ای","Kunde + Einwand + ruhige professionelle Antwort"],frontFa:k[0]+"\nپاسخ حرفه‌ای چیست؟",frontDe:"Kundeneinwand: Wie antworten Sie professionell?",back:k[2],fa:k[1],definitionFa:"فرمول: سلام، نیاز، طرح، فایده، اعتراض، پایان.",shortcut:"Begrüßung → Bedarf → Konzept → Nutzen → Einwand → Abschluss",keywords:"Bedarf, Konzept, Nutzen, Einwand, Abschluss",sentence:k[2]}));
+}
+function startSectionCards(sectionId){
+  cardSession={cards:sectionCards(sectionId),index:0,shown:false,confidence:null,done:0};
+  renderCard();
+}
+function startSectionWriting(sectionId){
+  const scores=(state.writing&&state.writing.scores)||{};
+  const tasks=WRITING_TASKS.filter(x=>x.area===sectionId).sort((a,b)=>(scores[a.id]||0)-(scores[b.id]||0));
+  const task=tasks[0]||WRITING_TASKS[0];
+  startWriting(false,WRITING_TASKS.indexOf(task));
+}
+function sectionPractice(sectionId,stepId){
+  const sp=sectionPath(sectionId);
+  if(stepId==="story"){
+    if(sectionId==="konzept")return renderKonzept();
+    return startQuiz(sectionId==="recht"?"recht":sectionId,shuffle(sectionQuestions(sectionId)).slice(0,12));
+  }
+  if(stepId==="cards")return startSectionCards(sectionId);
+  if(stepId==="vocab"){renderVocabHome();return filterVocab(sp.vocab);}
+  if(stepId==="writing")return startSectionWriting(sectionId);
+  if(stepId==="timed")return startSectionExam(sectionId);
+  if(stepId==="repair")return repairDrill(sp.repair);
+  return startQuiz(sectionId,shuffle(sectionQuestions(sectionId)).slice(0,8));
+}
+let lessonSession=null;
+function openSectionLesson(sectionId,stepId){
+  if(!moduleUnlocked(sectionId)){renderSections();return;}
+  if(!sectionUnlocked(sectionId,stepId)){renderSection(sectionId);return;}
+  lessonSession={sectionId,stepId,phase:0,cardShown:false,hotspot:null,answers:{},submitted:false,score:0,questions:shuffle(sectionQuestions(sectionId)).slice(0,3)};
+  renderSectionLesson();
+}
+function lessonPhaseName(i){
+  return [["📖","اسلاید آموزش","Erklärungs-Slide"],["🎯","شکل و نقطه‌های داغ","Bild und Hotspots"],["🃏","کارت کلیدی","Schlüsselkarte"],["🏋️","تمرین","Übung"],["✅","چک دانش","Wissenscheck"]][i];
+}
+function renderSectionLesson(){
+  const s=lessonSession,a=sectionArea(s.sectionId),sp=sectionPath(s.sectionId);
+  const step=SECTION_STEPS.find(x=>x.id===s.stepId),stepIndex=SECTION_STEPS.indexOf(step);
+  currentMode="sections";renderNav();
+  let body="";
+  if(s.phase===0){
+    body=`<h3>📖 ${lang==="fa"?"اول یاد بگیر، بعد امتحان بده":"Zuerst lernen, dann Prüfung"}</h3>
+      ${bilingualQuestion(sp.basicsFa,sp.basicsDe)}
+      <div class="formula" dir="ltr"><span>${esc(sp.formula)}</span></div>
+      <h4>🎯 ${esc(step.fa)} · <span class="de" dir="ltr">${esc(step.de)}</span></h4>
+      ${bilingualQuestion(step.descFa,step.descDe)}
+      <h4>💡 ${lang==="fa"?"نکته‌های مهم این بخش":"Wichtige Punkte dieses Bereichs"}</h4>
+      <div class="list">${sp.tipsFa.map((tip,i)=>`<article class="mistake"><p>🇮🇷 ${esc(tip)}</p><p class="de" dir="ltr">🇩🇪 ${esc(sp.tipsDe[i]||"")}</p></article>`).join("")}</div>`;
+  }else if(s.phase===1){
+    const hotspots=(typeof VOCAB!=="undefined"?VOCAB.filter(v=>v.group===sp.vocab):[]).slice(0,4);
+    const pos=[["18%","30%"],["42%","18%"],["66%","34%"],["84%","20%"]];
+    const active=s.hotspot!==null&&s.hotspot!==undefined?hotspots[s.hotspot]:null;
+    body=`<h3>🎯 ${lang==="fa"?"شکل و نقطه‌های داغ؛ روی هر نقطه بزن":"Bild und Hotspots; tippe auf jeden Punkt"}</h3>
+      <div class="hotspot-wrap">${cardVisual({name:a.de,visual:sp.visual})}
+        ${hotspots.map((v,i)=>`<button type="button" class="hotspot ${s.hotspot===i?"active":""}" style="inset-inline-start:${pos[i][0]};top:${pos[i][1]}" onclick="lessonSession.hotspot=${i};renderSectionLesson()" aria-label="${esc(v.word)}">${i+1}</button>`).join("")}
+      </div>
+      ${active?`<article class="mistake hotspot-card"><span class="badge">🎯 ${s.hotspot+1}/${hotspots.length}</span>
+        <h3 class="de" dir="ltr">🇩🇪 ${esc(active.word)}</h3><p>🇮🇷 ${esc(active.fa)}</p>
+        <div class="sentence de" dir="ltr">${esc(active.sentence)}</div><p>${esc(active.sentenceFa)}</p></article>`
+        :`<p class="retrieval-note">👆 ${lang==="fa"?"روی نقطه‌های طلایی روی شکل بزن تا کلمه کلیدی آلمانی و فارسی‌اش باز شود.":"Tippe auf die goldenen Punkte im Bild, damit das deutsche Schlüsselwort mit persischer Bedeutung erscheint."}</p>`}
+      ${bilingualQuestion("این تصویر داستان این ماژول است: "+sp.visual[1]+". هر وقت سؤال این بخش را دیدی، اول همین شکل و فرمول را به یاد بیاور.",
+        "Dieses Bild ist die Geschichte dieses Moduls: "+sp.visual[2]+". Bei jeder Frage zuerst an dieses Bild und die Formel denken.")}
+      <div class="formula" dir="ltr"><span>${esc(sp.formula)}</span></div>`;
+  }else if(s.phase===2){
+    const c=sectionCards(s.sectionId)[stepIndex%Math.max(1,sectionCards(s.sectionId).length)];
+    body=`<h3>🃏 ${lang==="fa"?"کارت این مرحله":"Karte dieses Schritts"}</h3>
+      <div class="flashcard">${cardVisual(c,true)}
+      ${s.cardShown?`<div class="big de" dir="ltr">${esc(c.back)}</div><p>${esc(c.fa)}</p>${c.definitionFa?`<p>📖 ${esc(c.definitionFa)}</p>`:""}
+        <p class="memory-trick">🧠 ${esc(c.shortcut||"")}</p>
+        <div class="keywords" dir="ltr">${esc(c.keywords||"").split(",").map(k=>`<span>${esc(k.trim())}</span>`).join("")}</div>
+        ${c.sentence?`<div class="sentence de" dir="ltr">🇩🇪 ${esc(c.sentence)}</div>`:""}`
+        :`${bilingualQuestion(c.frontFa,c.frontDe)}<p class="small">${lang==="fa"?"اول جواب را از حافظه بگو، بعد کارت را برگردان.":"Zuerst aus dem Gedächtnis antworten, dann die Karte drehen."}</p>`}
+      </div>
+      ${s.cardShown?"":`<div class="actions center-actions"><button class="gold-btn big-btn" onclick="lessonSession.cardShown=true;renderSectionLesson()">👁️ ${t("show")}</button></div>`}`;
+  }else if(s.phase===3){
+    body=`<h3>🏋️ ${lang==="fa"?"حالا تمرین واقعی این مرحله":"Jetzt die echte Übung dieses Schritts"}</h3>
+      ${bilingualQuestion(step.descFa+" تمرین را انجام بده، بعد به همین مسیر برگرد و مینی‌امتحان بده.",
+        step.descDe+" Übung machen, dann hierher zurückkommen und die Mini-Prüfung ablegen.")}
+      <div class="actions">
+        <button class="gold-btn big-btn" onclick="sectionPractice('${s.sectionId}','${s.stepId}')">${step.icon} ${lang==="fa"?"شروع تمرین":"Übung starten"}: ${esc(lang==="fa"?step.fa:step.de)}</button>
+        ${s.stepId==="vocab"?`<button class="ghost-btn big-btn" onclick="go('spelling')">✏️ ${t("spelling")}</button><button class="ghost-btn big-btn" onclick="go('grammar')">📚 ${t("grammar")}</button>`:""}
+        ${s.stepId==="writing"?`<button class="ghost-btn big-btn" onclick="go('grammar')">📚 ${t("grammar")}</button><button class="ghost-btn big-btn" onclick="go('sentence')">🧩 ${t("sentence")}</button>`:""}
+        <button class="ghost-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"برگرد به مسیر بخش":"Zurück zum Bereichsweg"}</button>
+      </div>
+      <p class="small">${lang==="fa"?"بعد از تمرین، از مسیر بخش دوباره همین مرحله را باز کن و تا مینی‌امتحان جلو برو؛ یا همین حالا ادامه بده.":"Nach der Übung denselben Schritt im Bereichsweg wieder öffnen und bis zur Mini-Prüfung gehen; oder jetzt weitergehen."}</p>`;
+  }else{
+    const qs=s.questions;
+    body=`<h3>✅ ${lang==="fa"?"چک دانش درس":"Wissenscheck der Lektion"}</h3>
+      <p>${lang==="fa"?"۳ سؤال؛ حداقل ۲ درست یعنی قبولی و بازشدن مرحله بعد.":"3 Fragen; mindestens 2 richtig bedeutet bestanden und nächster Schritt offen."}</p>
+      ${qs.map((q,qi)=>`<article class="card" style="margin:14px 0">
+        <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${qi+1}/3</span>
+        ${bilingualQuestion(q.promptFa,q.promptDe)}
+        <div class="options">${q.options.map((o,oi)=>{
+          const chosen=s.answers[qi]===oi,correct=s.submitted&&oi===q.answer,wrong=s.submitted&&chosen&&oi!==q.answer;
+          return `<button type="button" class="option-btn bilingual-option ${chosen?"selected":""} ${correct?"correct":""} ${wrong?"wrong":""}" ${s.submitted?"disabled":""} onclick="lessonAnswer(${qi},${oi})">${bilingualOption(o)}</button>`;
+        }).join("")}</div>
+        ${s.submitted?`<div class="feedback ${s.answers[qi]===q.answer?"good":"bad"}"><p>${esc(lang==="fa"?q.explainFa:q.explainDe)}</p><div class="sentence de" dir="ltr">🇩🇪 ${esc(q.sentence||"")}</div></div>`:""}
+      </article>`).join("")}
+      ${s.submitted?(s.score>=2?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"قبول شدی! مرحله بعد باز شد.":"Bestanden! Der nächste Schritt ist offen."} ${s.score}/3</h4>
+          <div class="actions"><button class="gold-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"برو به مرحله بعد":"Zum nächsten Schritt"}</button></div></div>`
+        :`<div class="feedback bad"><h4>🌱 ${lang==="fa"?"هنوز قبول نشدی؛ اشکالی ندارد. آموزش و کارت را دوباره ببین و مینی‌امتحان تازه بده.":"Noch nicht bestanden; kein Problem. Erklärung und Karte wiederholen und neue Mini-Prüfung machen."} ${s.score}/3</h4>
+          <div class="actions"><button class="gold-btn big-btn" onclick="openSectionLesson('${s.sectionId}','${s.stepId}')">↺ ${lang==="fa"?"از اول این مرحله":"Diesen Schritt von vorne"}</button>
+          <button class="ghost-btn big-btn" onclick="repairDrill('${sp.repair}')">🎯 ${lang==="fa"?"تمرین رفع ضعف":"Schwäche trainieren"}</button></div></div>`)
+        :`<div class="actions"><button class="gold-btn big-btn" onclick="submitLessonExam()">📨 ${lang==="fa"?"تحویل چک دانش":"Wissenscheck abgeben"}</button></div>`}`;
+  }
+  $("#view").innerHTML=`
+  <section class="panel glass">
+    <div class="mode-head"><div><span class="badge">${sp.icon} ${esc(lang==="fa"?a.fa:a.de)} · ${a.minutes} Min. · ${a.weight}%</span>
+      <h2>${stepIndex+1}. ${step.icon} ${esc(step.fa)} · <span class="de" dir="ltr">${esc(step.de)}</span></h2></div>
+      <button class="ghost-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"مسیر بخش":"Bereichsweg"}</button></div>
+    <p class="small">🎞️ ${lang==="fa"?"اسلاید":"Slide"} ${s.phase+1} ${t("of")} 5 · IWCF-Style</p>
+    <div class="phase-tabs">${[0,1,2,3,4].map(i=>{const ph=lessonPhaseName(i);return `<button class="phase-tab ${i===s.phase?"active":""} ${i>s.phase?"locked":""}" ${i<=s.phase?`onclick="lessonSession.phase=${i};renderSectionLesson()"`:"disabled"}>${i>s.phase?"🔒":ph[0]} ${esc(lang==="fa"?ph[1]:ph[2])}</button>`;}).join("")}</div>
+    <div class="progress"><i style="width:${(s.phase+1)/5*100}%"></i></div>
+    ${body}
+    <div class="actions" style="margin-top:20px">
+      ${s.phase>0?`<button class="ghost-btn big-btn" onclick="lessonSession.phase--;renderSectionLesson()">← ${lang==="fa"?"مرحله قبل":"Zurück"}</button>`:""}
+      ${s.phase<4?`<button class="gold-btn big-btn" onclick="lessonSession.phase++;renderSectionLesson()">${lang==="fa"?"فهمیدم، ادامه":"Verstanden, weiter"} →</button>`:""}
+    </div>
+  </section>`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function lessonAnswer(qi,oi){lessonSession.answers[qi]=oi;renderSectionLesson();}
+function submitLessonExam(){
+  const s=lessonSession;
+  if(Object.keys(s.answers).length<s.questions.length){
+    alert(lang==="fa"?"اول هر ۳ سؤال را جواب بده.":"Bitte zuerst alle 3 Fragen beantworten.");return;
+  }
+  s.score=s.questions.filter((q,i)=>s.answers[i]===q.answer).length;
+  s.submitted=true;
+  s.questions.forEach((q,i)=>record(s.sectionId,s.answers[i]===q.answer,q,optionText(q.options[s.answers[i]])));
+  if(s.score>=2){
+    state.sectionSteps=state.sectionSteps||{};state.sectionSteps[s.sectionId]=state.sectionSteps[s.sectionId]||{};
+    if(!state.sectionSteps[s.sectionId][s.stepId])state.xp+=30;
+    state.sectionSteps[s.sectionId][s.stepId]=true;saveState();
+  }
+  renderSectionLesson();
+}
+
+/* ---------- Detailed dated schedule: separate day per section ---------- */
+const WEEK_SCHEDULE=[
+ {day:1,section:"situation",minutes:60,fa:"دوشنبه: فقط رفتار موقعیتی",de:"Montag: nur Situationsgerechtes Verhalten",planFa:"۱۵ دقیقه آموزش و کارت، ۲۰ دقیقه داستان، ۱۵ دقیقه نوشتن آلمانی، ۱۰ دقیقه رفع اشتباه.",planDe:"15 Min. Erklärung und Karten, 20 Min. Story, 15 Min. Deutsch schreiben, 10 Min. Fehler."},
+ {day:2,section:"recht",minutes:90,fa:"سه‌شنبه: فقط قانون",de:"Dienstag: nur Rechtsgrundlagen",planFa:"۲۰ دقیقه تعریف و کارت، ۳۰ دقیقه TRS/BGB/StGB، ۲۵ دقیقه نوشتن حقوقی، ۱۵ دقیقه املا.",planDe:"20 Min. Definitionen und Karten, 30 Min. TRS/BGB/StGB, 25 Min. Recht schreiben, 15 Min. Rechtschreibung."},
+ {day:3,section:"konzept",minutes:90,fa:"چهارشنبه: فقط طرح امنیتی",de:"Mittwoch: nur Sicherheitskonzept",planFa:"۲۰ دقیقه فرمول و محاسبه، ۴۰ دقیقه طرح کامل، ۲۰ دقیقه هزینه و پیشنهاد، ۱۰ دقیقه کنترل.",planDe:"20 Min. Formel und Berechnungen, 40 Min. komplettes Konzept, 20 Min. Kosten und Angebot, 10 Min. Kontrolle."},
+ {day:4,section:"wiso",minutes:45,fa:"پنجشنبه: فقط WiSo",de:"Donnerstag: nur WiSo",planFa:"۱۵ دقیقه واژگان، ۱۵ دقیقه سؤال، ۱۵ دقیقه نوشتن جواب کوتاه.",planDe:"15 Min. Wortschatz, 15 Min. Fragen, 15 Min. kurze Antworten schreiben."},
+ {day:5,section:"kunde",minutes:60,fa:"جمعه: فقط گفت‌وگوی مشتری",de:"Freitag: nur Kundengespräch",planFa:"۱۵ دقیقه فرمول و اعتراض‌ها، ۲۵ دقیقه جواب بلند آلمانی، ۲۰ دقیقه تمرین شفاهی با صدای بلند و زمان.",planDe:"15 Min. Formel und Einwände, 25 Min. deutsche Antworten, 20 Min. laut und mit Zeit üben."},
+ {day:6,section:"mock",minutes:120,fa:"شنبه: امتحان آزمایشی یک بخش",de:"Samstag: Probeprüfung eines Bereichs",planFa:"هر هفته فقط یک بخش با زمان واقعی؛ بعد تصحیح و ثبت ضعف‌ها. نزدیک امتحان: شبیه‌سازی کامل.",planDe:"Jede Woche nur ein Bereich mit echter Zeit; danach Korrektur und Schwächen notieren. Nahe der Prüfung: komplette Simulation."},
+ {day:0,section:"review",minutes:30,fa:"یکشنبه: مرور سبک",de:"Sonntag: leichte Wiederholung",planFa:"فقط کارت سررسیدشده و دفتر اشتباه‌ها؛ درس تازه ممنوع، استراحت و خواب.",planDe:"Nur fällige Karten und Fehlerheft; kein neues Thema, Ruhe und Schlaf."}
+];
+const SCHEDULE_MILESTONES=[
+ {id:"m-reg-send",date:"2027-01-15",fa:"پیگیری فرم ثبت‌نام IHK و ارسال درخواست کامل",de:"IHK-Anmeldeformular verfolgen und vollständig senden"},
+ {id:"m-reg-deadline",date:"2027-02-01",fa:"آخرین مهلت ثبت‌نام امتحان تابستان؛ رسید و هزینه ۷۹۰ یورو را چک کن",de:"Anmeldeschluss Sommerprüfung; Bestätigung und 790 € Gebühr prüfen"},
+ {id:"m-law",date:"2027-02-28",fa:"پایه قانون تمام: TRS، جرم‌ها، BGB و دلیل موجه",de:"Recht-Grundlagen fertig: TRS, Straftaten, BGB, Rechtfertigungsgründe"},
+ {id:"m-konzept",date:"2027-03-15",fa:"محاسبه‌های طرح امنیتی بدون کمک: ریسک، نیرو، TOP و هزینه",de:"Konzept-Berechnungen ohne Hilfe: Risiko, Personal, TOP, Kosten"},
+ {id:"m-all-steps",date:"2027-03-31",fa:"هر پنج بخش حداقل تا مرحله نوشتن آلمانی جلو رفته باشند",de:"Alle fünf Bereiche mindestens bis Deutsch schreiben"},
+ {id:"m-mock1",date:"2027-04-03",fa:"امتحان آزمایشی کامل اول با زمان واقعی",de:"Erste komplette Probeprüfung mit echter Zeit"},
+ {id:"m-mock2",date:"2027-04-10",fa:"امتحان آزمایشی دوم و رفع سه ضعف بزرگ",de:"Zweite Probeprüfung und drei größte Schwächen beheben"},
+ {id:"m-mock3",date:"2027-04-17",fa:"امتحان آزمایشی سوم؛ هدف حداقل ۶۰٪ در هر بخش",de:"Dritte Probeprüfung; Ziel mindestens 60% pro Bereich"},
+ {id:"m-mock4",date:"2027-04-24",fa:"آخرین امتحان آزمایشی؛ بعد فقط مرور سبک",de:"Letzte Probeprüfung; danach nur leichte Wiederholung"},
+ {id:"m-light",date:"2027-04-26",fa:"مرور فرمول‌ها، وسایل امتحان، خواب کافی",de:"Formeln wiederholen, Prüfungssachen bereit, genug Schlaf"},
+ {id:"m-written1",date:"2027-04-27",fa:"امتحان کتبی روز اول",de:"Schriftliche Prüfung Tag 1"},
+ {id:"m-written2",date:"2027-04-28",fa:"امتحان کتبی روز دوم",de:"Schriftliche Prüfung Tag 2"},
+ {id:"m-oral-prep",date:"2027-05-31",fa:"آماده‌سازی گفت‌وگوی مشتری: اعتراض‌ها با صدای بلند و زمان ۳۰ دقیقه",de:"Kundengespräch vorbereiten: Einwände laut und in 30 Minuten"},
+ {id:"m-oral",date:"2027-06-30",fa:"بازه مورد انتظار امتحان شفاهی مشتری، ژوئن/ژوئیه ۲۰۲۷؛ تاریخ دقیق از دعوت‌نامه IHK",de:"Erwarteter Zeitraum mündliche Prüfung Juni/Juli 2027; genaues Datum aus der IHK-Einladung"}
+];
+function scheduleToday(){
+  const d=new Date().getDay();
+  return WEEK_SCHEDULE.find(x=>x.day===d)||WEEK_SCHEDULE[0];
+}
+function toggleSchedule(id,checked){state.scheduleChecks=state.scheduleChecks||{};state.scheduleChecks[id]=!!checked;saveState();renderSchedule();}
+function downloadScheduleIcs(){
+  const time=(state.reminder&&state.reminder.time)||"19:30";
+  const [h,m]=time.split(":").map(Number);
+  const fmt=x=>x.toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
+  const escIcs=x=>String(x).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+  const byday=["SU","MO","TU","WE","TH","FR","SA"];
+  const events=[];
+  WEEK_SCHEDULE.forEach(w=>{
+    const d=new Date();d.setHours(h||19,m||30,0,0);
+    while(d.getDay()!==w.day)d.setDate(d.getDate()+1);
+    const end=new Date(d.getTime()+w.minutes*60000);
+    events.push(["BEGIN:VEVENT","UID:ihk-schedule-"+w.section+"-"+w.day+"@iman-rashidi.github.io","DTSTAMP:"+fmt(new Date()),
+      "DTSTART:"+fmt(d),"DTEND:"+fmt(end),"RRULE:FREQ=WEEKLY;BYDAY="+byday[w.day]+";UNTIL=20270428T235959Z",
+      "SUMMARY:"+escIcs("🏛️ IHK Trainer – "+w.de+" / "+w.fa),
+      "DESCRIPTION:"+escIcs(w.planDe+" "+w.planFa+" https://iman-rashidi.github.io/ihk-fachkraft-trainer/"),
+      "BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY","DESCRIPTION:IHK Fachkraft Trainer","END:VALARM","END:VEVENT"].join("\r\n"));
+  });
+  SCHEDULE_MILESTONES.forEach(ms=>{
+    const d=new Date(ms.date+"T09:00:00"),end=new Date(d.getTime()+60*60000);
+    events.push(["BEGIN:VEVENT","UID:ihk-milestone-"+ms.id+"@iman-rashidi.github.io","DTSTAMP:"+fmt(new Date()),
+      "DTSTART:"+fmt(d),"DTEND:"+fmt(end),"SUMMARY:"+escIcs("🎯 IHK – "+ms.de+" / "+ms.fa),
+      "DESCRIPTION:"+escIcs("Iman Rashidi IHK Fachkraft Trainer https://iman-rashidi.github.io/ihk-fachkraft-trainer/"),
+      "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY","DESCRIPTION:IHK Meilenstein","END:VALARM","END:VEVENT"].join("\r\n"));
+  });
+  const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Iman Rashidi IHK Fachkraft Trainer//Schedule FA-DE//",...events,"END:VCALENDAR"].join("\r\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  a.download="iman-rashidi-ihk-zeitplan.ics";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function renderSchedule(){
+  currentMode="schedule";renderNav();
+  const today=scheduleToday(),todayIdx=new Date().getDay();
+  const reg=daysUntil(EXAM_DATES.registration),exam=daysUntil(EXAM_DATES.writtenStart);
+  const {phases,current}=studyPhase();
+  const fmt=d=>d.toLocaleDateString(lang==="fa"?"fa-IR":"de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const fmtShort=d=>d.toLocaleDateString(lang==="fa"?"fa-IR":"de-DE",{day:"numeric",month:"long",year:"numeric"});
+  const done=SCHEDULE_MILESTONES.filter(x=>state.scheduleChecks&&state.scheduleChecks[x.id]).length;
+  const nextMs=SCHEDULE_MILESTONES.find(x=>!(state.scheduleChecks&&state.scheduleChecks[x.id])&&new Date(x.date+"T23:59:59")>=new Date());
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">🗓️ ${t("schedule")} · <span class="de" dir="ltr">Zeitplan bis zur Prüfung</span></div>
+    <h2>${lang==="fa"?"برنامه زمان‌بندی تا قبولی":"Zeitplan bis zum Bestehen"}</h2>
+    <p>${lang==="fa"?"هر روز فقط یک بخش، قاطی نمی‌شود: دوشنبه رفتار، سه‌شنبه قانون، چهارشنبه طرح، پنجشنبه WiSo، جمعه مشتری، شنبه امتحان آزمایشی، یکشنبه مرور سبک.":"Jeden Tag nur ein Bereich, nichts gemischt: Montag Situation, Dienstag Recht, Mittwoch Konzept, Donnerstag WiSo, Freitag Kunde, Samstag Probeprüfung, Sonntag leichte Wiederholung."}</p>
+    <div class="stats">
+      <div class="stat glass"><strong>${Math.max(0,reg)}</strong><span>${lang==="fa"?"روز تا پایان ثبت‌نام":"Tage bis Anmeldeschluss"}<br>1. Februar 2027</span></div>
+      <div class="stat glass"><strong>${Math.max(0,exam)}</strong><span>${lang==="fa"?"روز تا امتحان کتبی":"Tage bis schriftliche Prüfung"}<br>27.–28. April 2027</span></div>
+      <div class="stat glass"><strong>${today.minutes} Min.</strong><span>${lang==="fa"?"جلسه امروز":"Heutige Sitzung"}<br>${esc(lang==="fa"?today.fa:today.de)}</span></div>
+      <div class="stat glass"><strong>${overallReadiness()}%</strong><span>${lang==="fa"?"آمادگی کلی":"Gesamtbereitschaft"}</span></div>
+    </div>
+    <div class="story-box">🔥 <b>${lang==="fa"?"امروز":"Heute"} (${fmt(new Date())}):</b> ${esc(lang==="fa"?today.fa:today.de)} · ${today.minutes} ${lang==="fa"?"دقیقه":"Minuten"}<br>${esc(lang==="fa"?today.planFa:today.planDe)}
+      <div class="actions" style="margin-top:10px">
+        ${EXAM_AREAS.some(a=>a.id===today.section)?`<button class="gold-btn big-btn" onclick="renderSection('${today.section}')">▶️ ${lang==="fa"?"شروع بخش امروز":"Heutigen Bereich starten"}</button>`
+          :today.section==="mock"?`<button class="gold-btn big-btn" onclick="go('exam')">⏱️ ${lang==="fa"?"امتحان آزمایشی":"Probeprüfung"}</button>`
+          :`<button class="gold-btn big-btn" onclick="go('cards')">🃏 ${lang==="fa"?"مرور سبک کارت‌ها":"Leichte Kartenwiederholung"}</button>`}
+        <button class="ghost-btn big-btn" onclick="downloadScheduleIcs()">📅 ${lang==="fa"?"دانلود برنامه در تقویم (.ics)":"Zeitplan als Kalender (.ics)"}</button>
+        <button class="ghost-btn big-btn" onclick="downloadIcs()">🔔 ${lang==="fa"?"یادآوری روزانه (.ics)":"Tägliche Erinnerung (.ics)"}</button>
+      </div>
+    </div>
+  </section>
+  ${reminderBanner()}
+  <section class="panel glass" style="margin-top:18px">
+    <h3>📅 ${lang==="fa"?"جدول هفتگی؛ هر بخش روز جدا":"Wochenplan; jeder Bereich ein eigener Tag"}</h3>
+    <div class="table-wrap"><table class="stats-table schedule-table"><thead><tr>
+      <th>${lang==="fa"?"روز":"Tag"}</th><th>${lang==="fa"?"بخش":"Bereich"}</th><th>${lang==="fa"?"زمان جلسه":"Sitzung"}</th><th>${lang==="fa"?"برنامه جلسه":"Sitzungsplan"}</th><th></th></tr></thead>
+      <tbody>${[1,2,3,4,5,6,0].map(day=>{const w=WEEK_SCHEDULE.find(x=>x.day===day);const a=sectionArea(w.section);const isToday=day===todayIdx;
+        return `<tr class="${isToday?"today-row":""}"><td><b>${isToday?"🔥 ":""}${esc(lang==="fa"?w.fa.split(":")[0]:w.de.split(":")[0])}</b>${isToday?`<br><span class="badge">${lang==="fa"?"امروز":"Heute"}</span>`:""}</td>
+        <td>${a?sectionPath(a.id).icon+" "+esc(lang==="fa"?a.fa:a.de)+`<br><span class="small de" dir="ltr">${esc(a.de)} · ${a.minutes} Min. · ${a.weight}%</span>`:w.section==="mock"?"⏱️ "+(lang==="fa"?"امتحان آزمایشی":"Probeprüfung"):"🌿 "+(lang==="fa"?"مرور سبک":"Leichte Wiederholung")}</td>
+        <td><b>${w.minutes} Min.</b></td><td>${esc(lang==="fa"?w.planFa:w.planDe)}<br><span class="small">${esc(lang==="fa"?w.planDe:w.planFa)}</span></td>
+        <td>${a?`<button class="gold-btn" onclick="renderSection('${a.id}')">▶️</button>`:w.section==="mock"?`<button class="gold-btn" onclick="go('exam')">▶️</button>`:`<button class="gold-btn" onclick="go('cards')">▶️</button>`}</td></tr>`;}).join("")}
+      </tbody></table></div>
+  </section>
+  <section class="panel glass" style="margin-top:18px">
+    <h3>🗓️ ${lang==="fa"?"فازهای تاریخ‌دار":"Datierte Phasen"}</h3>
+    <div class="list">${phases.map(ph=>`<article class="mistake ${ph.id===current.id?"today-card":""}"><b>${ph.id===current.id?"🔥":new Date()>ph.to?"✅":"⬜"} ${esc(lang==="fa"?ph.fa:ph.de)}</b> · ${fmtShort(ph.from)} – ${fmtShort(ph.to)}<p>${esc(lang==="fa"?ph.taskFa:ph.taskDe)}</p></article>`).join("")}
+    <article class="mistake"><b>🤝 ${lang==="fa"?"بعد از کتبی: آماده‌سازی شفاهی مشتری":"Nach schriftlich: mündliches Kundengespräch"}</b> · ${lang==="fa"?"مه تا ژوئن/ژوئیه ۲۰۲۷":"Mai bis Juni/Juli 2027"}<p>${lang==="fa"?"هر روز ۳۰ دقیقه اعتراض مشتری با صدای بلند؛ تاریخ دقیق شفاهی را IHK در دعوت‌نامه می‌گوید.":"Täglich 30 Minuten Kundeneinwände laut üben; genaues mündliches Datum steht in der IHK-Einladung."}</p></article></div>
+  </section>
+  <section class="panel glass" style="margin-top:18px">
+    <h3>🎯 ${lang==="fa"?"موعدها و امتحان‌های آزمایشی":"Meilensteine und Probeprüfungen"} · ${done}/${SCHEDULE_MILESTONES.length}</h3>
+    ${nextMs?`<p>⏭️ <b>${lang==="fa"?"موعد بعدی":"Nächster Meilenstein"}:</b> ${fmtShort(new Date(nextMs.date+"T00:00:00"))} — ${esc(lang==="fa"?nextMs.fa:nextMs.de)}</p>`:""}
+    <div class="progress"><i style="width:${Math.round(done/SCHEDULE_MILESTONES.length*100)}%"></i></div>
+    <div class="list">${SCHEDULE_MILESTONES.map(ms=>{const d=new Date(ms.date+"T00:00:00");const isToday=ms.date===todayKey();const past=d<new Date(todayKey()+"T00:00:00");
+      return `<label class="plan-task ${isToday?"today-card":""}"><input type="checkbox" ${state.scheduleChecks&&state.scheduleChecks[ms.id]?"checked":""} onchange="toggleSchedule('${ms.id}',this.checked)">
+      <span><b>${isToday?"🔥":past?"⏳":"🎯"} ${fmtShort(d)}</b> — ${esc(lang==="fa"?ms.fa:ms.de)}<br><span class="small">${esc(lang==="fa"?ms.de:ms.fa)}</span></span></label>`;}).join("")}</div>
+    <p class="small">${lang==="fa"?"تیک‌ها در همین مرورگر ذخیره می‌شوند. فایل تقویم، برنامه هفتگی و همه موعدها را با یادآوری داخل تقویم گوشی می‌گذارد.":"Häkchen werden in diesem Browser gespeichert. Die Kalenderdatei legt Wochenplan und alle Meilensteine mit Erinnerung in den Handy-Kalender."}</p>
+  </section>
+  ${overallProgressPanel()}`;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
 function renderDashboard(){
   const acc=state.answered?Math.round(state.correct/state.answered*100):0;
   $("#view").innerHTML=`
@@ -283,6 +825,8 @@ function renderDashboard(){
     <div class="stat glass"><strong>${state.mistakes.length}</strong><span>${t("mistakeCount")}</span></div>
   </section>
   ${timePlanPanel()}
+  ${overallProgressPanel()}
+  ${sectionsPanel()}
   <section class="grid">${dashboardCards()}</section>
   <section class="panel glass" style="margin-top:18px">
     <h3>⚡ ${lang==="fa"?"فرمول‌های قدرت":"Power-Formeln"}</h3>
@@ -677,7 +1221,7 @@ function gradeCard(g){
   if(cal){cal.n++;if(g===2)cal.ok++;}
   if(g===2)state.xp+=8+(scheduled?.level||0)*2; /* mastery XP grows with interval */
   else if(g===1)state.xp+=3;
-  record("cards",g===2,g===0?{id:c.id,promptFa:c.frontFa,promptDe:c.frontDe,answerText:c.back}:null,g===0?t("unknown"):"",{skipSrs:true});
+  record("cards",g===2,g===0?{id:c.id,category:c.category||"cards",promptFa:c.frontFa,promptDe:c.frontDe,answerText:c.back}:null,g===0?t("unknown"):"",{skipSrs:true});
   if(g===0){
     /* successive relearning inside the same session */
     const retry={...c,retry:true};
@@ -1332,7 +1876,7 @@ function statsRows(obj){
     pct:v.answered?Math.round(v.correct/v.answered*100):0})).sort((a,b)=>b.answered-a.answered);
 }
 function categoryLabel(id){
-  const map={stgb:"StGB جرم‌ها",bgb:"BGB مدنی",recht:"Rechtfertigung دلیل موجه",owi:"Ordnungswidrigkeit تخلف اداری",story:"Story داستان موقعیتی",situation:"Situation رفتار موقعیتی",konzept:"Konzept طرح امنیتی",kunde:"Kunde مشتری",wiso:"WiSo اقتصاد و اجتماع",grammar:"Grammatik گرامر",vocab:"Wortschatz واژگان",writing:"Schreiben نوشتن",cards:"Lernkarten فلش‌کارت",daily:"Daily روزانه",exam:"Prüfung امتحان",sentence:"Satzbau جمله‌سازی",muster:"Musterfragen نمونه سؤالات",mixed:"Gemischt ترکیبی"};
+  const map={stgb:"StGB جرم‌ها",bgb:"BGB مدنی",recht:"Rechtfertigung دلیل موجه",owi:"Ordnungswidrigkeit تخلف اداری",story:"Story داستان موقعیتی",situation:"Situation رفتار موقعیتی",konzept:"Konzept طرح امنیتی",kunde:"Kunde مشتری",wiso:"WiSo اقتصاد و اجتماع",grammar:"Grammatik گرامر",vocab:"Wortschatz واژگان",spelling:"Rechtschreibung املا",writing:"Schreiben نوشتن",cards:"Lernkarten فلش‌کارت",daily:"Daily روزانه",exam:"Prüfung امتحان",sentence:"Satzbau جمله‌سازی",muster:"Musterfragen نمونه سؤالات",mixed:"Gemischt ترکیبی"};
   return map[id]||id;
 }
 function dailySeries(days=14){
@@ -1383,7 +1927,7 @@ function repairDrill(category){
     bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),story:()=>startQuiz("story",storyQuestions()),
     situation:()=>startQuiz("story",storyQuestions()),wiso:()=>startQuiz("exam",wisoQuestions()),
-    grammar:()=>go("grammar"),vocab:()=>go("vocab"),writing:()=>go("writing"),konzept:()=>go("konzept"),
+    grammar:()=>go("grammar"),vocab:()=>go("vocab"),spelling:()=>go("spelling"),writing:()=>go("writing"),konzept:()=>go("konzept"),
     kunde:()=>go("kunde"),cards:()=>go("cards"),sentence:()=>go("sentence"),muster:()=>go("muster")};
   (map[category]||(()=>go("mistakes")))();
 }
@@ -1432,6 +1976,7 @@ function renderStats(){
     <div class="stat glass"><strong>🔥 ${state.streak||0}</strong><span>${t("streak")}</span></div>
   </section>
   ${reminderBanner()}
+  ${overallProgressPanel()}
   ${successChart()}
   ${weaknessPanel()}
   ${planPanel()}
@@ -1891,3 +2436,363 @@ function drawDefinitionList(){
       <div class="sentence de" dir="ltr">✍️ ${esc(x.sentence||"")}</div>
     </article>`).join("")||`<p>${lang==="fa"?"چیزی پیدا نشد.":"Nichts gefunden."}</p>`}</div>`;
 }
+
+
+/* ---------- Rechtschreibung: spelling test for important exam words ---------- */
+const SPELLING_WORDS=[
+["vorläufige Festnahme","بازداشت موقت توسط مردم/نگهبان","دزد تازه از مغازه فرار می‌کند و هویتش معلوم نیست؛ او را موقت نگه می‌داری و پلیس را خبر می‌کنی."],
+["Rechtfertigungsgrund","دلیل موجه قانونی","دفاع مشروع داری، پس کارت غیرقانونی نیست؛ دلیل قانونی‌ات را در امتحان می‌نویسی."],
+["Sicherheitskonzept","طرح امنیتی","برای یک ساختمان، خطرها، هدف حفاظت و اقدام‌ها را در یک طرح کامل می‌نویسی."],
+["Gefährdung","به خطر افتادن / میزان خطر","درِ باز انبار در شب، خطر سرقت را بالا می‌برد."],
+["Maßnahmen","اقدام‌ها","دوربین، قفل و گشت؛ همه اقدام‌های حفاظتی‌اند."],
+["dokumentieren","ثبت و مستند کردن","بعد از حادثه، زمان و اتفاق را دقیق در گزارش می‌نویسی."],
+["unverzüglich","فوراً، بدون تأخیر","بعد از نگه‌داشتن مجرم، بدون تأخیر به پلیس زنگ می‌زنی."],
+["Tatbestand","عناصر قانونی جرم","اول چک می‌کنی اتفاق با تعریف قانون جور است یا نه."],
+["Rechtswidrigkeit","غیرقانونی بودن عمل","اگر دلیل موجه نباشد، عمل غیرقانونی است."],
+["Schuldunfähigkeit","نداشتن مسئولیت کیفری","کودک زیر ۱۴ سال مسئولیت کیفری ندارد."],
+["Hausfriedensbruch","ورود/ماندن غیرمجاز در ملک دیگری","بعد از اخطار صاحب مغازه، فرد بیرون نمی‌رود."],
+["Unterschlagung","تصاحب مال پیدا‌شده/امانی","کیف پیدا‌شده را برای خودت نگه می‌داری."],
+["Sachbeschädigung","خسارت زدن به مال دیگری","شیشه مغازه را عمداً می‌شکنند."],
+["Körperverletzung","آسیب بدنی","یک نفر به صورت دیگری مشت می‌زند و بینی‌اش خون می‌آید."],
+["Bedrohung","تهدید","مرد می‌گوید: فردا تو را می‌کشم."],
+["Nötigung","اجبار با زور یا تهدید","با تهدید، دیگری را مجبور به کاری می‌کنند."],
+["Erpressung","اخاذی / باج‌گیری","می‌گوید پول بده وگرنه عکس‌ها را منتشر می‌کنم."],
+["Betrug","کلاهبرداری","با دروغ، پول مردم را می‌گیرد."],
+["Raub","زورگیری / سرقت با خشونت","با چاقو پول صندوق را می‌گیرد."],
+["Diebstahl","سرقت","مخفیانه تلفن را از کیف برمی‌دارد."],
+["Notwehr","دفاع مشروع","حمله همین حالا ادامه دارد و از خودت دفاع می‌کنی."],
+["Notstand","وضعیت اضطراری","برای نجات جان، شیشه درِ همسایه را می‌شکنی."],
+["Besitzdiener","نگه‌دارنده مال برای دیگری","نگهبان درها را برای صاحب ساختمان کنترل می‌کند؛ مالک نیست."],
+["Schadensersatz","جبران خسارت","صاحب مغازه پول شیشه شکسته را می‌خواهد."],
+["Ordnungswidrigkeit","تخلف اداری","پارک ممنوع است؛ جریمه دارد، زندان ندارد."],
+["Bußgeld","جریمه اداری","اداره برای تخلف، جریمه پولی می‌فرستد."],
+["Kundengespräch","گفت‌وگو با مشتری","نیاز مشتری را می‌پرسی و طرح امنیتی پیشنهاد می‌دهی."],
+["Deeskalation","آرام‌سازی تنش","با صدای آرام و فاصله، دعوا را کم می‌کنی."],
+["Alarmierung","خبر کردن / به صدا درآوردن هشدار","در خطر، پلیس یا آتش‌نشانی را خبر می‌کنی."],
+["Evakuierung","تخلیه ساختمان","هنگام آتش، همه را از ساختمان بیرون می‌بری."],
+["Brandschutz","حفاظت در برابر آتش","راه خروج، خاموش‌کننده و هشدار آتش را کنترل می‌کنی."],
+["Erste Hilfe","کمک‌های اولیه","فرد بیهوش است؛ ۱۱۲ و اقدام نجات‌بخش انجام می‌دهی."],
+["Arbeitszeitgesetz","قانون ساعت کار","شیفت خیلی طولانی و بدون استراحت، خلاف این قانون است."],
+["Datenschutz","حفاظت از داده‌های شخصی","فیلم دوربین را بدون اجازه پخش نمی‌کنی."],
+["Videoüberwachung","نظارت تصویری / دوربین مداربسته","دوربین ورودی را زیر نظر داری."],
+["Zugangskontrolle","کنترل ورود","کارت و اجازه ورود افراد را بررسی می‌کنی."],
+["Streifengang","گشت‌زنی نگهبان","شب در محوطه راه می‌روی و درها را چک می‌کنی."],
+["Wachbuch","دفتر نگهبانی","اتفاق‌های شیفت را در دفتر می‌نویسی."],
+["Vorfallsbericht","گزارش حادثه","بعد از دعوا، گزارش کامل حادثه را می‌نویسی."],
+["der Vorgesetzte","سرپرست / مافوق","مشکل مهم را به سرپرستت خبر می‌دهی."],
+["Polizei","پلیس","در جرم و خطر فوری، ۱۱۰ را می‌گیری."],
+["Feuerwehr","آتش‌نشانی","آتش و دود می‌بینی و ۱۱۲ را می‌گیری."],
+["Rettungsdienst","خدمات اورژانس","فرد زخمی به آمبولانس نیاز دارد."],
+["Straftat","جرم کیفری","سرقت و زورگیری جرم‌اند و مجازات دارند."],
+["Schuld","مسئولیت کیفری / تقصیر","در مرحله سوم TRS، عمد و مسئولیت را بررسی می‌کنی."],
+["Vorsatz","عمد","فرد می‌داند و عمداً کار را انجام می‌دهد."],
+["Fahrlässigkeit","بی‌احتیاطی / سهل‌انگاری","نردبان را بد می‌گذارد و همکارش زخمی می‌شود."],
+["Versuch","شروع به جرم / تلاش ناموفق","قفل را می‌شکند ولی قبل از سرقت فرار می‌کند."],
+["Anstiftung","تحریک دیگری به جرم","به دوستش می‌گوید برو دزدی کن."],
+["Beihilfe","کمک به جرم دیگری","برای دزد، نردبان نگه می‌دارد."],
+["Mittäterschaft","مشارکت در جرم","دو نفر با هم و با نقش مشترک جرم می‌کنند."],
+["Unterlassen","ترک فعل / انجام ندادن وظیفه","می‌تواند کمک کند ولی هیچ کاری نمی‌کند."],
+["Einwilligung","رضایت","برای گشتن کیف، رضایت صاحب کیف لازم است."],
+["Hausrecht","حق صاحب ملک","صاحب ساختمان می‌تواند فرد مزاحم را بیرون کند."],
+["Besitz","تصرف / در اختیار داشتن","کیف الان دست توست، حتی اگر مال تو نباشد."],
+["Eigentum","مالکیت","خانه مال صاحب‌خانه است."],
+["Besitzwehr","دفاع از تصرف","دزد کیف را می‌کشد و تو همان لحظه جلویش را می‌گیری."],
+["Selbsthilfe","خود‌یاری قانونی محدود","بدهکار در حال فرار است و راه دیگری برای گرفتن حق نیست."],
+["Notwehrüberschreitung","زیاده‌روی در دفاع مشروع","حمله تمام شده ولی باز هم مهاجم را می‌زنی."],
+["entschuldigender Notstand","اضطرار عذرآورنده","از ترس جان خودت، کار اشتباه می‌کنی؛ موضوع مسئولیت است."],
+["gegenwärtiger Angriff","حمله فعلی و در حال انجام","مشت همین حالا به سمتت می‌آید."],
+["Verhältnismäßigkeit","تناسب اقدام","اقدامت باید به اندازه خطر باشد، نه بیشتر."],
+["Erforderlichkeit","ضرورت اقدام","فقط اقدامی را انجام می‌دهی که برای دفع خطر لازم است."],
+["Gefahr","خطر","دود و آتش یعنی خطر فوری."],
+["Täter","مجرم / انجام‌دهنده جرم","مجرم بعد از سرقت فرار می‌کند."],
+["Zeuge","شاهد","شاهد دعوا را دیده و به پلیس می‌گوید."],
+["Waffe","سلاح","چاقو و اسلحه، فاصله و پلیس می‌خواهد."],
+["Messer","چاقو","مرد با چاقو تهدید می‌کند؛ نزدیک نمی‌شوی."],
+["Drohung","تهدید کردن","با حرف، دیگری را می‌ترساند."],
+["Gewalt","خشونت / زور","با هل‌دادن و زدن، پول را می‌گیرد."],
+["Widerstand","مقاومت","مجرم هنگام نگه‌داشتن، مقاومت می‌کند."],
+["Fluchtgefahr","خطر فرار","مجرم تازه جرم کرده و می‌خواهد فرار کند."],
+["Identität","هویت","نام و مشخصات فرد معلوم نیست."],
+["Festnahme","بازداشت / نگه‌داشتن مجرم","پلیس مجرم را بازداشت می‌کند."],
+["Durchsuchung","بازرسی / گشتن","گشتن بدن و کیف کار پلیس است، نه نگهبان."],
+["Taschenkontrolle","کنترل کیف","فقط با رضایت صاحب کیف، داخلش را نگاه می‌کنی."],
+["Verdacht","شک / ظن","فقط شک داری؛ هنوز جرم تازه ندیده‌ای."],
+["Beweismittel","مدرک / دلیل جرم","فیلم دوربین و چاقو را برای پلیس نگه می‌داری."],
+["Strafanzeige","شکایت کیفری","بعد از سرقت، نزد پلیس شکایت ثبت می‌شود."],
+["Ermittlung","تحقیق و بررسی پلیس","پلیس شاهدها و فیلم‌ها را بررسی می‌کند."],
+["Behörde","اداره دولتی","جریمه تخلف اداری از اداره می‌آید."],
+["Ordnungsamt","اداره نظم شهری","تخلف پارک و نظم عمومی را پیگیری می‌کند."],
+["Verstoß","تخلف / نقض قانون","بدون اجازه وارد منطقه ممنوع می‌شود."],
+["Bußgeldbescheid","برگ جریمه اداری","نامه جریمه با مبلغ و مهلت پرداخت می‌رسد."],
+["Arbeitsvertrag","قرارداد کار","حقوق و ساعت کار در قرارداد نوشته شده است."],
+["Kündigung","فسخ قرارداد کار","فسخ باید کتبی باشد."],
+["Sozialversicherung","بیمه اجتماعی","بیمه درمان، بازنشستگی و بیکاری را پوشش می‌دهد."],
+["Betriebsrat","شورای کارکنان","نماینده کارکنان در شرکت است."],
+["Tarifvertrag","قرارداد تعرفه‌ای کار","حقوق و ساعت کار یک صنف را تنظیم می‌کند."],
+["Arbeitszeit","ساعت کار","شیفت تو هشت ساعت است."],
+["Ruhezeit","زمان استراحت بین شیفت‌ها","بعد از شیفت شب، استراحت قانونی لازم است."],
+["Mindestlohn","حداقل دستمزد","کارفرما نمی‌تواند کمتر از حداقل قانونی بدهد."],
+["Schutzziel","هدف حفاظت","اول جان افراد، بعد مال و ساختمان."],
+["Risikoanalyse","تحلیل خطر","خطرها را پیدا و اندازه‌شان را حساب می‌کنی."],
+["Risikobewertung","ارزیابی خطر","احتمال و خسارت را در ماتریس ریسک می‌گذاری."],
+["Eintrittswahrscheinlichkeit","احتمال وقوع","چقدر ممکن است سرقت اتفاق بیفتد؟"],
+["Schadensausmaß","میزان خسارت","اگر آتش بگیرد، خسارت چقدر بزرگ است؟"],
+["Kontrollgang","گشت کنترل","درها، پنجره‌ها و راه‌های خروج را چک می‌کنی."],
+["Schließdienst","خدمات قفل‌کردن ساختمان","شب همه درها را قفل و ثبت می‌کنی."],
+["Schlüsselverwaltung","مدیریت کلیدها","کلیدها را با امضا تحویل می‌دهی و پس می‌گیری."],
+["Alarmanlage","سیستم هشدار","درِ انبار باز می‌شود و آژیر به صدا درمی‌آید."],
+["Brandmeldeanlage","سیستم اعلام حریق","دود را تشخیص می‌دهد و هشدار آتش می‌فرستد."],
+["Feuerlöscher","کپسول آتش‌نشانی","آتش کوچک را با کپسول خاموش می‌کنی."],
+["Notausgang","خروج اضطراری","راه خروج اضطراری همیشه باید باز باشد."],
+["Fluchtweg","مسیر فرار از خطر","مسیر خروج را از وسیله خالی نگه می‌داری."],
+["Sammelplatz","محل تجمع بعد از تخلیه","بعد از خروج، همه در محل تجمع جمع می‌شوند."],
+["Bewusstlosigkeit","بیهوشی","فرد جواب نمی‌دهد و نفسش را چک می‌کنی."],
+["Wiederbelebung","احیای قلبی","اگر نفس نمی‌کشد، ماساژ قلبی شروع می‌کنی."],
+["Blutung","خونریزی","روی زخم فشار می‌آوری و کمک خبر می‌کنی."],
+["Verletzung","آسیب / جراحت","دست همکارت بریده و زخمی شده است."],
+["Notruf","تماس اضطراری","۱۱۲ برای آتش و اورژانس، ۱۱۰ برای پلیس."],
+["Schichtübergabe","تحویل شیفت","اتفاق‌های شیفت را به نگهبان بعدی می‌گویی."],
+["Dienstplan","برنامه شیفت کاری","می‌بینی چه کسی شب و چه کسی روز کار می‌کند."],
+["Sicherheitskraft","نیروی امنیتی / نگهبان","تو به‌عنوان نیروی امنیتی از افراد و ساختمان حفاظت می‌کنی."],
+["Objektschutz","حفاظت از ساختمان/محل","از یک کارخانه یا ساختمان نگهبانی می‌کنی."],
+["Veranstaltungsschutz","امنیت مراسم","در کنسرت، ورود و جمعیت را کنترل می‌کنی."],
+["Personenschutz","حفاظت از شخص","از یک فرد مهم محافظت می‌کنی."],
+["Werkschutz","حراست کارخانه","دروازه و محوطه کارخانه را کنترل می‌کنی."],
+["Besucherkontrolle","کنترل بازدیدکنندگان","نام و کارت مهمان‌ها را ثبت می‌کنی."],
+["Ausweiskontrolle","کنترل کارت شناسایی","کارت شناسایی فرد را بررسی می‌کنی."],
+["Fahrzeugkontrolle","کنترل خودرو","خودروهای ورودی کارخانه را بررسی می‌کنی."],
+["Gelände","محوطه","شب محوطه شرکت را گشت می‌زنی."],
+["Zaunanlage","حصار / فنس محوطه","سوراخ حصار را گزارش می‌دهی."],
+["Beleuchtung","روشنایی","چراغ محوطه تاریک، خطر را بالا می‌برد."],
+["Überwachung","نظارت","ورودی و دوربین‌ها را زیر نظر داری."],
+["Aufzeichnung","ضبط فیلم/صدا","فیلم دوربین برای پلیس نگه داشته می‌شود."],
+["Berechtigung","مجوز / حق دسترسی","فقط افراد مجاز وارد اتاق سرور می‌شوند."],
+["Zutrittsberechtigung","مجوز ورود","کارت تو اجازه ورود به بخش را می‌دهد."],
+["Hausverbot","ممنوعیت ورود به ساختمان","فرد مزاحم دیگر حق ورود ندارد."],
+["Platzverweis","دستور ترک محل","پلیس به فرد می‌گوید محل را ترک کند."],
+["Beschwerde","شکایت مشتری","مشتری از رفتار نگهبان شکایت می‌کند."],
+["Einwand","اعتراض مشتری","مشتری می‌گوید قیمت طرح امنیتی زیاد است."],
+["Angebot","پیشنهاد قیمت","قیمت و خدمات را کتبی به مشتری می‌دهی."],
+["Kostenberechnung","محاسبه هزینه","ساعت نگهبان و دستمزد را حساب می‌کنی."],
+["Personalbedarf","نیاز نیروی انسانی","برای پست ۲۴/۷ چند نفر لازم است؟"],
+["Schichtdienst","کار شیفتی","روز، شب و آخر هفته شیفت داری."],
+["Nachtschicht","شیفت شب","از شب تا صبح نگهبانی می‌دهی."],
+["Zuverlässigkeit","قابل اعتماد بودن","مشتری به نگهبان قابل اعتماد نیاز دارد."],
+["Verantwortung","مسئولیت","در شیفت، مسئولیت امنیت با توست."],
+["Aufmerksamkeit","توجه و هوشیاری","صدای عجیب را زود متوجه می‌شوی."],
+["Beobachtung","مشاهده دقیق","رفتار فرد مشکوک را زیر نظر می‌گیری."],
+["Meldung","گزارش دادن","خطر را فوراً به سرپرست گزارش می‌دهی."]
+].map((x,i)=>({id:"spelling-"+i,word:x[0],fa:x[1],storyFa:x[2]}));
+let spellingSession=null;
+function spellingStats(){state.spelling={...defaultState().spelling,...(state.spelling||{})};return state.spelling;}
+function spellingDueWords(){const now=Date.now();return SPELLING_WORDS.filter(w=>state.srs[w.id]&&(state.srs[w.id].lapses||0)>0&&state.srs[w.id].due<=now);}
+function spellingMastered(){return SPELLING_WORDS.filter(w=>(state.srs[w.id]?.level||0)>=3).length;}
+function cleanSpelling(x){return String(x||"").trim().replace(/\s+/g," ");}
+function spellingAlign(typed,target){
+  const a=[...typed],b=[...target],n=a.length,m=b.length;
+  const dp=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=0;i<=n;i++)dp[i][0]=i;
+  for(let j=0;j<=m;j++)dp[0][j]=j;
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)
+    dp[i][j]=Math.min(dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1),dp[i-1][j]+1,dp[i][j-1]+1);
+  const ops=[];let i=n,j=m;
+  while(i>0||j>0){
+    if(i>0&&j>0&&dp[i][j]===dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1)){
+      ops.unshift({type:a[i-1]===b[j-1]?"match":"sub",typed:a[i-1],target:b[j-1]});i--;j--;
+    }else if(i>0&&dp[i][j]===dp[i-1][j]+1){
+      ops.unshift({type:"extra",typed:a[i-1],target:""});i--;
+    }else{
+      ops.unshift({type:"missing",typed:"",target:b[j-1]});j--;
+    }
+  }
+  return ops;
+}
+function spellingHints(typed,target){
+  const hints=[];
+  if(typed.toLowerCase()===target.toLowerCase()&&typed!==target)
+    hints.push(lang==="fa"?"🔠 حروف درست‌اند، ولی بزرگ و کوچک مهم است: اسم‌های آلمانی با حرف بزرگ شروع می‌شوند.":"🔠 Buchstaben richtig, aber Groß-/Kleinschreibung: Deutsche Nomen schreibt man groß.");
+  const pairs=[["ae","ä"],["oe","ö"],["ue","ü"],["ss","ß"]];
+  pairs.forEach(([plain,special])=>{
+    if(target.toLowerCase().includes(special)&&typed.toLowerCase().includes(plain))
+      hints.push(lang==="fa"?`✏️ در امتحان «${special}» بنویس، نه «${plain}».`:`✏️ In der Prüfung „${special}“ schreiben, nicht „${plain}“.`);
+  });
+  [["a","ä"],["o","ö"],["u","ü"]].forEach(([plain,special])=>{
+    if(target.includes(special)&&!typed.includes(special)&&!hints.some(h=>h.includes(special)))
+      hints.push(lang==="fa"?`👀 دو نقطه روی «${special}» را فراموش نکن؛ «${plain}» با «${special}» فرق دارد.`:`👀 Die Punkte auf „${special}“ nicht vergessen; „${plain}“ ist nicht „${special}“.`);
+  });
+  if(target.includes("ß")&&!typed.includes("ß")&&!hints.some(h=>h.includes("ß")))
+    hints.push(lang==="fa"?"👀 حرف «ß» را دقیق بنویس؛ با s یا ss یکی نیست.":"👀 Das „ß“ exakt schreiben; es ist nicht s oder ss.");
+  if(target.includes("sch")&&!typed.toLowerCase().includes("sch"))
+    hints.push(lang==="fa"?"🧩 تکه «sch» را مثل یک صدا حفظ کن: s + c + h.":"🧩 „sch“ als einen Laut merken: s + c + h.");
+  if(target.includes("ie")&&typed.toLowerCase().includes("ei"))
+    hints.push(lang==="fa"?"🧩 اینجا «ie» است، نه «ei»؛ ترتیب حروف را چک کن.":"🧩 Hier steht „ie“, nicht „ei“; Reihenfolge prüfen.");
+  return hints;
+}
+function spellingDiffHtml(typed,target){
+  const ops=spellingAlign(typed,target);
+  const counts={sub:0,extra:0,missing:0};
+  ops.forEach(o=>{if(counts[o.type]!==undefined)counts[o.type]++;});
+  const cell=(ch,cls,title)=>`<span class="spell-cell ${cls}" title="${esc(title)}">${ch===" "?"␣":esc(ch||"·")}</span>`;
+  const typedRow=ops.map(o=>cell(o.typed,o.type==="match"?"spell-ok":o.type==="missing"?"spell-gap":"spell-bad",
+    o.type==="match"?"richtig":o.type==="missing"?"fehlt":"falsch")).join("");
+  const targetRow=ops.map(o=>cell(o.target,o.type==="match"?"spell-ok":o.type==="extra"?"spell-gap":"spell-fix",
+    o.type==="match"?"richtig":o.type==="extra"?"zu viel":"so ist es richtig")).join("");
+  const hints=spellingHints(typed,target);
+  return `<div class="spelling-diff" dir="ltr">
+    <p class="small">${lang==="fa"?"نوشته تو":"Deine Schreibweise"}:</p><div class="spell-row">${typedRow}</div>
+    <p class="small">${lang==="fa"?"املای درست":"Richtige Schreibweise"}:</p><div class="spell-row">${targetRow}</div>
+    <p>❌ ${counts.sub} ${lang==="fa"?"حرف اشتباه":"falsche Buchstaben"} · ➖ ${counts.missing} ${lang==="fa"?"حرف جاافتاده":"fehlende Buchstaben"} · ➕ ${counts.extra} ${lang==="fa"?"حرف اضافه":"zu viele Buchstaben"}</p>
+    ${hints.map(h=>`<p>${esc(h)}</p>`).join("")}
+  </div>`;
+}
+function renderSpellingHome(){
+  const st=spellingStats(),due=spellingDueWords();
+  const firstAcc=(state.modes.spelling&&state.modes.spelling.answered)?Math.round(state.modes.spelling.correct/state.modes.spelling.answered*100):0;
+  $("#view").innerHTML=`
+  <section class="hero glass"><div class="badge">✏️ ${t("spelling")} · <span class="de" dir="ltr">Rechtschreibung</span></div>
+    <h2>${lang==="fa"?"کلمات مهم را دقیق بنویس، مثل امتحان":"Wichtige Wörter exakt schreiben, wie in der Prüfung"}</h2>
+    <p>${lang==="fa"?`معنی فارسی و داستان را می‌بینی، کلمه آلمانی را تایپ می‌کنی. اگر غلط باشد، حرف‌به‌حرف نشان می‌دهم کجا اشتباه، جاافتاده یا اضافه است و تا درست ننویسی همان کلمه تکرار می‌شود. ${SPELLING_WORDS.length} کلمه مهم امتحان.`:`Persische Bedeutung und Geschichte sehen, deutsches Wort tippen. Bei Fehlern zeige ich Buchstabe für Buchstabe, was falsch, fehlend oder zu viel ist, und das Wort wird wiederholt, bis es richtig geschrieben ist. ${SPELLING_WORDS.length} wichtige Prüfungswörter.`}</p>
+    <div class="actions">
+      <button class="gold-btn big-btn" onclick="startSpelling(15)">✏️ ${lang==="fa"?"شروع تست املا، ۱۵ کلمه":"Rechtschreibtest starten, 15 Wörter"}</button>
+      ${due.length?`<button class="ghost-btn big-btn" onclick="startSpelling(${Math.min(20,due.length)},true)">🔁 ${lang==="fa"?`فقط غلط‌های سررسیدشده (${due.length})`:`Nur fällige Fehler (${due.length})`}</button>`:""}
+      <button class="ghost-btn big-btn" onclick="startSpelling(30)">🔥 ${lang==="fa"?"تمرین قدرتی، ۳۰ کلمه":"Power-Training, 30 Wörter"}</button>
+    </div>
+  </section>
+  <section class="stats">
+    <div class="stat glass"><strong>${SPELLING_WORDS.length}</strong><span>${lang==="fa"?"کلمه مهم":"wichtige Wörter"}</span></div>
+    <div class="stat glass"><strong>${firstAcc}%</strong><span>${lang==="fa"?"درست در تلاش اول":"richtig beim ersten Versuch"}</span></div>
+    <div class="stat glass"><strong>🔥 ${st.streak||0}</strong><span>${lang==="fa"?"زنجیره درست":"richtige Serie"} · 🏆 ${st.bestStreak||0}</span></div>
+    <div class="stat glass"><strong>${due.length}</strong><span>${lang==="fa"?"غلط سررسیدشده امروز":"heute fällige Fehler"}</span></div>
+    <div class="stat glass"><strong>${spellingMastered()}</strong><span>${lang==="fa"?"کلمه مسلط‌شده":"gemeisterte Wörter"}</span></div>
+  </section>
+  <section class="panel glass">
+    <h3>👀 ${lang==="fa"?"قانون‌های طلایی املا":"Goldene Rechtschreibregeln"}</h3>
+    <p>${lang==="fa"?"اسم‌ها با حرف بزرگ: <b dir=\"ltr\">die Polizei, der Täter, das Hausrecht</b>. دو نقطه‌ها مهم‌اند: <b dir=\"ltr\">ä ö ü</b> و حرف <b dir=\"ltr\">ß</b> را دقیق بنویس، نه ss. تکه‌های پرتکرار را حفظ کن: <b dir=\"ltr\">sch, ch, ie, ei, -ung, -heit, -keit, -schaft</b>. کلمه بلند را تکه‌تکه کن: <b dir=\"ltr\">Sicherheits-konzept, Rechts-fertigungs-grund, vor-läufige Fest-nahme</b>.":"Nomen groß: <b>die Polizei, der Täter, das Hausrecht</b>. Umlaute <b>ä ö ü</b> und <b>ß</b> exakt schreiben, nicht ss. Häufige Teile merken: <b>sch, ch, ie, ei, -ung, -heit, -keit, -schaft</b>. Lange Wörter teilen: <b>Sicherheits-konzept, Rechts-fertigungs-grund, vor-läufige Fest-nahme</b>."}</p>
+  </section>
+  <section class="panel glass">
+    <h3>📚 ${lang==="fa"?"بانک کلمات برای مطالعه":"Wortbank zum Lernen"}</h3>
+    <label for="spellingSearch">🔎 ${lang==="fa"?"جست‌وجو فارسی یا آلمانی":"Suche Persisch oder Deutsch"}</label>
+    <input type="text" id="spellingSearch" placeholder="Festnahme / بازداشت / Gefahr / خطر" oninput="drawSpellingBank()">
+    <div id="spellingBank"></div>
+  </section>`;
+  drawSpellingBank();
+}
+function drawSpellingBank(){
+  const raw=$("#spellingSearch")?.value||"",q=normalizeDe(raw);
+  const rows=SPELLING_WORDS.filter(w=>!q||normalizeDe(w.word).includes(q)||w.fa.includes(raw)||w.storyFa.includes(raw));
+  $("#spellingBank").innerHTML=`<p class="small">${rows.length} ${lang==="fa"?"کلمه":"Wörter"}</p><div class="list">
+    ${rows.map(w=>`<article class="mistake"><h3 class="de" dir="ltr">🇩🇪 ${esc(w.word)}</h3>
+      <p>🇮🇷 ${esc(w.fa)}</p><p class="small">🎬 ${esc(w.storyFa)}</p>
+      <p class="small">📅 ${lang==="fa"?"مرور بعدی":"Nächste Wiederholung"}: ${esc(dueLabel(state.srs[w.id]?.due))}</p></article>`).join("")}</div>`;
+}
+function startSpelling(count=15,onlyDue=false){
+  const due=spellingDueWords(),fresh=SPELLING_WORDS.filter(w=>!state.srs[w.id]);
+  const pool=onlyDue?shuffle(due):shuffle([...due,...fresh,...SPELLING_WORDS])
+    .filter((w,i,a)=>a.findIndex(x=>x.id===w.id)===i);
+  spellingSession={queue:pool.slice(0,count).map(w=>({word:w,tries:0,hadWrong:false,requeued:false,recorded:false})),
+    total:Math.min(count,pool.length),done:0,firstTry:0,points:0,streak:0,bestStreak:0,phase:"answer",lastTyped:""};
+  renderSpelling();
+}
+function renderSpelling(){
+  const s=spellingSession,item=s&&s.queue[0];
+  if(!item){
+    const pct=s.total?Math.round(s.firstTry/s.total*100):0;
+    $("#view").innerHTML=`<section class="hero glass center"><div style="font-size:72px">🏆✏️</div>
+      <h2>${t("finished")} · ${pct}%</h2>
+      <p>${lang==="fa"?`از ${s.total} کلمه، ${s.firstTry} کلمه را در تلاش اول درست نوشتی. امتیاز: ${s.points} · بهترین زنجیره: 🔥 ${s.bestStreak}. غلط‌ها با تکرار هوشمند برمی‌گردند.`:`Von ${s.total} Wörtern hast du ${s.firstTry} beim ersten Versuch richtig geschrieben. Punkte: ${s.points} · beste Serie: 🔥 ${s.bestStreak}. Fehler kommen mit SRS zurück.`}</p>
+      <div class="progress"><i style="width:${pct}%"></i></div>
+      <div class="actions center-actions">
+        <button class="gold-btn big-btn" onclick="startSpelling(15)">↺ ${t("again")}</button>
+        <button class="ghost-btn big-btn" onclick="renderSpellingHome()">✏️ ${t("spelling")}</button>
+        <button class="ghost-btn big-btn" onclick="go('stats')">📊 ${t("stats")}</button>
+      </div></section>`;
+    return;
+  }
+  const w=item.word,letters=w.word.replace(/ /g,"").length;
+  $("#view").innerHTML=`<section class="panel glass spelling-panel">
+    <div class="mode-head"><div><span class="badge">✏️ ${t("spelling")} · <span class="de" dir="ltr">Rechtschreibung</span></span>
+      <h2>${s.done+1} ${t("of")} ${s.total}</h2></div>
+      <div class="timer">⭐ ${s.points} · 🔥 ${s.streak}</div></div>
+    <div class="progress"><i style="width:${s.total?s.done/s.total*100:0}%"></i></div>
+    <p class="retrieval-note">${lang==="fa"?"اول از حافظه بنویس؛ جواب درست را قبل از تلاش نمی‌بینی.":"Zuerst aus dem Gedächtnis schreiben; die richtige Schreibweise siehst du erst nach dem Versuch."}</p>
+    <div class="story-box"><p>🇮🇷 <b>${esc(w.fa)}</b></p><p>🎬 ${esc(w.storyFa)}</p>
+      <p class="small de" dir="ltr">🇩🇪 Schreibe das deutsche Wort exakt. ${letters} Buchstaben${w.word.includes(" ")?", zwei Wörter":""}.</p></div>
+    <label for="spellingInput">✍️ ${lang==="fa"?"کلمه آلمانی را دقیق بنویس":"Deutsches Wort exakt schreiben"}</label>
+    <input type="text" id="spellingInput" class="de spelling-input" dir="ltr" lang="de"
+      autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+      placeholder="${lang==="fa"?"اینجا آلمانی بنویس...":"Hier auf Deutsch schreiben..."}"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();submitSpelling();}">
+    <div class="actions">
+      <button class="gold-btn big-btn" onclick="submitSpelling()">✅ ${t("check")}</button>
+      <button class="ghost-btn big-btn" onclick="spellingHint()">💡 ${lang==="fa"?"راهنما: حرف اول":"Tipp: erster Buchstabe"}</button>
+      <button class="ghost-btn big-btn" onclick="renderSpellingHome()">↩ ${t("spelling")}</button>
+    </div>
+    <div id="spellingHint"></div>
+    <div id="spellingFeedback"></div>
+  </section>`;
+  setTimeout(()=>$("#spellingInput")?.focus(),50);
+}
+function spellingHint(){
+  const item=spellingSession&&spellingSession.queue[0];if(!item)return;
+  const w=item.word.word;
+  const umlauts=[...w].filter(c=>"äöüÄÖÜß".includes(c));
+  $("#spellingHint").innerHTML=`<div class="feedback"><p>💡 ${lang==="fa"?"حرف اول":"Erster Buchstabe"}: <b class="de" dir="ltr">${esc(w[0])}…</b> · ${w.replace(/ /g,"").length} ${lang==="fa"?"حرف":"Buchstaben"}${umlauts.length?` · ${lang==="fa"?"حرف‌های ویژه":"Sonderbuchstaben"}: <b class="de" dir="ltr">${esc([...new Set(umlauts)].join(" "))}</b>`:""}</p></div>`;
+  $("#spellingInput")?.focus();
+}
+function submitSpelling(){
+  const s=spellingSession,item=s&&s.queue[0];if(!item||s.phase==="correct")return;
+  const w=item.word,typed=cleanSpelling($("#spellingInput")?.value||"");
+  if(!typed){$("#spellingFeedback").innerHTML=`<div class="feedback bad">⚠️ ${lang==="fa"?"اول کلمه را بنویس.":"Bitte zuerst das Wort schreiben."}</div>`;return;}
+  const st=spellingStats();st.attempts++;
+  if(typed===w.word){
+    const firstTry=item.tries===0&&!item.hadWrong;
+    st.correct++;
+    if(firstTry){st.firstTry++;s.firstTry++;st.streak=(st.streak||0)+1;s.streak++;s.points+=10;}
+    else{s.points+=item.requeued?2:4;st.streak=0;s.streak=0;}
+    st.bestStreak=Math.max(st.bestStreak||0,st.streak||0);
+    s.bestStreak=Math.max(s.bestStreak,s.streak);
+    if(!item.recorded){
+      item.recorded=true;
+      record("spelling",firstTry,{id:w.id,category:"spelling",keywords:w.word,
+        promptFa:"املای آلمانی این معنی را بنویس: "+w.fa,promptDe:"Schreibe das deutsche Wort: "+w.fa,
+        answerText:w.word},firstTry?"":s.lastTyped,{skipSrs:true});
+      scheduleSrs(w.id,firstTry?2:1);saveState();
+    }else{
+      scheduleSrs(w.id,firstTry?2:1);saveState();
+    }
+    s.phase="correct";
+    $("#spellingFeedback").innerHTML=`<div class="feedback good">
+      <h4>${firstTry?"🏆":"✅"} ${lang==="fa"?(firstTry?"آفرین! در تلاش اول دقیق نوشتی.":"درست شد! حالا این املا در ذهنت می‌ماند."):(firstTry?"Stark! Beim ersten Versuch exakt richtig.":"Richtig! Diese Schreibweise bleibt jetzt im Kopf.")}</h4>
+      <div class="sentence de" dir="ltr">🇩🇪 ${esc(w.word)}</div><p>🇮🇷 ${esc(w.fa)}</p>
+      <p class="small">📅 ${lang==="fa"?"مرور بعدی":"Nächste Wiederholung"}: ${esc(dueLabel(state.srs[w.id]?.due))}</p>
+      <div class="actions"><button class="gold-btn big-btn" onclick="nextSpelling()">${t("next")} →</button></div></div>`;
+    return;
+  }
+  item.tries++;item.hadWrong=true;s.lastTyped=typed;
+  st.streak=0;s.streak=0;
+  if(!item.recorded){
+    item.recorded=true;
+    record("spelling",false,{id:w.id,category:"spelling",keywords:w.word,
+      promptFa:"املای آلمانی این معنی را بنویس: "+w.fa,promptDe:"Schreibe das deutsche Wort: "+w.fa,
+      answerText:w.word},typed,{skipSrs:true});
+    scheduleSrs(w.id,0);saveState();
+  }else saveState();
+  s.phase="retry";
+  $("#spellingFeedback").innerHTML=`<div class="feedback bad">
+    <h4>🌱 ${lang==="fa"?"نزدیک شدی؛ حرف‌های قرمز را ببین و دوباره بنویس تا درست شود.":"Fast; sieh dir die roten Buchstaben an und schreibe es noch einmal, bis es richtig ist."}</h4>
+    ${spellingDiffHtml(typed,w.word)}
+    <p><b>${lang==="fa"?"حالا بدون نگاه‌کردن دوباره بنویس؛ بعد از درست‌نوشتن، کلمه آخر همین تمرین یک بار دیگر برمی‌گردد.":"Jetzt noch einmal ohne Abschreiben schreiben; nach der Korrektur kommt das Wort am Ende dieser Übung noch einmal zurück."}</b></p>
+  </div>`;
+  const input=$("#spellingInput");input.value="";input.focus();
+}
+function nextSpelling(){
+  const s=spellingSession,item=s&&s.queue.shift();if(!item)return;
+  s.done++;
+  if(item.hadWrong&&!item.requeued){
+    s.queue.push({word:item.word,tries:0,hadWrong:false,requeued:true,recorded:true});
+    s.total++;
+  }
+  s.phase="answer";s.lastTyped="";
+  renderSpelling();
+}
+
