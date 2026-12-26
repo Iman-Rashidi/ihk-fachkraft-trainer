@@ -33,7 +33,7 @@ Premium black-and-gold Persian/German learning platform by **Iman Rashidi** for 
 
 Open `index.html` in a browser, or publish this folder with GitHub Pages.
 
-No login. Progress, XP, streak, mistakes and flashcard repetition are stored locally in the browser with `localStorage`.
+No account or password. On first entry a bilingual Persian/German welcome/registration screen asks for first name, surname, email and address, with a skip option; the profile can be edited in the dashboard. Registration, progress, XP, streak, mistakes and flashcard repetition are stored only locally in the browser with `localStorage` and are not sent to a server.
 
 ## Files
 
@@ -117,10 +117,11 @@ Structure follows the official IHK examination for **Fachkraft für Schutz und S
 - **فارسی:** لینک را در Chrome اندروید باز کن، دکمه **«📲 نصب اپ»** بالای صفحه را بزن؛ اگر پنجره نصب نیامد: سه‌نقطه ⋮ ← «افزودن به صفحه اصلی» / «نصب برنامه» ← نصب. آیکون طلایی **IHK Trainer** روی گوشی می‌آید و برنامه بدون اینترنت هم کار می‌کند.
 - **Deutsch:** Link in Android Chrome öffnen und oben **„📲 App installieren“** tippen; sonst ⋮ Menü → „App installieren“ / „Zum Startbildschirm hinzufügen“. Die App läuft danach eigenständig und offline.
 - Dateien: `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png` (alle im Repository-Root hochladen).
+- **Update/Compact fix (20261226-2):** viewport `width=device-width, initial-scale=1, viewport-fit=cover`, compact grid header (buttons in their own small row, no title overlap), compact greeting/nav/cards for 360px phones, live clock boots immediately in `index.html` and in `app.js`, versioned CSS/JS URLs and service-worker cache `ihk-trainer-v2-20261226-2` with network-first app shell so an installed PWA updates instead of mixing new HTML with stale CSS/JS.
 
 ## Teilnahmebescheinigung
 
-- **🏅 Teilnahmebescheinigung / گواهی مشارکت:** after passing a module final exam (at least 70%) or the complete mock exam across all five Prüfungsbereiche under the IHK pass rules, the app creates an elegant white portrait A4 participation certificate (original IDK layout with globe watermark, dark-blue/gold wave, QR/ref. and round IDK seal), German text only, with **Iman Rashidi**, course **Fachkraft für Schutz und Sicherheit**, section, **Kurs**, **Dauer (16 Wochen)**, **Unterrichtsstunden (132 Stunden)**, course start (when recorded) and issue date, all five **Inhalte** (Situationsgerechtes Verhalten und Handeln; Anwendung von Rechtsgrundlagen für Sicherheitsdienste; Konzepte für Schutz und Sicherheit; Wirtschafts- und Sozialkunde; Sicherheitsorientiertes Kundengespräch), score /100, grade, unique stored certificate number in the format `IR-IHK-2026-XXXXXX`, verification code, QR code and verification link.
+- **🏅 Teilnahmebescheinigung / گواهی مشارکت:** after passing a module final exam (at least 70%) or the complete mock exam across all five Prüfungsbereiche under the IHK pass rules, the app creates an elegant white portrait A4 participation certificate (original IDK layout with globe watermark, dark-blue/gold wave, QR/ref. and round IDK seal), German text only, with the registered participant name, course **Fachkraft für Schutz und Sicherheit**, section, **Kurs**, **Dauer (16 Wochen)**, **Unterrichtsstunden (132 Stunden)**, course start (when recorded) and issue date, all five **Inhalte** (Situationsgerechtes Verhalten und Handeln; Anwendung von Rechtsgrundlagen für Sicherheitsdienste; Konzepte für Schutz und Sicherheit; Wirtschafts- und Sozialkunde; Sicherheitsorientiertes Kundengespräch), score /100, grade, unique stored certificate number in the format `IR-IHK-2026-XXXXXX`, verification code, QR code and verification link.
 - Certificates are stored in `localStorage` and can be reopened from the certificate section, printed or saved as PDF via `window.print()` (A4 portrait print layout), and shared via the device share sheet or clipboard fallback.
 - Honest wording on the certificate: **Interne Trainingsbescheinigung — kein offizielles IHK-Zertifikat.**
 
@@ -128,7 +129,8 @@ Structure follows the official IHK examination for **Fachkraft für Schutz und S
 
 ## مشخصات آموزش‌گیرنده و گواهی / Angaben und Bescheinigung
 
-- قبل از صدور گواهی هر بخش، فرم مشخصات نمایش داده می‌شود: Vorname، Nachname، E-Mail، Straße، PLZ و Ort؛ نام و نام خانوادگی اجباری و ایمیل (در صورت وارد کردن) بررسی می‌شود.
-- مشخصات قابل ویرایش است و فقط در `localStorage` همین گوشی/مرورگر ذخیره می‌شود؛ به سرور ارسال نمی‌شود.
-- ایمیل و آدرس فقط وقتی کوچک روی گواهی چاپ می‌شود که کاربر وارد کرده باشد و گزینه نمایش را خودش تأیید کند.
-- Vor Ausstellung der Bescheinigung für jeden Bereich werden Vorname, Nachname, E-Mail, Straße, PLZ und Ort abgefragt; die Angaben sind editierbar und bleiben nur im `localStorage` dieses Geräts.
+- در اولین ورود، صفحه خوش‌آمد و ثبت‌نام فارسی/آلمانی نمایش داده می‌شود: نام، نام خانوادگی، ایمیل و آدرس (خیابان، کد پستی، شهر)؛ گزینه «فعلاً رد کن» هم هست تا آموزش بدون ثبت‌نام شروع شود.
+- پروفایل در داشبورد قابل مشاهده و ویرایش است؛ نام ثبت‌شده برای گواهی پایان هر بخش استفاده می‌شود. اگر ثبت‌نام رد شده باشد، قبل از صدور گواهی فرم مشخصات دوباره نمایش داده می‌شود.
+- مشخصات فقط در `localStorage` همین گوشی/مرورگر ذخیره می‌شود؛ حساب کاربری، رمز عبور و ارسال به سرور وجود ندارد.
+- ایمیل و آدرس فقط وقتی کوچک روی گواهی چاپ می‌شود که کاربر گزینه نمایش را خودش تأیید کند.
+- Beim ersten Öffnen erscheint ein zweisprachiger Willkommens-/Registrierungsbildschirm (Persisch/Deutsch) mit Vorname, Nachname, E-Mail und Adresse (Straße, PLZ, Ort) sowie einer Überspringen-Option. Das Profil ist im Dashboard editierbar, der registrierte Name wird für die Bescheinigung jedes Bereichs verwendet, und alle Angaben bleiben nur im `localStorage` dieses Geräts — kein Konto, kein Passwort, keine Serverübertragung.

@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iman Rashidi IHK Fachkraft Trainer</title>
 <meta name="description" content="Iman Rashidi IHK Fachkraft Trainer — Schutz & Sicherheit Academy — Deutsch / فارسی — Persian/German learning platform for Fachkraft für Schutz und Sicherheit: Story Mode, TRS Detective, BGB/StGB, Rechtfertigungsgründe, flashcards, exam simulator.">
 <meta name="theme-color" content="#d4af37">
@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261226-2">
 </head>
 <body>
 <header class="topbar">
@@ -74,6 +74,10 @@
     <button id="greetingMissionBtn" class="gold-btn greeting-mission-btn" type="button">▶️ شروع مأموریت امروز</button>
   </div>
 </section>
+<script>
+/* Clock boot: runs immediately, even if the main app bundle is still loading/updating. */
+(function(){function tick(){var el=document.getElementById("greetingClock");if(el)el.textContent=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});}tick();setInterval(tick,1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});})();
+</script>
 <section id="installHelp" class="install-help" hidden></section>
 <nav id="mainNav" class="nav" aria-label="Modes"></nav>
 <main id="view" class="view" tabindex="-1"></main>
@@ -81,7 +85,7 @@
   <span>TRS = Tatbestand → Rechtswidrigkeit → Schuld</span>
   <span id="footerNote">Iman Rashidi IHK Fachkraft Trainer · Schutz & Sicherheit Academy — Deutsch / فارسی · یادگیری داستانی، جمله آماده آلمانی، تکرار هوشمند</span>
 </footer>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script src="data.js?v=20261226-2"></script>
+<script src="app.js?v=20261226-2"></script>
 </body>
 </html>

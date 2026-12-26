@@ -38,12 +38,12 @@ let writingSession = null;
 let writingTimer = null;
 let examTimer = null;
 
-function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{},certificates:[],trainee:{firstName:"",lastName:"",email:"",street:"",plz:"",ort:"",showContact:false}};}
+function defaultState(){return {lang:"fa",xp:0,answered:0,correct:0,modes:{},categories:{},history:[],mistakes:[],srs:{},lastDay:"",streak:0,days:{},writing:{attempts:0,best:0,last:0,scores:{}},calibration:{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}},badges:[],planChecks:{},reminder:{time:"19:30",enabled:false,lastNotified:""},grammar:{attempts:0,correct:0,scores:{}},spelling:{attempts:0,firstTry:0,correct:0,streak:0,bestStreak:0},musterQuestions:[],sectionSteps:{},scheduleChecks:{},moduleFinals:{},progressStart:"",progressSnapshots:{},voice:{rate:"slow"},ihkMocks:{},certificates:[],trainee:{firstName:"",lastName:"",email:"",street:"",plz:"",ort:"",showContact:false},registration:{status:"pending",registeredAt:"",updatedAt:"",skippedAt:""}};}
 function loadState(){
   try{const loaded=JSON.parse(localStorage.getItem("imanRashidiIhkTrainer")||"{}");const merged={...defaultState(),...loaded};
     merged.categories=loaded.categories||{};merged.history=Array.isArray(loaded.history)?loaded.history:[];
     merged.planChecks=loaded.planChecks||{};merged.reminder={...defaultState().reminder,...(loaded.reminder||{})};
-    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};merged.certificates=Array.isArray(loaded.certificates)?loaded.certificates:[];merged.trainee={...defaultState().trainee,...(loaded.trainee||{})};return merged;}
+    merged.grammar={...defaultState().grammar,...(loaded.grammar||{})};merged.spelling={...defaultState().spelling,...(loaded.spelling||{})};merged.musterQuestions=Array.isArray(loaded.musterQuestions)?loaded.musterQuestions:[];merged.sectionSteps=loaded.sectionSteps||{};merged.scheduleChecks=loaded.scheduleChecks||{};merged.moduleFinals=loaded.moduleFinals||{};merged.progressStart=loaded.progressStart||"";merged.progressSnapshots=loaded.progressSnapshots||{};merged.voice={...defaultState().voice,...(loaded.voice||{})};merged.ihkMocks=loaded.ihkMocks||{};merged.certificates=Array.isArray(loaded.certificates)?loaded.certificates:[];merged.trainee={...defaultState().trainee,...(loaded.trainee||{})};merged.registration={...defaultState().registration,...(loaded.registration||{})};if(!loaded.registration&&String(merged.trainee.firstName||"").trim()&&String(merged.trainee.lastName||"").trim())merged.registration.status="registered";return merged;}
   catch(e){return defaultState();}
 }
 function saveState(){state.lang=lang;if(typeof recordProgressSnapshot==="function")recordProgressSnapshot();localStorage.setItem("imanRashidiIhkTrainer",JSON.stringify(state));}
@@ -427,7 +427,7 @@ function renderNav(){
 function go(mode){
   currentMode=mode; clearInterval(examTimer); clearInterval(writingTimer); stopAutoplay(false); stopVoice();
   renderNav();
-  const views={dashboard:renderDashboard,sections:renderSections,ihk:renderIhkStandard,schedule:renderSchedule,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
+  const views={dashboard:renderDashboard,registration:renderRegistrationWelcome,sections:renderSections,ihk:renderIhkStandard,schedule:renderSchedule,daily:()=>startQuiz("daily",dailyQuestions()),story:()=>startQuiz("story",storyQuestions()),
     trs:()=>startQuiz("trs",trsQuestions()),bgb:()=>startQuiz("bgb",bgbQuestions()),recht:()=>startQuiz("recht",rechtQuestions()),
     owi:()=>startQuiz("owi",owiQuestions()),cards:renderCards,sentence:renderSentence,konzept:renderKonzept,
     kunde:renderKunde,writing:renderWritingHome,exam:renderExamHome,certificate:renderCertificates,stats:renderStats,grammar:renderGrammarHome,vocab:renderVocabHome,spelling:renderSpellingHome,definitions:renderDefinitionsHome,muster:renderMusterHome,mistakes:renderMistakes};
@@ -507,8 +507,10 @@ function updateGreetingHeader(now=new Date()){
   const dateFa=now.toLocaleDateString("fa-IR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const dateDe=now.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
   $("#greetingIcon").textContent=greeting.icon;
-  $("#greetingTitle").textContent=lang==="fa"?`${greeting.fa}، ایمان ♛`:`${greeting.de}, Iman ♛`;
-  $("#greetingSubtitle").textContent=lang==="fa"?`${greeting.de}, Iman ♛`:`${greeting.fa}، ایمان ♛`;
+  const greetName=(state.trainee&&String(state.trainee.firstName||"").trim())||"Iman";
+  const greetNameFa=greetName==="Iman"?"ایمان":greetName;
+  $("#greetingTitle").textContent=lang==="fa"?`${greeting.fa}، ${greetNameFa} ♛`:`${greeting.de}, ${greetName} ♛`;
+  $("#greetingSubtitle").textContent=lang==="fa"?`${greeting.de}, ${greetName} ♛`:`${greeting.fa}، ${greetNameFa} ♛`;
   $("#greetingSubtitle").dir=lang==="fa"?"ltr":"rtl";
   $("#greetingSubtitle").className=lang==="fa"?"de":"fa";
   $("#greetingDate").innerHTML=lang==="fa"
@@ -532,6 +534,7 @@ function tickGreetingHeader(){
   const key=now.toDateString()+" "+now.getHours()+":"+now.getMinutes();
   if(key!==greetingMinuteKey)updateGreetingHeader(now);
 }
+updateGreetingHeader();
 setInterval(tickGreetingHeader,1000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)updateGreetingHeader();});
 
@@ -1301,7 +1304,9 @@ let pendingCertificateRequest=null;
 function traineeDetails(){state.trainee={firstName:"",lastName:"",email:"",street:"",plz:"",ort:"",showContact:false,...(state.trainee||{})};return state.trainee;}
 function traineeFullName(){const t=traineeDetails();return [t.firstName,t.lastName].map(x=>String(x||"").trim()).filter(Boolean).join(" ");}
 function validEmail(v){return !v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());}
-function traineeReady(){const t=traineeDetails();return !!(String(t.firstName||"").trim()&&String(t.lastName||"").trim()&&validEmail(t.email)&&(!t.plz||/^\d{5}$/.test(String(t.plz).trim())));}
+function traineeReady(){const t=traineeDetails();return !!(String(t.firstName||"").trim()&&String(t.lastName||"").trim()&&String(t.email||"").trim()&&validEmail(t.email)&&String(t.street||"").trim()&&/^\d{5}$/.test(String(t.plz||"").trim())&&String(t.ort||"").trim());}
+function registrationDetails(){state.registration={status:"pending",registeredAt:"",updatedAt:"",skippedAt:"",...(state.registration||{})};return state.registration;}
+function isRegistered(){return registrationDetails().status==="registered"&&traineeReady();}
 function traineeAddress(){const t=traineeDetails();const city=[t.plz,t.ort].map(x=>String(x||"").trim()).filter(Boolean).join(" ");return [String(t.street||"").trim(),city].filter(Boolean).join(", ");}
 function certificateContactLine(cert){if(!cert||!cert.showContact)return "";return [cert.contactEmail,cert.contactAddress].map(x=>String(x||"").trim()).filter(Boolean).join(" · ");}
 function applyTraineeToCertificate(cert){const t=traineeDetails(),name=traineeFullName();if(name)cert.name=name;cert.showContact=!!t.showContact;if(t.showContact){cert.contactEmail=String(t.email||"").trim();cert.contactAddress=traineeAddress();}else{delete cert.contactEmail;delete cert.contactAddress;}return cert;}
@@ -1425,42 +1430,106 @@ function openCertificateForm(type,sectionId,score){
   renderCertificates();
   setTimeout(()=>{const el=document.querySelector("#traineeFirstName");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus();}},60);
 }
-function traineeFormHtml(){
+let profileEditing=false;
+function traineeFormHtml(opts={}){
+  const context=opts.context||"certificate";
   const t=traineeDetails(),fa=lang==="fa";
   const field=(id,labelFa,labelDe,value,attrs="")=>`<div class="trainee-field"><label for="${id}">${fa?labelFa:labelDe} <span class="de" dir="ltr">${fa?labelDe:labelFa}</span></label><input id="${id}" type="text" value="${esc(value||"")}" ${attrs}></div>`;
-  return `<section class="panel glass trainee-panel" id="traineePanel">
-    <div class="badge">👤 ${fa?"مشخصات آموزش‌گیرنده":"Angaben der teilnehmenden Person"}</div>
-    <h3>${fa?"قبل از صدور گواهی، مشخصاتت را کامل کن":"Vor Ausstellung der Bescheinigung bitte Angaben ausfüllen"}</h3>
-    ${pendingCertificateRequest?`<p class="feedback good">🏅 ${fa?"بخش قبول شد":"Bereich bestanden"}: <b>${esc(fa?pendingCertificateRequest.sectionFa:pendingCertificateRequest.sectionDe)}</b> · ${pendingCertificateRequest.score}/100<br>${fa?"بعد از تأیید مشخصات، گواهی همین بخش صادر می‌شود.":"Nach Bestätigung der Angaben wird die Bescheinigung für diesen Bereich ausgestellt."}</p>`:""}
-    <form id="traineeForm" novalidate onsubmit="return saveTraineeDetails(event)">
+  const headings={
+    welcome:{badgeFa:"ثبت‌نام آموزش‌گیرنده",badgeDe:"Registrierung",titleFa:"خوش آمدی! برای شروع ثبت‌نام کن",titleDe:"Willkommen! Bitte registriere dich zum Start",submitFa:"✅ ثبت‌نام و شروع آموزش",submitDe:"✅ Registrieren und Lernen starten"},
+    dashboard:{badgeFa:"پروفایل من",badgeDe:"Mein Profil",titleFa:"ویرایش مشخصات پروفایل",titleDe:"Profildaten bearbeiten",submitFa:"✅ ذخیره پروفایل",submitDe:"✅ Profil speichern"},
+    certificate:{badgeFa:"مشخصات آموزش‌گیرنده",badgeDe:"Angaben der teilnehmenden Person",titleFa:"قبل از صدور گواهی، مشخصاتت را کامل کن",titleDe:"Vor Ausstellung der Bescheinigung bitte Angaben ausfüllen",submitFa:"✅ ذخیره و تأیید مشخصات",submitDe:"✅ Angaben speichern und bestätigen"}
+  }[context]||{};
+  const intro=context==="welcome"
+    ? `<p>${fa?"نام، نام خانوادگی، ایمیل و آدرس را وارد کن. این مشخصات برای گواهی‌های پایان هر بخش استفاده می‌شود و بعداً از داشبورد قابل ویرایش است.":"Trage Vorname, Nachname, E-Mail und Adresse ein. Diese Angaben werden für die Bescheinigungen nach jedem Bereich verwendet und können später im Dashboard bearbeitet werden."}<br><span dir="${fa?"ltr":"rtl"}">${fa?"Trage Vorname, Nachname, E-Mail und Adresse ein. Diese Angaben werden für die Bescheinigungen nach jedem Bereich verwendet.":"نام، نام خانوادگی، ایمیل و آدرس را وارد کن. این مشخصات برای گواهی‌های پایان هر بخش استفاده می‌شود."}</span></p>`
+    : "";
+  return `<section class="panel glass trainee-panel ${context==="welcome"?"registration-panel":""}" id="traineePanel">
+    <div class="badge">👤 ${fa?headings.badgeFa:headings.badgeDe} · <span dir="${fa?"ltr":"rtl"}">${fa?headings.badgeDe:headings.badgeFa}</span></div>
+    <h3>${fa?headings.titleFa:headings.titleDe}<br><span class="de" dir="${fa?"ltr":"rtl"}">${fa?headings.titleDe:headings.titleFa}</span></h3>
+    ${intro}
+    ${context==="certificate"&&pendingCertificateRequest?`<p class="feedback good">🏅 ${fa?"بخش قبول شد":"Bereich bestanden"}: <b>${esc(fa?pendingCertificateRequest.sectionFa:pendingCertificateRequest.sectionDe)}</b> · ${pendingCertificateRequest.score}/100<br>${fa?"بعد از تأیید مشخصات، گواهی همین بخش صادر می‌شود.":"Nach Bestätigung der Angaben wird die Bescheinigung für diesen Bereich ausgestellt."}</p>`:""}
+    <form id="traineeForm" novalidate onsubmit="return saveTraineeDetails(event,'${context}')">
       <div class="trainee-grid">
-        ${field("traineeFirstName","نام","Vorname *",t.firstName,'autocomplete="given-name" required')}
-        ${field("traineeLastName","نام خانوادگی","Nachname *",t.lastName,'autocomplete="family-name" required')}
-        <div class="trainee-field"><label for="traineeEmail">${fa?"ایمیل":"E-Mail"} <span class="de" dir="ltr">E-Mail</span></label><input id="traineeEmail" type="email" value="${esc(t.email||"")}" autocomplete="email" inputmode="email" placeholder="name@example.de"></div>
-        ${field("traineeStreet","آدرس: خیابان و شماره خانه","Adresse: Straße und Hausnummer",t.street,'autocomplete="street-address"')}
-        ${field("traineePlz","کد پستی","PLZ",t.plz,'autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="45127"')}
-        ${field("traineeOrt","شهر","Ort",t.ort,'autocomplete="address-level2"')}
+        ${field("traineeFirstName","نام *","Vorname *",t.firstName,'autocomplete="given-name" required')}
+        ${field("traineeLastName","نام خانوادگی *","Nachname *",t.lastName,'autocomplete="family-name" required')}
+        <div class="trainee-field"><label for="traineeEmail">${fa?"ایمیل *":"E-Mail *"} <span class="de" dir="ltr">E-Mail *</span></label><input id="traineeEmail" type="email" value="${esc(t.email||"")}" autocomplete="email" inputmode="email" placeholder="name@example.de" required></div>
+        ${field("traineeStreet","آدرس: خیابان و شماره خانه *","Adresse: Straße und Hausnummer *",t.street,'autocomplete="street-address" required')}
+        ${field("traineePlz","کد پستی *","PLZ *",t.plz,'autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="45127" required')}
+        ${field("traineeOrt","شهر *","Ort *",t.ort,'autocomplete="address-level2" required')}
       </div>
       <label class="trainee-check"><input id="traineeShowContact" type="checkbox" ${t.showContact?"checked":""}> <span>${fa?"ایمیل و آدرس کوچک روی گواهی نمایش داده شود":"E-Mail und Adresse klein auf der Bescheinigung anzeigen"}<br><span class="de" dir="ltr">${fa?"E-Mail und Adresse klein auf der Bescheinigung anzeigen":"ایمیل و آدرس کوچک روی گواهی نمایش داده شود"}</span></span></label>
-      <p class="small privacy-note">🔒 ${fa?"حریم خصوصی: مشخصات فقط در حافظه همین گوشی/مرورگر (localStorage) ذخیره می‌شود و به سرور ارسال نمی‌شود. ایمیل و آدرس فقط وقتی روی گواهی می‌آید که خودت وارد کرده باشی و گزینه نمایش را تأیید کنی.":"Datenschutz: Die Angaben werden nur im Speicher dieses Geräts/Browsers (localStorage) gespeichert und nicht an einen Server gesendet. E-Mail und Adresse erscheinen nur auf der Bescheinigung, wenn du sie eingetragen und die Anzeige bestätigt hast."}<br><span dir="${fa?"ltr":"rtl"}">${fa?"Datenschutz: Die Angaben werden nur im Speicher dieses Geräts/Browsers (localStorage) gespeichert und nicht an einen Server gesendet.":"حریم خصوصی: مشخصات فقط در حافظه همین گوشی/مرورگر ذخیره می‌شود و به سرور ارسال نمی‌شود."}</span></p>
+      <p class="small privacy-note">🔒 ${fa?"حریم خصوصی: مشخصات فقط در حافظه همین گوشی/مرورگر (localStorage) ذخیره می‌شود و به سرور ارسال نمی‌شود. ایمیل و آدرس فقط وقتی روی گواهی می‌آید که خودت گزینه نمایش را تأیید کنی.":"Datenschutz: Die Angaben werden nur im Speicher dieses Geräts/Browsers (localStorage) gespeichert und nicht an einen Server gesendet. E-Mail und Adresse erscheinen nur auf der Bescheinigung, wenn du die Anzeige bestätigst."}<br><span dir="${fa?"ltr":"rtl"}">${fa?"Datenschutz: Die Angaben werden nur lokal auf diesem Gerät gespeichert und nicht an einen Server gesendet.":"حریم خصوصی: مشخصات فقط روی همین دستگاه ذخیره می‌شود و به سرور ارسال نمی‌شود."}</span></p>
       <p class="trainee-error" id="traineeError" role="alert" aria-live="polite"></p>
-      <div class="actions center-actions"><button type="submit" class="gold-btn big-btn">✅ ${fa?"ذخیره و تأیید مشخصات":"Angaben speichern und bestätigen"}</button></div>
+      <div class="actions center-actions">
+        <button type="submit" class="gold-btn big-btn">${fa?headings.submitFa:headings.submitDe}</button>
+        ${context==="welcome"?`<button type="button" class="ghost-btn big-btn" onclick="skipRegistration()">⏭️ ${fa?"فعلاً رد کن، بعداً ثبت‌نام می‌کنم":"Überspringen, später registrieren"}<br><span dir="${fa?"ltr":"rtl"}">${fa?"Überspringen, später registrieren":"فعلاً رد کن، بعداً ثبت‌نام می‌کنم"}</span></button>`:""}
+        ${context==="dashboard"?`<button type="button" class="ghost-btn big-btn" onclick="cancelProfileEdit()">↩️ ${fa?"لغو":"Abbrechen"} · ${fa?"Abbrechen":"لغو"}</button>`:""}
+      </div>
     </form>
   </section>`;
 }
-function saveTraineeDetails(event){
+function renderRegistrationWelcome(){
+  currentMode="registration";renderNav();
+  const fa=lang==="fa";
+  $("#view").innerHTML=`
+  <section class="hero glass registration-hero">
+    <div class="hero-glow"></div>
+    <div class="badge">♛ IDK Academy · ${fa?"ثبت‌نام":"Registrierung"} · ${fa?"Registrierung":"ثبت‌نام"}</div>
+    <h2>${fa?"خوش آمدی به آموزش Fachkraft":"Willkommen beim Fachkraft-Training"}<br><span class="de" dir="${fa?"ltr":"rtl"}">${fa?"Willkommen beim Fachkraft-Training":"خوش آمدی به آموزش Fachkraft"}</span></h2>
+    <p>${fa?"یک بار ثبت‌نام کن؛ نامت روی گواهی هر بخش می‌آید و پروفایلت در داشبورد قابل ویرایش است. اگر نمی‌خواهی، فعلاً رد کن و مستقیم آموزش را شروع کن.":"Registriere dich einmal; dein Name erscheint auf der Bescheinigung jedes Bereichs und dein Profil ist im Dashboard bearbeitbar. Wenn du nicht möchtest, überspringe es und starte direkt mit dem Lernen."}</p>
+    <p dir="${fa?"ltr":"rtl"}">${fa?"Registriere dich einmal; dein Name erscheint auf der Bescheinigung jedes Bereichs. Oder überspringe es und starte direkt.":"یک بار ثبت‌نام کن؛ نامت روی گواهی هر بخش می‌آید. یا رد کن و مستقیم شروع کن."}</p>
+  </section>
+  ${traineeFormHtml({context:"welcome"})}`;
+  setTimeout(()=>{const el=document.querySelector("#traineeFirstName");if(el)el.focus({preventScroll:true});},60);
+}
+function skipRegistration(){
+  const r=registrationDetails();r.status="skipped";r.skippedAt=new Date().toISOString();r.updatedAt=r.skippedAt;
+  saveState();go("dashboard");
+}
+function profilePanelHtml(){
+  const fa=lang==="fa",t=traineeDetails(),name=traineeFullName(),registered=isRegistered();
+  const initials=name?name.split(/\s+/).slice(0,2).map(x=>x[0]).join("").toUpperCase():"👤";
+  const summary=registered
+    ? `<b dir="ltr">${esc(name)}</b><span dir="ltr">${esc(t.email)}</span><span dir="ltr">${esc(traineeAddress())}</span>`
+    : `<b>${fa?"هنوز ثبت‌نام نکرده‌ای":"Noch nicht registriert"}</b><span>${fa?"برای صدور گواهی هر بخش، مشخصات لازم است.":"Für die Bescheinigung jedes Bereichs sind deine Angaben nötig."}</span><span dir="${fa?"ltr":"rtl"}">${fa?"Für die Bescheinigung jedes Bereichs sind deine Angaben nötig.":"برای صدور گواهی هر بخش، مشخصات لازم است."}</span>`;
+  return `<section class="panel glass profile-panel" id="profilePanel">
+    <div class="profile-head">
+      <div class="profile-avatar" aria-hidden="true">${esc(initials)}</div>
+      <div class="profile-copy">
+        <div class="badge">👤 ${fa?"پروفایل من":"Mein Profil"} · ${fa?"Mein Profil":"پروفایل من"}</div>
+        <div class="profile-summary">${summary}</div>
+        <p class="small">🔒 ${fa?"فقط روی همین گوشی ذخیره می‌شود.":"Nur lokal auf diesem Gerät gespeichert."} · ${fa?"Nur lokal gespeichert.":"فقط محلی ذخیره می‌شود."}</p>
+      </div>
+      <button type="button" class="gold-btn big-btn profile-edit-btn" onclick="toggleProfileEdit()">${profileEditing?"✖️":"✏️"} ${registered?(fa?"ویرایش پروفایل":"Profil bearbeiten"):(fa?"ثبت‌نام کن":"Registrieren")}<br><span dir="${fa?"ltr":"rtl"}">${registered?(fa?"Profil bearbeiten":"ویرایش پروفایل"):(fa?"Registrieren":"ثبت‌نام کن")}</span></button>
+    </div>
+    ${profileEditing?traineeFormHtml({context:"dashboard"}):""}
+  </section>`;
+}
+function toggleProfileEdit(){
+  profileEditing=!profileEditing;renderDashboard();
+  if(profileEditing)setTimeout(()=>{const el=document.querySelector("#traineeFirstName");if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus({preventScroll:true});}},60);
+}
+function cancelProfileEdit(){profileEditing=false;renderDashboard();}
+function saveTraineeDetails(event,context="certificate"){
   if(event)event.preventDefault();
   const val=id=>String(document.querySelector("#"+id)?.value||"").trim();
   const data={firstName:val("traineeFirstName"),lastName:val("traineeLastName"),email:val("traineeEmail"),street:val("traineeStreet"),plz:val("traineePlz"),ort:val("traineeOrt"),showContact:!!document.querySelector("#traineeShowContact")?.checked};
   const err=document.querySelector("#traineeError");const fa=lang==="fa";let msg="",focusId="";
-  if(!data.firstName){msg=fa?"نام (Vorname) را وارد کن.":"Bitte Vorname eingeben.";focusId="traineeFirstName";}
-  else if(!data.lastName){msg=fa?"نام خانوادگی (Nachname) را وارد کن.":"Bitte Nachname eingeben.";focusId="traineeLastName";}
-  else if(!validEmail(data.email)){msg=fa?"ایمیل درست نیست؛ نمونه: name@example.de":"E-Mail ist ungültig; Beispiel: name@example.de";focusId="traineeEmail";}
-  else if(data.plz&&!/^\d{5}$/.test(data.plz)){msg=fa?"کد پستی (PLZ) باید ۵ رقم باشد.":"PLZ muss aus 5 Ziffern bestehen.";focusId="traineePlz";}
+  const both=(faMsg,deMsg)=>fa?`${faMsg} · ${deMsg}`:`${deMsg} · ${faMsg}`;
+  if(!data.firstName){msg=both("نام را وارد کن.","Bitte Vorname eingeben.");focusId="traineeFirstName";}
+  else if(!data.lastName){msg=both("نام خانوادگی را وارد کن.","Bitte Nachname eingeben.");focusId="traineeLastName";}
+  else if(!data.email||!validEmail(data.email)){msg=both("ایمیل درست وارد کن؛ نمونه: name@example.de","Bitte gültige E-Mail eingeben; Beispiel: name@example.de");focusId="traineeEmail";}
+  else if(!data.street){msg=both("آدرس: خیابان و شماره خانه را وارد کن.","Bitte Straße und Hausnummer eingeben.");focusId="traineeStreet";}
+  else if(!/^\d{5}$/.test(data.plz)){msg=both("کد پستی باید ۵ رقم باشد.","PLZ muss aus 5 Ziffern bestehen.");focusId="traineePlz";}
+  else if(!data.ort){msg=both("شهر را وارد کن.","Bitte Ort eingeben.");focusId="traineeOrt";}
   if(msg){if(err)err.textContent="⚠️ "+msg;const el=document.querySelector("#"+focusId);if(el){el.focus();el.setAttribute("aria-invalid","true");}return false;}
   state.trainee=data;
+  const now=new Date().toISOString(),r=registrationDetails();
+  r.status="registered";r.registeredAt=r.registeredAt||now;r.updatedAt=now;r.skippedAt="";
   (state.certificates||[]).forEach(c=>{applyTraineeToCertificate(c);ensureCertificateIdentity(c);});
-  saveState();
+  saveState();updateGreetingHeader();
+  if(context==="welcome"){profileEditing=false;go("dashboard");return false;}
+  if(context==="dashboard"){profileEditing=false;renderDashboard();return false;}
   if(pendingCertificateRequest){const req=pendingCertificateRequest;pendingCertificateRequest=null;const cert=issueCertificate(req);saveState();if(cert&&!cert.pending){renderCertificate(cert.id);return false;}}
   renderCertificates();return false;
 }
@@ -1603,6 +1672,7 @@ function renderDashboard(){
     <p>${lang==="fa"?"از اینجا شروع کن: پنج بخش امتحان جدا جدا؛ توضیح، شکل، کارت، تمرین و مینی‌امتحان.":"Hier starten: fünf Prüfungsbereiche getrennt; Erklärung, Bild, Karte, Übung und Mini-Prüfung."}</p>
     <button type="button" class="ghost-btn teach-today-btn" onclick="openTodayLesson(true)">🎧▶️ ${lang==="fa"?"درس امروز: صحبت کن و جلو برو":"Heutige Lektion: sprich und geh weiter"}${todayTarget.step?` · ${todayTarget.step.icon} ${esc(lang==="fa"?todayTarget.area.fa:todayTarget.area.de)} — ${esc(lang==="fa"?todayTarget.step.fa:todayTarget.step.de)}`:""}</button>
   </section>
+  ${profilePanelHtml()}
   <section class="hero glass">
     <div class="hero-glow"></div>
     <div class="badge">♛ ${esc(t("heroSub"))}</div>
@@ -2532,10 +2602,10 @@ function applyLang(){
   saveState(); renderNav();
 }
 $("#langToggle").onclick=()=>{lang=lang==="fa"?"de":"fa";applyLang();go(currentMode);};
-$("#resetBtn").onclick=()=>{if(confirm(t("reset"))){state=defaultState();state.lang=lang;saveState();go("dashboard");}};
+$("#resetBtn").onclick=()=>{if(confirm(t("reset"))){state=defaultState();state.lang=lang;profileEditing=false;saveState();go("registration");}};
 applyLang();
 const certParams=new URLSearchParams(location.search);
-if(certParams.get("cert"))renderCertificateVerification(certParams);else go("dashboard");
+if(certParams.get("cert"))renderCertificateVerification(certParams);else if(registrationDetails().status==="pending"&&!traineeReady())go("registration");else go("dashboard");
 
 /* ---------- Flashcard memory pictures: inline SVG scene + big icon story ---------- */
 const CARD_SCENES={
@@ -3752,7 +3822,17 @@ window.addEventListener("appinstalled", () => {
   updateInstallUi();
 })();
 if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if(hadController && !sessionStorage.getItem("ihkTrainerSwReloaded")){
+      sessionStorage.setItem("ihkTrainerSwReloaded","1");
+      location.reload();
+    }
+  });
+  window.addEventListener("load", async () => {
+    try{
+      const reg=await navigator.serviceWorker.register("./sw.js?v=20261226-2",{updateViaCache:"none"});
+      await reg.update();
+    }catch(e){}
   });
 }

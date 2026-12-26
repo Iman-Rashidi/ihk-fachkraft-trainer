@@ -1,11 +1,11 @@
 /* Iman Rashidi IHK Fachkraft Trainer — offline app shell */
-const CACHE = "ihk-trainer-v1";
+const CACHE = "ihk-trainer-v2-20261226-2";
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./data.js",
-  "./app.js",
+  "./styles.css?v=20261226-2",
+  "./data.js?v=20261226-2",
+  "./app.js?v=20261226-2",
   "./manifest.webmanifest",
   "./icon-192.png",
   "./icon-512.png"
@@ -32,21 +32,22 @@ self.addEventListener("fetch", event => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  /* Pages: network first so updates arrive, cache fallback for offline. */
-  if (event.request.mode === "navigate") {
+  /* App shell (page + CSS/JS): network first so installed PWAs never mix
+     a new index.html with stale styles/scripts; cache is offline fallback. */
+  if (event.request.mode === "navigate" || /\.(?:css|js|webmanifest)$/.test(url.pathname)) {
     event.respondWith(
       fetch(event.request)
         .then(response => {
           const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put("./index.html", copy));
+          caches.open(CACHE).then(cache => cache.put(event.request.mode === "navigate" ? "./index.html" : event.request, copy));
           return response;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(() => caches.match(event.request).then(hit => hit || caches.match("./index.html")))
     );
     return;
   }
 
-  /* Assets: stale-while-revalidate. */
+  /* Other assets (icons): stale-while-revalidate. */
   event.respondWith(
     caches.match(event.request).then(cached => {
       const network = fetch(event.request)
