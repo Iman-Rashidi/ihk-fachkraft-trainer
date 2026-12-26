@@ -320,7 +320,8 @@ function lessonSpeechSegments(){
   }else{
     add("چک دانش. سه سؤال. حداقل دو درست یعنی قبولی. حالا خودت جواب بده؛ صدا اینجا می‌ایستد.",
         "Wissenscheck. Drei Fragen, mindestens zwei richtig bedeutet bestanden. Jetzt selbst antworten; die Stimme stoppt hier.");
-    s.questions.forEach((q,i)=>add("سؤال "+(i+1)+". "+q.promptFa,"Frage "+(i+1)+". "+q.promptDe));
+    const qi=Math.min(s.qIndex||0,s.questions.length-1),q=s.questions[qi];
+    if(q)add("سؤال "+(qi+1)+" از "+s.questions.length+". "+q.promptFa,"Frage "+(qi+1)+" von "+s.questions.length+". "+q.promptDe);
   }
   return seg;
 }
@@ -641,51 +642,56 @@ function startModuleFinal(sectionId){
   const pool=shuffle(sectionQuestions(sectionId));
   const questions=[];const seen=new Set();
   for(const q of pool){if(seen.has(q.id))continue;seen.add(q.id);questions.push(q);if(questions.length>=10)break;}
-  moduleFinalSession={sectionId,questions,answers:{},submitted:false,score:0,left:15*60};
+  moduleFinalSession={sectionId,questions,answers:{},checked:{},index:0,submitted:false,score:0,left:15*60};
   renderModuleFinal();
   clearInterval(examTimer);
   examTimer=setInterval(()=>{if(!moduleFinalSession||moduleFinalSession.submitted)return;moduleFinalSession.left--;
     const el=$("#moduleFinalTimer");if(el)el.textContent=formatTime(Math.max(0,moduleFinalSession.left));
     if(moduleFinalSession.left<=0){clearInterval(examTimer);submitModuleFinal(true);}},1000);
 }
-function moduleFinalAnswer(qi,oi){moduleFinalSession.answers[qi]=oi;renderModuleFinal();}
+function moduleFinalAnswer(qi,oi){
+  const s=moduleFinalSession;if(!s||s.submitted||(s.checked&&s.checked[qi]))return;
+  s.answers[qi]=oi;s.checked=s.checked||{};s.checked[qi]=true;
+  const q=s.questions[qi];
+  record(s.sectionId,oi===q.answer,q,optionText(q.options[oi]));
+  s.score=s.questions.filter((x,i)=>s.checked[i]&&s.answers[i]===x.answer).length;
+  renderModuleFinal();
+}
+function nextModuleFinalQuestion(){
+  const s=moduleFinalSession;if(!s)return;
+  if((s.index||0)+1>=s.questions.length){submitModuleFinal();return;}
+  s.index=(s.index||0)+1;renderModuleFinal();window.scrollTo({top:0,behavior:"smooth"});
+}
 function submitModuleFinal(auto=false){
   const s=moduleFinalSession;if(!s||s.submitted)return;
-  if(!auto&&Object.keys(s.answers).length<s.questions.length){
-    alert(lang==="fa"?"اول همه سؤال‌های امتحان نهایی ماژول را جواب بده.":"Bitte zuerst alle Fragen der Modul-Abschlussprüfung beantworten.");return;}
+  if(!auto&&Object.keys(s.checked||{}).length<s.questions.length){
+    alert(lang==="fa"?"اول سؤال فعلی را جواب بده.":"Bitte zuerst die aktuelle Frage beantworten.");return;}
   clearInterval(examTimer);
   s.score=s.questions.filter((q,i)=>s.answers[i]===q.answer).length;
   s.submitted=true;
   const pct=Math.round(s.score/s.questions.length*100),passed=pct>=70;
-  s.questions.forEach((q,i)=>{if(s.answers[i]!==undefined)record(s.sectionId,s.answers[i]===q.answer,q,optionText(q.options[s.answers[i]]));});
   state.moduleFinals=state.moduleFinals||{};
   const old=state.moduleFinals[s.sectionId];
   if(!old||pct>=(old.pct||0))state.moduleFinals[s.sectionId]={score:s.score,total:s.questions.length,pct,passed:passed||!!(old&&old.passed),date:todayKey()};
   if(passed&&!(old&&old.passed))state.xp+=150;
-  saveState();renderModuleFinal();
+  saveState();renderModuleFinal();window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderModuleFinal(){
   const s=moduleFinalSession,a=sectionArea(s.sectionId),sp=sectionPath(s.sectionId);
   const idx=EXAM_AREAS.findIndex(x=>x.id===s.sectionId),nextArea=EXAM_AREAS[idx+1];
   const pct=s.questions.length?Math.round(s.score/s.questions.length*100):0;
+  const qi=Math.min(s.index||0,s.questions.length-1),q=s.questions[qi];
+  const checked=!!(s.checked&&s.checked[qi]),ok=checked&&q&&s.answers[qi]===q.answer;
   currentMode="sections";renderNav();
   $("#view").innerHTML=`
-  <section class="panel glass">
+  <section class="panel glass quiz-panel">
     <div class="mode-head"><div><span class="badge">🎓 IWCF-Style · ${lang==="fa"?"امتحان نهایی ماژول":"Modul-Abschlussprüfung"}</span>
       <h2>${sp.icon} ${esc(lang==="fa"?a.fa:a.de)}</h2>
-      <p class="small">${lang==="fa"?`${s.questions.length} سؤال، ۱۵ دقیقه، قبولی از ۷۰٪. قبولی ماژول بعدی را باز می‌کند.`:`${s.questions.length} Fragen, 15 Minuten, bestanden ab 70%. Bestehen schaltet das nächste Modul frei.`}</p></div>
+      <p class="small">${lang==="fa"?`${s.questions.length} سؤال جدا جدا، ۱۵ دقیقه، قبولی از ۷۰٪. قبولی ماژول بعدی را باز می‌کند.`:`${s.questions.length} Fragen einzeln, 15 Minuten, bestanden ab 70%. Bestehen schaltet das nächste Modul frei.`}</p></div>
       <div class="timer" id="moduleFinalTimer">${formatTime(Math.max(0,s.left))}</div></div>
-    <div class="progress"><i style="width:${Object.keys(s.answers).length/s.questions.length*100}%"></i></div>
-    ${s.questions.map((q,qi)=>`<article class="card" style="margin:14px 0">
-      <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${qi+1}/${s.questions.length}</span>
-      ${bilingualQuestion(q.promptFa,q.promptDe)}
-      <div class="options">${q.options.map((o,oi)=>{
-        const chosen=s.answers[qi]===oi,correct=s.submitted&&oi===q.answer,wrong=s.submitted&&chosen&&oi!==q.answer;
-        return `<button type="button" class="option-btn bilingual-option ${chosen?"selected":""} ${correct?"correct":""} ${wrong?"wrong":""}" ${s.submitted?"disabled":""} onclick="moduleFinalAnswer(${qi},${oi})">${bilingualOption(o)}</button>`;
-      }).join("")}</div>
-      ${s.submitted?`<div class="feedback ${s.answers[qi]===q.answer?"good":"bad"}"><p>${esc(lang==="fa"?q.explainFa:q.explainDe)}</p><div class="sentence de" dir="ltr">🇩🇪 ${esc(q.sentence||"")}</div></div>`:""}
-    </article>`).join("")}
-    ${s.submitted?(pct>=70?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"}: ${s.score}/${s.questions.length} · ${ihkGradeLabel(pct)}</h4>
+    ${s.submitted?`
+      ${questionProgress(s.questions.length,s.questions.length)}
+      ${pct>=70?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"ماژول قبول شد":"Modul bestanden"}: ${s.score}/${s.questions.length} · ${ihkGradeLabel(pct)}</h4>
         <p>${nextArea?(lang==="fa"?`ماژول بعدی باز شد: ${esc(nextArea.fa)}`:`Nächstes Modul offen: ${esc(nextArea.de)}`):(lang==="fa"?"هر پنج ماژول تمام شد؛ حالا امتحان آزمایشی کامل و مرور.":"Alle fünf Module fertig; jetzt komplette Probeprüfung und Wiederholung.")}</p>
         <div class="actions">${nextArea?`<button class="gold-btn big-btn" onclick="renderSection('${nextArea.id}')">▶️ ${esc(lang==="fa"?nextArea.fa:nextArea.de)}</button>`:`<button class="gold-btn big-btn" onclick="go('exam')">⏱️ ${t("exam")}</button>`}
         <button class="ghost-btn big-btn" onclick="go('sections')">🏛️ ${t("sections")}</button></div></div>`
@@ -693,10 +699,20 @@ function renderModuleFinal(){
         <p>${lang==="fa"?"ماژول بعدی قفل می‌ماند. ضعف‌ها را تمرین کن و دوباره امتحان نهایی بده.":"Das nächste Modul bleibt gesperrt. Schwächen trainieren und Abschlussprüfung wiederholen."}</p>
         <div class="actions"><button class="gold-btn big-btn" onclick="repairDrill('${sp.repair}')">🎯 ${lang==="fa"?"رفع نقطه‌ضعف":"Schwäche trainieren"}</button>
         <button class="ghost-btn big-btn" onclick="startModuleFinal('${s.sectionId}')">↺ ${lang==="fa"?"امتحان نهایی تازه":"Neue Abschlussprüfung"}</button>
-        <button class="ghost-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"مسیر ماژول":"Modulweg"}</button></div></div>`)
-      :`<div class="actions"><button class="gold-btn big-btn" onclick="submitModuleFinal()">📨 ${lang==="fa"?"تحویل امتحان نهایی ماژول":"Modul-Abschlussprüfung abgeben"}</button></div>`}
+        <button class="ghost-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"مسیر ماژول":"Modulweg"}</button></div></div>`}`
+    :`
+      ${questionProgress(qi+1,s.questions.length)}
+      ${questionVisual(q)}
+      <article class="card single-question-card">
+        <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${qi+1}/${s.questions.length}</span>
+        ${bilingualQuestion(q.promptFa,q.promptDe)}
+        <div class="options">${q.options.map((o,oi)=>{
+          const chosen=s.answers[qi]===oi,correct=checked&&oi===q.answer,wrong=checked&&chosen&&oi!==q.answer;
+          return `<button type="button" class="option-btn bilingual-option ${correct?"correct":""} ${wrong?"wrong":""}" ${checked?"disabled":""} onclick="moduleFinalAnswer(${qi},${oi})">${bilingualOption(o)}</button>`;
+        }).join("")}</div>
+        ${checked?answerFeedbackHtml(q,s.answers[qi],ok,"nextModuleFinalQuestion()",nextQuestionLabel(qi+1>=s.questions.length)):""}
+      </article>`}
   </section>`;
-  window.scrollTo({top:0,behavior:"smooth"});
 }
 function sectionsPanel(){
   return `<section class="panel glass" style="margin:18px 0">
@@ -842,7 +858,7 @@ function openSectionLesson(sectionId,stepId,autoplay=false){
   stopAutoplay(false);
   if(!moduleUnlocked(sectionId)){renderSections();return;}
   if(!sectionUnlocked(sectionId,stepId)){renderSection(sectionId);return;}
-  lessonSession={sectionId,stepId,phase:0,cardShown:false,hotspot:null,answers:{},submitted:false,score:0,questions:shuffle(sectionQuestions(sectionId)).slice(0,3),autoplay:{on:false,paused:false,langMode:"fa-de",segment:0,total:0}};
+  lessonSession={sectionId,stepId,phase:0,cardShown:false,hotspot:null,answers:{},checked:{},qIndex:0,submitted:false,score:0,questions:shuffle(sectionQuestions(sectionId)).slice(0,3),autoplay:{on:false,paused:false,langMode:"fa-de",segment:0,total:0}};
   renderSectionLesson();
   if(autoplay)startAutoplay();
 }
@@ -909,27 +925,32 @@ function renderSectionLesson(){
       ${voiceBar(step.descFa+" تمرین را انجام بده، بعد به همین مسیر برگرد و مینی‌امتحان بده.",
                  step.descDe+" Übung machen, dann hierher zurückkommen und die Mini-Prüfung ablegen.")}
       <p class="small">${lang==="fa"?"بعد از تمرین، از مسیر بخش دوباره همین مرحله را باز کن و تا مینی‌امتحان جلو برو؛ یا همین حالا ادامه بده.":"Nach der Übung denselben Schritt im Bereichsweg wieder öffnen und bis zur Mini-Prüfung gehen; oder jetzt weitergehen."}</p>`;
+  }else if(s.submitted){
+    body=`<h3>✅ ${lang==="fa"?"نتیجه چک دانش":"Ergebnis des Wissenschecks"}</h3>
+      ${questionProgress(s.questions.length,s.questions.length)}
+      ${s.score>=2?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"قبول شدی! مرحله بعد باز شد.":"Bestanden! Der nächste Schritt ist offen."} ${s.score}/${s.questions.length}</h4>
+          <div class="actions"><button class="gold-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"برو به مرحله بعد":"Zum nächsten Schritt"}</button></div></div>`
+        :`<div class="feedback bad"><h4>🌱 ${lang==="fa"?"هنوز قبول نشدی؛ اشکالی ندارد. آموزش و کارت را دوباره ببین و مینی‌امتحان تازه بده.":"Noch nicht bestanden; kein Problem. Erklärung und Karte wiederholen und neue Mini-Prüfung machen."} ${s.score}/${s.questions.length}</h4>
+          <div class="actions"><button class="gold-btn big-btn" onclick="openSectionLesson('${s.sectionId}','${s.stepId}')">↺ ${lang==="fa"?"از اول این مرحله":"Diesen Schritt von vorne"}</button>
+          <button class="ghost-btn big-btn" onclick="repairDrill('${sp.repair}')">🎯 ${lang==="fa"?"تمرین رفع ضعف":"Schwäche trainieren"}</button></div></div>`}`;
   }else{
-    const qs=s.questions;
-    body=`<h3>✅ ${lang==="fa"?"چک دانش درس":"Wissenscheck der Lektion"}</h3>
-      <p>${lang==="fa"?"۳ سؤال؛ حداقل ۲ درست یعنی قبولی و بازشدن مرحله بعد.":"3 Fragen; mindestens 2 richtig bedeutet bestanden und nächster Schritt offen."}</p>
-      ${qs.map((q,qi)=>`<article class="card" style="margin:14px 0">
-        <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${qi+1}/3</span>
+    const qi=Math.min(s.qIndex||0,s.questions.length-1),q=s.questions[qi],checked=!!(s.checked&&s.checked[qi]);
+    const ok=checked&&s.answers[qi]===q.answer;
+    body=`<h3>✅ ${lang==="fa"?"چک دانش درس؛ یک سؤال، یک قدم":"Wissenscheck; eine Frage, ein Schritt"}</h3>
+      <p>${lang==="fa"?"۳ سؤال جدا جدا؛ حداقل ۲ درست یعنی قبولی و بازشدن مرحله بعد.":"3 Fragen einzeln; mindestens 2 richtig bedeutet bestanden und nächster Schritt offen."}</p>
+      ${questionProgress(qi+1,s.questions.length)}
+      ${questionVisual(q)}
+      <article class="card single-question-card">
+        <span class="badge">${lang==="fa"?"سؤال":"Frage"} ${qi+1}/${s.questions.length}</span>
         ${bilingualQuestion(q.promptFa,q.promptDe)}
         <div class="options">${q.options.map((o,oi)=>{
-          const chosen=s.answers[qi]===oi,correct=s.submitted&&oi===q.answer,wrong=s.submitted&&chosen&&oi!==q.answer;
-          return `<button type="button" class="option-btn bilingual-option ${chosen?"selected":""} ${correct?"correct":""} ${wrong?"wrong":""}" ${s.submitted?"disabled":""} onclick="lessonAnswer(${qi},${oi})">${bilingualOption(o)}</button>`;
+          const chosen=s.answers[qi]===oi,correct=checked&&oi===q.answer,wrong=checked&&chosen&&oi!==q.answer;
+          return `<button type="button" class="option-btn bilingual-option ${correct?"correct":""} ${wrong?"wrong":""}" ${checked?"disabled":""} onclick="lessonAnswer(${qi},${oi})">${bilingualOption(o)}</button>`;
         }).join("")}</div>
-        ${voiceBar(s.submitted?(q.promptFa+" "+q.explainFa):q.promptFa,
-                   s.submitted?(q.promptDe+" "+q.explainDe+" "+(q.sentence||"")):q.promptDe)}
-        ${s.submitted?`<div class="feedback ${s.answers[qi]===q.answer?"good":"bad"}"><p>${esc(lang==="fa"?q.explainFa:q.explainDe)}</p><div class="sentence de" dir="ltr">🇩🇪 ${esc(q.sentence||"")}</div></div>`:""}
-      </article>`).join("")}
-      ${s.submitted?(s.score>=2?`<div class="feedback good"><h4>🏆 ${lang==="fa"?"قبول شدی! مرحله بعد باز شد.":"Bestanden! Der nächste Schritt ist offen."} ${s.score}/3</h4>
-          <div class="actions"><button class="gold-btn big-btn" onclick="renderSection('${s.sectionId}')">🪜 ${lang==="fa"?"برو به مرحله بعد":"Zum nächsten Schritt"}</button></div></div>`
-        :`<div class="feedback bad"><h4>🌱 ${lang==="fa"?"هنوز قبول نشدی؛ اشکالی ندارد. آموزش و کارت را دوباره ببین و مینی‌امتحان تازه بده.":"Noch nicht bestanden; kein Problem. Erklärung und Karte wiederholen und neue Mini-Prüfung machen."} ${s.score}/3</h4>
-          <div class="actions"><button class="gold-btn big-btn" onclick="openSectionLesson('${s.sectionId}','${s.stepId}')">↺ ${lang==="fa"?"از اول این مرحله":"Diesen Schritt von vorne"}</button>
-          <button class="ghost-btn big-btn" onclick="repairDrill('${sp.repair}')">🎯 ${lang==="fa"?"تمرین رفع ضعف":"Schwäche trainieren"}</button></div></div>`)
-        :`<div class="actions"><button class="gold-btn big-btn" onclick="submitLessonExam()">📨 ${lang==="fa"?"تحویل چک دانش":"Wissenscheck abgeben"}</button></div>`}`;
+        ${voiceBar(checked?(q.promptFa+" "+q.explainFa):q.promptFa,
+                   checked?(q.promptDe+" "+q.explainDe+" "+(q.sentence||"")):q.promptDe)}
+        ${checked?answerFeedbackHtml(q,s.answers[qi],ok,"nextLessonQuestion()",nextQuestionLabel(qi+1>=s.questions.length)):""}
+      </article>`;
   }
   $("#view").innerHTML=`
   <section class="panel glass">
@@ -948,21 +969,32 @@ function renderSectionLesson(){
   </section>`;
   window.scrollTo({top:0,behavior:"smooth"});
 }
-function lessonAnswer(qi,oi){lessonSession.answers[qi]=oi;renderSectionLesson();}
+function lessonAnswer(qi,oi){
+  const s=lessonSession;if(!s||s.submitted||(s.checked&&s.checked[qi]))return;
+  s.answers[qi]=oi;s.checked=s.checked||{};s.checked[qi]=true;
+  const q=s.questions[qi];
+  record(s.sectionId,oi===q.answer,q,optionText(q.options[oi]));
+  s.score=s.questions.filter((x,i)=>s.checked[i]&&s.answers[i]===x.answer).length;
+  renderSectionLesson();
+}
+function nextLessonQuestion(){
+  const s=lessonSession;if(!s)return;
+  if((s.qIndex||0)+1>=s.questions.length){submitLessonExam();return;}
+  s.qIndex=(s.qIndex||0)+1;renderSectionLesson();window.scrollTo({top:0,behavior:"smooth"});
+}
 function submitLessonExam(){
-  const s=lessonSession;
-  if(Object.keys(s.answers).length<s.questions.length){
-    alert(lang==="fa"?"اول هر ۳ سؤال را جواب بده.":"Bitte zuerst alle 3 Fragen beantworten.");return;
+  const s=lessonSession;if(!s||s.submitted)return;
+  if(Object.keys(s.checked||{}).length<s.questions.length){
+    alert(lang==="fa"?"اول سؤال فعلی را جواب بده.":"Bitte zuerst die aktuelle Frage beantworten.");return;
   }
   s.score=s.questions.filter((q,i)=>s.answers[i]===q.answer).length;
   s.submitted=true;
-  s.questions.forEach((q,i)=>record(s.sectionId,s.answers[i]===q.answer,q,optionText(q.options[s.answers[i]])));
   if(s.score>=2){
     state.sectionSteps=state.sectionSteps||{};state.sectionSteps[s.sectionId]=state.sectionSteps[s.sectionId]||{};
     if(!state.sectionSteps[s.sectionId][s.stepId])state.xp+=30;
     state.sectionSteps[s.sectionId][s.stepId]=true;saveState();
   }
-  renderSectionLesson();
+  renderSectionLesson();window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* ---------- Detailed dated schedule: separate day per section ---------- */
@@ -1419,6 +1451,74 @@ function examQuestions(){
     ...shuffle(RECHT_ITEMS).slice(0,4).map(r=>rechtQuestions().find(q=>q.id===r.id)),...shuffle(SCENARIOS).slice(0,2).map(scenarioQuestion),...shuffle(wisoQuestions()).slice(0,2)]).filter(Boolean).slice(0,20);
 }
 
+
+/* ---------- One-question-at-a-time story quiz UX ---------- */
+function questionVisual(q){
+  const text=((q&&q.promptFa)||"")+" "+((q&&q.promptDe)||"")+" "+((q&&q.keywords)||"")+" "+((q&&q.category)||"");
+  const rules=[
+    [/messer|چاقو|waffe|سلاح/i,["🔪🧍↔️🛡️📞","فرد مسلح روبه‌روست؛ فاصله و مانع، پلیس ۱۱۰","Bewaffnete Person gegenüber; Abstand, Barriere, Polizei 110"]],
+    [/feuer|rauch|brand|آتش|دود|سوختن/i,["🔥🏢🚨🧯🚪","دود و آتش در ساختمان؛ آژیر، تخلیه، آتش‌نشانی","Rauch und Feuer im Gebäude; Alarm, Evakuierung, Feuerwehr"]],
+    [/bewusstlos|verletzt|erste hilfe|بیهوش|زخمی|کمک اولیه|تنفس/i,["🧍‍♂️💤🚑📞","فرد آسیب‌دیده روی زمین؛ کمک اولیه و ۱۱۲","Verletzte Person am Boden; Erste Hilfe und 112"]],
+    [/tasche|rucksack|کیف|کوله/i,["🎒❓🚧👀","کیف مشکوک تنها مانده؛ دست نزن، محدوده را ببند","Verdächtige Tasche allein; nicht berühren, Bereich absperren"]],
+    [/kind|jugend|کودک|نوجوان|زیر ۱۴/i,["👧🧸🛡️📞","کودک در موقعیت خطر؛ آرام، والدین و پلیس","Kind in Gefahr; ruhig bleiben, Eltern und Polizei"]],
+    [/hund|سگ/i,["🐕💢🛡️","سگ مهاجم نزدیک می‌شود؛ سپر و فاصله","Angreifender Hund kommt näher; Schutz und Abstand"]],
+    [/kamera|video|datenschutz|دوربین|فیلم|داده/i,["📹🔒👁️","دوربین و داده شخصی؛ فقط افراد مجاز","Kamera und personenbezogene Daten; nur Berechtigte"]],
+    [/dieb|diebstahl|stehl|دزد|سرقت|مغازه/i,["🥷🎒🏃🛡️","دزد مال را برداشته و فرار می‌کند؛ مسیر و مشخصات","Dieb nimmt Sache und flieht; Richtung und Beschreibung merken"]],
+    [/raub|drohung|erpress|تهدید|زورگیر|باج/i,["🥷💢💶✋","تهدید برای گرفتن پول؛ جان مهم‌تر از مال","Drohung für Geld; Leben ist wichtiger als Eigentum"]],
+    [/betrug|lüg|کلاهبردار|دروغ|فریب/i,["🎭💶📄","دروغ و فریب برای پول؛ مدرک و ثبت دقیق","Täuschung für Geld; Beweise und genaue Dokumentation"]],
+    [/haus|tür|zutritt|خانه|در |ورود|ملک/i,["🏠🚪🚫🛡️","در و ورود ممنوع؛ حق صاحب ملک و آرام‌سازی","Tür und Zutrittsverbot; Hausrecht und Deeskalation"]],
+    [/kunde|preis|angebot|مشتری|قیمت|پیشنهاد/i,["🤝💬🛡️💶","مشتری اعتراض دارد؛ گوش بده، فایده را بگو","Kunde hat einen Einwand; zuhören und Nutzen erklären"]],
+    [/konzept|risiko|maßnahme|طرح امنیتی|ریسک|اقدام/i,["🏰📐🛡️📋","ساختمان و طرح حفاظت؛ خطر، اقدام، کنترل","Gebäude und Schutzkonzept; Gefahr, Maßnahmen, Kontrolle"]],
+    [/vertrag|gehalt|lohn|sozial|قرارداد|حقوق|بیمه|کارگر/i,["📄💶🏥👷","قرارداد کار و حقوق؛ قانون و بیمه اجتماعی","Arbeitsvertrag und Lohn; Recht und Sozialversicherung"]],
+    [/polizei|festnahme|flucht|پلیس|بازداشت|فرار/i,["👮🥷🏃✋","مجرم تازه در حال فرار؛ پلیس فوراً خبر شود","Frischer Täter auf der Flucht; Polizei sofort verständigen"]],
+    [/bericht|dokument|zeuge|گزارش|ثبت|شاهد/i,["📋✍️👀🕐","دفتر گزارش و شاهد؛ زمان و اتفاق دقیق ثبت شود","Bericht und Zeuge; Zeit und Ablauf genau dokumentieren"]],
+    [/alkohol|betrunken|مست|الکل|پرخاشگر|aggressiv|streit|دعوا/i,["🧍💢↔️🛡️","فرد پرخاشگر نزدیک است؛ فاصله، آرام صحبت، کمک","Aggressive Person ist nah; Abstand, ruhig sprechen, Hilfe"]],
+    [/auto|parken|verkehr|ماشین|پارک|ترافیک/i,["🚗🚧📋","خودرو و محدوده ممنوع؛ ثبت و گزارش، نه جریمه توسط نگهبان","Auto im Verbotsbereich; dokumentieren und melden, kein Bußgeld durch die Wache"]],
+    [/geld|kosten|euro|پول|هزینه|یورو/i,["💶🧮📄","پول و محاسبه هزینه؛ عددها را قدم‌به‌قدم حساب کن","Geld und Kostenberechnung; Zahlen Schritt für Schritt rechnen"]],
+    [/wort|bedeutet|معنی|واژه|کلمه/i,["🗣️💬🧠♛","کلمه آلمانی و معنی فارسی؛ جمله امتحانی را به یاد بیاور","Deutsches Wort und persische Bedeutung; Prüfungssatz merken"]]
+  ];
+  for(const [re,visual] of rules)if(re.test(text))return cardVisual({visual});
+  const byCat={
+    situation:["🚨🧍↔️🛡️","موقعیت نگهبانی؛ خطر، فاصله، کمک، ثبت","Wachsituation; Gefahr, Abstand, Hilfe, dokumentieren"],
+    story:["🎬🧍🛡️📞","داستان نگهبانی؛ اول خطر را پیدا کن","Wachgeschichte; zuerst die Gefahr erkennen"],
+    stgb:["⚖️🥷📖","جرم و قانون؛ عناصر جرم، دلیل موجه، مسئولیت","Straftat und Recht; Tatbestand, Rechtswidrigkeit, Schuld"],
+    bgb:["🏠📄⚖️","مال و قرارداد مدنی؛ صاحب مال و خسارت","Eigentum und Zivilrecht; Eigentümer und Schaden"],
+    recht:["🛡️⚖️✅","دفاع و دلیل موجه؛ حمله فعلی و اقدام متناسب","Verteidigung und Rechtfertigung; gegenwärtiger Angriff, verhältnismäßige Maßnahme"],
+    owi:["🏛️📋💶","تخلف اداری؛ ثبت و گزارش به سرپرست","Ordnungswidrigkeit; feststellen, dokumentieren, melden"],
+    konzept:["🏰📐🛡️","طرح امنیتی ساختمان؛ هدف، خطر، اقدام","Sicherheitskonzept für ein Gebäude; Ziel, Gefahr, Maßnahmen"],
+    kunde:["🤝💬🛡️","گفت‌وگو با مشتری؛ نیاز، طرح، فایده","Kundengespräch; Bedarf, Konzept, Nutzen"],
+    wiso:["💶📄🏥","کار، حقوق و بیمه اجتماعی","Arbeit, Lohn und Sozialversicherung"],
+    vocab:["🗣️💬🧠","واژه آلمانی، معنی فارسی، جمله امتحانی","Deutsches Wort, persische Bedeutung, Prüfungssatz"],
+    grammar:["🧱✍️🇩🇪","جمله آلمانی؛ فعل جای دوم، جمله کوتاه و روشن","Deutscher Satz; Verb an Position 2, kurz und klar"],
+    trs:["🕵️⚖️🧩","کارآگاه قانون؛ T بعد R بعد S","Rechtsdetektiv; T, dann R, dann S"]
+  };
+  return cardVisual({visual:byCat[q&&q.category]||["🛡️♛📖","سپر امنیت و قانون؛ آرام فکر کن، بعد جواب بده","Schild für Sicherheit und Recht; ruhig denken, dann antworten"]});
+}
+function questionProgress(current,total){
+  const pct=total?Math.round(current/total*100):0;
+  return `<div class="question-progress" aria-label="${lang==="fa"?"پیشرفت سؤال‌ها":"Fragenfortschritt"}">
+    <div class="question-progress-label"><span>🎯 ${lang==="fa"?"سؤال":"Frage"} <b dir="ltr">${current}/${total}</b></span><span dir="ltr">${pct}%</span></div>
+    <div class="progress question-progress-bar"><i style="width:${pct}%"></i></div>
+  </div>`;
+}
+function answerFeedbackHtml(q,selected,ok,nextOnclick,nextLabel){
+  return `<div class="feedback ${ok?"good":"bad"} answer-feedback" aria-live="polite">
+    <h4>${ok?"✅ "+(lang==="fa"?"درست است! آفرین":"Richtig! Stark"):"❌ "+(lang==="fa"?"اشتباه شد؛ جواب درست سبز است":"Falsch; die richtige Antwort ist grün")}</h4>
+    <p><b>✅ ${lang==="fa"?"جواب درست":"Richtige Antwort"}:</b> ${bilingualOption(q.options[q.answer])}</p>
+    ${!ok&&selected!==null&&selected!==undefined?`<p class="small">❌ ${lang==="fa"?"انتخاب تو":"Deine Wahl"}: ${bilingualOption(q.options[selected])}</p>`:""}
+    <div class="answer-explain">
+      <p dir="rtl" lang="fa">🇮🇷 ${esc(q.explainFa||"")}</p>
+      <p class="de" dir="ltr" lang="de">🇩🇪 ${esc(q.explainDe||"")}</p>
+    </div>
+    ${q.keywords?`<div class="keywords" dir="ltr">${esc(q.keywords).split(",").map(k=>`<span>${esc(k.trim())}</span>`).join("")}</div>`:""}
+    ${q.sentence?`<div class="sentence de" dir="ltr">✍️ 🇩🇪 ${esc(q.sentence)}</div>`:""}
+    <div class="actions quiz-next-actions"><button type="button" class="gold-btn big-btn quiz-next-btn" onclick="${nextOnclick}">${nextLabel} →</button></div>
+  </div>`;
+}
+function nextQuestionLabel(isLast){
+  return isLast?(lang==="fa"?"🏆 دیدن نتیجه":"🏆 Ergebnis sehen"):(lang==="fa"?"سؤال بعدی":"Nächste Frage");
+}
+
 /* ---------- Quiz engine ---------- */
 function startQuiz(mode,questions,opts={}){
   quiz={mode,questions:[...questions],index:0,score:0,firstTotal:questions.length,answered:false,selected:null,confidence:null,
@@ -1449,8 +1549,9 @@ function renderQuestion(){
       <h2>${t("question")} ${quiz.index+1} ${t("of")} ${quiz.questions.length}</h2></div>
       ${quiz.timed?`<div class="timer" id="timer">${formatTime(quiz.left)}</div>`:`<div class="badge">⭐ ${quiz.score} · ${difficultyLabel()}</div>`}
     </div>
-    <div class="progress"><i style="width:${quiz.index/quiz.questions.length*100}%"></i></div>
-    <p class="retrieval-note">🧠 ${lang==="fa"?"اول از حافظه‌ات جواب بده؛ کلمات کلیدی بعد از تلاشت نشان داده می‌شوند.":"Antworte zuerst aus dem Gedächtnis; Schlüsselwörter erscheinen erst nach deinem Versuch."}</p>
+    ${questionProgress(quiz.index+1,quiz.questions.length)}
+    ${questionVisual(q)}
+    <p class="retrieval-note">👆 ${lang==="fa"?"فقط همین یک سؤال؛ روی جواب بزن تا همان لحظه سبز یا قرمز شود.":"Nur diese eine Frage; Antwort antippen, sofort grün oder rot."}</p>
     ${bilingualQuestion(q.promptFa,q.promptDe)}
     <div class="options">
       ${q.options.map((o,i)=>`<button type="button" class="option-btn bilingual-option" data-i="${i}">${bilingualOption(o)}</button>`).join("")}
@@ -1463,17 +1564,7 @@ function renderQuestion(){
 function selectAnswer(i){
   if(quiz.answered)return;
   quiz.selected=i;
-  $$(".option-btn").forEach((b,j)=>b.classList.toggle("selected",j===i));
-  $("#confidence").innerHTML=`
-    <div class="confidence-box">
-      <h4>🎯 ${lang==="fa"?"قبل از دیدن جواب: چقدر مطمئنی؟":"Vor der Auflösung: Wie sicher bist du?"}</h4>
-      <div class="actions center-actions">
-        <button class="gold-btn big-btn" onclick="answerQuestion('sure')">💪 مطمئنم · <span class="de" dir="ltr">Sicher</span></button>
-        <button class="ghost-btn big-btn" onclick="answerQuestion('unsure')">🤔 شک دارم · <span class="de" dir="ltr">Unsicher</span></button>
-        <button class="ghost-btn big-btn" onclick="answerQuestion('guess')">🎲 حدس زدم · <span class="de" dir="ltr">Geraten</span></button>
-      </div>
-    </div>`;
-  $("#confidence").scrollIntoView({behavior:"smooth",block:"nearest"});
+  answerQuestion(null);
 }
 function adaptDifficulty(ok){
   quiz.streak=ok?Math.max(0,quiz.streak)+1:Math.min(0,quiz.streak)-1;
@@ -1494,10 +1585,12 @@ function answerQuestion(confidence){
   const q=quiz.questions[quiz.index]; const ok=i===q.answer;
   if(ok && !q.retry)quiz.score++;
   if(ok && q.retry)state.xp+=5; /* successive relearning reward */
-  state.calibration=state.calibration||{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}};
-  const cal=state.calibration[confidence]||(state.calibration[confidence]={n:0,ok:0});
-  cal.n++; if(ok)cal.ok++;
-  if(confidence!=="guess"&&ok)state.xp+=3; /* calibrated mastery, not clicks */
+  if(confidence){
+    state.calibration=state.calibration||{sure:{n:0,ok:0},unsure:{n:0,ok:0},guess:{n:0,ok:0}};
+    const cal=state.calibration[confidence]||(state.calibration[confidence]={n:0,ok:0});
+    cal.n++; if(ok)cal.ok++;
+    if(confidence!=="guess"&&ok)state.xp+=3;
+  }
   record(quiz.mode,ok,q,optionText(q.options[i]));
   adaptDifficulty(ok);
   if(!ok){
@@ -1507,39 +1600,14 @@ function answerQuestion(confidence){
     const insertAt=Math.min(quiz.questions.length,quiz.index+4);
     quiz.questions.splice(insertAt,0,retry);
   }
-  $$(".option-btn").forEach((b,j)=>{b.disabled=true;if(j===q.answer)b.classList.add("correct");if(j===i&&!ok)b.classList.add("wrong");});
+  $$(".option-btn").forEach((b,j)=>{b.disabled=true;b.classList.remove("selected");if(j===q.answer)b.classList.add("correct");if(j===i&&!ok)b.classList.add("wrong");});
   $("#confidence").innerHTML="";
   const due=state.srs[q.id]?.due;
-  $("#feedback").innerHTML=`
-    <div class="feedback ${ok?"good":"bad"}">
-      <h4>${ok?"✅ "+t("correct"):"❌ "+t("wrong")}</h4>
-      <p>${esc(calibrationText(confidence,ok))}</p>
-      <p><b>${t("answer")}:</b> ${bilingualOption(q.options[q.answer])}
-      ${!ok?`<br><span class="small">❌ ${lang==="fa"?"انتخاب تو":"Deine Wahl"}: ${esc(optionText(q.options[i]))} · 🔁 ${lang==="fa"?"همین سؤال در همین جلسه دوباره می‌آید تا یک بار درست بزنی.":"Diese Frage kommt in dieser Sitzung wieder, bis du sie einmal richtig hast."}</span>`:""}
-      <br><span class="small">📅 ${lang==="fa"?"مرور بعدی":"Nächste Wiederholung"}: ${esc(dueLabel(due))} · ${difficultyLabel()}</span></p>
-      <div class="why-box">
-        <h4>🤔 ${lang==="fa"?"چرا؟ دلیلت را در یک جمله بنویس":"Warum? Schreibe deine Begründung in einem Satz"}</h4>
-        <textarea id="whyAnswer" placeholder="${lang==="fa"?"چون ...":"Weil ..."}"></textarea>
-        <div class="actions"><button class="ghost-btn big-btn" id="whyBtn">👁️ ${lang==="fa"?"دلیل نمونه را نشان بده":"Musterbegründung zeigen"}</button></div>
-        <div id="whyModel"></div>
-      </div>
-      <div class="actions"><button class="gold-btn big-btn" id="nextBtn" disabled>${quiz.index+1>=quiz.questions.length?t("finished"):t("next")} →</button></div>
-    </div>`;
-  $("#whyBtn").onclick=()=>{
-    const mine=$("#whyAnswer").value.trim();
-    if(mine)state.xp+=4; /* self-explanation effort */
-    saveState();
-    $("#whyModel").innerHTML=`
-      ${lang==="de"
-        ?`<p class="de" dir="ltr" lang="de">🇩🇪 ${esc(q.explainDe||"")}</p><p dir="rtl" lang="fa">🇮🇷 ${esc(q.explainFa||"")}</p>`
-        :`<p dir="rtl" lang="fa">🇮🇷 ${esc(q.explainFa||"")}</p><p class="de" dir="ltr" lang="de">🇩🇪 ${esc(q.explainDe||"")}</p>`}
-      <div class="keywords" dir="ltr">${esc(q.keywords||"").split(",").map(k=>`<span>${esc(k.trim())}</span>`).join("")}</div>
-      ${q.sentence?`<div class="sentence de" dir="ltr">🇩🇪 ${esc(q.sentence)}</div>`:""}`;
-    $("#whyBtn").disabled=true;
-    $("#nextBtn").disabled=false;
-  };
-  $("#nextBtn").onclick=()=>{quiz.index++;renderQuestion();};
+  $("#feedback").innerHTML=answerFeedbackHtml(q,i,ok,"nextQuizQuestion()",nextQuestionLabel(quiz.index+1>=quiz.questions.length))
+    +`<p class="small">📅 ${lang==="fa"?"مرور بعدی":"Nächste Wiederholung"}: ${esc(dueLabel(due))}${!ok?" · 🔁 "+(lang==="fa"?"همین سؤال در همین تمرین دوباره می‌آید.":"Diese Frage kommt in dieser Übung wieder."):""}</p>`;
+  $("#feedback").scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+function nextQuizQuestion(){quiz.index++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
 function finishQuiz(timeout=false){
   clearInterval(examTimer);
   const total=quiz.firstTotal||quiz.questions.length, pct=total?Math.round(quiz.score/total*100):0;
@@ -1673,10 +1741,12 @@ function gradeCard(g){
 }
 
 /* ---------- Sentence builder ---------- */
+let sentenceCount=0;
 function renderSentence(){
   const item=SENTENCES[Math.floor(Math.random()*SENTENCES.length)];
   const words=item.de.replace(/[.]$/,"").split(" ");
-  sentenceSession={item,words,chosen:[],pool:shuffle(words.map((w,i)=>({w,i})))};
+  sentenceCount++;
+  sentenceSession={item,words,chosen:[],pool:shuffle(words.map((w,i)=>({w,i}))),count:sentenceCount,checked:false};
   drawSentence();
 }
 function drawSentence(feedback=""){
@@ -1684,13 +1754,16 @@ function drawSentence(feedback=""){
   $("#view").innerHTML=`
   <section class="panel glass">
     <div class="mode-head"><div><span class="badge">🧩 ${t("sentence")}</span><h2>${lang==="fa"?"جمله آلمانی را بساز":"Baue den deutschen Satz"}</h2></div></div>
+    ${questionProgress(1,1)}
+    <p class="small">🎯 ${lang==="fa"?"تمرین":"Übung"} ${s.count||1} · ${lang==="fa"?"فقط همین یک جمله":"Nur dieser eine Satz"}</p>
+    ${questionVisual({category:"grammar",promptFa:s.item.fa,promptDe:s.item.de,keywords:s.item.de})}
     ${bilingualQuestion(`جمله آلمانیِ این معنی را بساز: ${s.item.fa}`,"Baue den deutschen Satz zu dieser Bedeutung. Ordne die Wörter in der richtigen Reihenfolge.")}
     <div class="answer-line de" dir="ltr">${s.chosen.length?esc(s.chosen.map(x=>x.w).join(" ")):"…"}</div>
     <div class="chips" dir="ltr">${s.pool.map((x,i)=>`<button class="chip ${s.chosen.includes(x)?"used":""}" onclick="pickWord(${i})">${esc(x.w)}</button>`).join("")}</div>
     <div class="actions">
       <button class="ghost-btn big-btn" onclick="undoWord()">↩</button>
       <button class="gold-btn big-btn" onclick="checkSentence()">${t("check")}</button>
-      <button class="ghost-btn big-btn" onclick="renderSentence()">${t("next")}</button>
+      <button class="ghost-btn big-btn" onclick="renderSentence()">${s.checked?(lang==="fa"?"سؤال بعدی":"Nächste Frage"):(lang==="fa"?"رد کردن":"Überspringen")} →</button>
     </div>
     ${feedback}
   </section>`;
@@ -1698,9 +1771,15 @@ function drawSentence(feedback=""){
 function pickWord(i){const x=sentenceSession.pool[i];if(!sentenceSession.chosen.includes(x))sentenceSession.chosen.push(x);drawSentence();}
 function undoWord(){sentenceSession.chosen.pop();drawSentence();}
 function checkSentence(){
-  const s=sentenceSession, built=s.chosen.map(x=>x.w).join(" ")+".", ok=built===s.item.de;
+  const s=sentenceSession;if(s.checked)return;s.checked=true;
+  const built=s.chosen.map(x=>x.w).join(" ")+".", ok=built===s.item.de;
   record("sentence",ok,{id:s.item.id,promptFa:`جمله آلمانیِ این معنی را بساز: ${s.item.fa}`,promptDe:"Baue den deutschen Satz zu dieser Bedeutung.",answerText:s.item.de},built);
-  drawSentence(`<div class="feedback ${ok?"good":"bad"}"><h4>${ok?"✅ "+t("correct"):"❌ "+t("wrong")}</h4><div class="sentence de" dir="ltr">🇩🇪 ${esc(s.item.de)}</div></div>`);
+  drawSentence(`<div class="feedback ${ok?"good":"bad"} answer-feedback" aria-live="polite">
+    <h4>${ok?"✅ "+(lang==="fa"?"درست است! آفرین":"Richtig! Stark"):"❌ "+(lang==="fa"?"اشتباه شد؛ جمله درست سبز است":"Falsch; der richtige Satz ist grün")}</h4>
+    <div class="sentence de" dir="ltr">🇩🇪 ${esc(s.item.de)}</div><p>🇮🇷 ${esc(s.item.fa)}</p>
+    <div class="answer-explain"><p dir="rtl" lang="fa">🇮🇷 ترتیب کلمات را مثل تصویر به یاد بسپار: اول فاعل، بعد فعل، بعد بقیه جمله.</p>
+    <p class="de" dir="ltr" lang="de">🇩🇪 Merke dir die Reihenfolge wie ein Bild: Subjekt, Verb, dann der Rest des Satzes.</p></div>
+    <div class="actions quiz-next-actions"><button class="gold-btn big-btn quiz-next-btn" onclick="renderSentence()">${lang==="fa"?"سؤال بعدی":"Nächste Frage"} →</button></div></div>`);
 }
 
 /* ---------- Konzept builder ---------- */
@@ -2566,6 +2645,8 @@ function startGrammar(index){
   $("#view").innerHTML=`<section class="panel glass writing-panel">
     <div class="mode-head"><div><span class="badge">${l.icon} ${t("grammar")}</span><h2>${esc(lang==="fa"?l.titleFa:l.titleDe)}</h2></div>
     <button class="ghost-btn big-btn" onclick="renderGrammarHome()">↩ ${lang==="fa"?"همه درس‌ها":"Alle Lektionen"}</button></div>
+    ${questionProgress(index+1,GRAMMAR_LESSONS.length)}
+    ${questionVisual({category:"grammar",promptFa:l.storyFa+" "+l.exerciseFa,promptDe:l.storyDe+" "+l.exerciseDe,keywords:l.keywords.join(", ")})}
     <div class="story-box">🎬 ${esc(lang==="fa"?l.storyFa:l.storyDe)}<br><span class="small ${lang==="fa"?"de":""}" ${lang==="fa"?'dir="ltr"':""}>${esc(lang==="fa"?l.storyDe:l.storyFa)}</span></div>
     <div class="feedback"><h4>🧩 ${lang==="fa"?"قانون ساده":"Einfache Regel"}</h4>
       <p>${esc(lang==="fa"?l.ruleFa:l.ruleDe)}</p>
@@ -2574,7 +2655,7 @@ function startGrammar(index){
     <div class="list">${l.examples.map(([de,fa])=>`<article class="mistake"><p class="sentence de" dir="ltr">🇩🇪 ${esc(de)}</p><p>🇮🇷 ${esc(fa)}</p>${voiceBar(fa,de)}</article>`).join("")}</div>
     ${voiceBar(l.storyFa+" قانون ساده: "+l.ruleFa+" مثال‌ها: "+l.examples.map(e=>e[1]).join(" "),
                l.storyDe+" Einfache Regel: "+l.ruleDe+" Beispiele: "+l.examples.map(e=>e[0]).join(" "))}
-    <h4>✍️ ${lang==="fa"?"حالا تو بنویس":"Jetzt schreibst du"}</h4>
+    <h4>✍️ ${lang==="fa"?"سؤال ۱/۱؛ حالا تو بنویس":"Frage 1/1; jetzt schreibst du"}</h4>
     ${bilingualQuestion(l.exerciseFa,l.exerciseDe)}
     <label for="grammarAnswer">🇩🇪 ${lang==="fa"?"جواب آلمانی تو":"Deine deutsche Antwort"}</label>
     <textarea id="grammarAnswer" class="de writing-answer" dir="ltr" lang="de" placeholder="Ich ..."></textarea>
@@ -2601,12 +2682,13 @@ function submitGrammar(){
     <div class="keywords" dir="ltr">${checks.filter(x=>x.ok).map(x=>`<span class="kw-ok">✓ ${esc(x.label)}</span>`).join("")||"<span>—</span>"}</div>
     <p><b>${lang==="fa"?"جا افتاد":"Fehlt noch"}:</b></p>
     <div class="keywords" dir="ltr">${checks.filter(x=>!x.ok).map(x=>`<span class="kw-miss">✗ ${esc(x.label)}</span>`).join("")||"<span>🎉 —</span>"}</div>
+    <div class="answer-explain"><p dir="rtl" lang="fa">🇮🇷 ${esc(l.ruleFa)}</p><p class="de" dir="ltr" lang="de">🇩🇪 ${esc(l.ruleDe)}</p></div>
     <h4>♛ ${lang==="fa"?"جمله درست نمونه":"Mustersatz"}</h4>
     <div class="sentence de" dir="ltr">🇩🇪 ${esc(l.model)}</div><p>🇮🇷 ${esc(l.modelFa)}</p>
     ${voiceBar(l.modelFa,l.model)}
     <div class="actions">
       <button class="gold-btn big-btn" onclick="startGrammar(${grammarSession.index})">↺ ${lang==="fa"?"دوباره بنویس":"Noch einmal schreiben"}</button>
-      ${grammarSession.index+1<GRAMMAR_LESSONS.length?`<button class="ghost-btn big-btn" onclick="startGrammar(${grammarSession.index+1})">${t("next")} →</button>`:""}
+      ${grammarSession.index+1<GRAMMAR_LESSONS.length?`<button class="gold-btn big-btn quiz-next-btn" onclick="startGrammar(${grammarSession.index+1})">${lang==="fa"?"سؤال بعدی":"Nächste Frage"} →</button>`:""}
       <button class="ghost-btn big-btn" onclick="renderGrammarHome()">📚 ${lang==="fa"?"همه درس‌ها":"Alle Lektionen"}</button>
     </div></div>`;
   $("#grammarCorrection").scrollIntoView({behavior:"smooth",block:"start"});

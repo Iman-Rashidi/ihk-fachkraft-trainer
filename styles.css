@@ -337,3 +337,32 @@ html[dir="ltr"] .option-fa{text-align:right}
 .autoplay-progress{height:20px;margin:16px 0 8px}
 .autoplay-status{color:var(--gold2);font-size:19px;margin:6px 0 0}
 @media (max-width:640px){.teach-main-btn{min-height:96px}.autoplay-play-btn{min-height:80px}}
+
+
+/* One question at a time: vertical step flow, story image, instant green/red */
+.quiz-panel,.single-question-card{max-width:900px;margin-inline:auto}
+.single-question-card{margin-top:14px}
+.question-progress{margin:16px 0}
+.question-progress-label{display:flex;justify-content:space-between;gap:12px;font-size:22px;font-weight:900;color:#fff3c4}
+.question-progress-bar{height:20px}
+.quiz-panel .card-visual{max-width:900px}
+.quiz-panel .options{gap:14px}
+.quiz-panel .option-btn{position:relative;min-height:76px;padding:18px 54px 18px 18px;font-size:clamp(20px,4.5vw,25px);line-height:1.65}
+html[dir="rtl"] .quiz-panel .option-btn{padding:18px 18px 18px 54px}
+.option-btn.correct{border:3px solid var(--good)!important;background:linear-gradient(135deg,rgba(57,217,138,.34),rgba(20,120,70,.28))!important;color:#eafff1;box-shadow:0 0 0 4px rgba(57,217,138,.22),0 16px 36px rgba(0,0,0,.42)}
+.option-btn.wrong{border:3px solid var(--bad)!important;background:linear-gradient(135deg,rgba(255,107,107,.36),rgba(150,30,30,.30))!important;color:#fff1f1;box-shadow:0 0 0 4px rgba(255,107,107,.20),0 16px 36px rgba(0,0,0,.42)}
+.option-btn.correct::after,.option-btn.wrong::after{position:absolute;top:50%;inset-inline-end:16px;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font-size:28px;font-weight:900}
+.option-btn.correct::after{content:"✓";background:var(--good);color:#062b18}
+.option-btn.wrong::after{content:"✗";background:var(--bad);color:#3a0505}
+.answer-feedback{font-size:clamp(19px,4vw,23px);line-height:1.85}
+.answer-feedback.good{border:3px solid var(--good);background:linear-gradient(145deg,rgba(57,217,138,.16),rgba(0,0,0,.34))}
+.answer-feedback.bad{border:3px solid var(--bad);background:linear-gradient(145deg,rgba(255,107,107,.15),rgba(0,0,0,.34))}
+.answer-explain{display:grid;gap:8px;margin:14px 0}
+.answer-explain p{margin:0}
+.quiz-next-actions{position:sticky;bottom:12px;z-index:8}
+.quiz-next-btn{width:100%;min-height:72px;font-size:clamp(23px,5vw,30px);font-weight:900;border-radius:20px}
+@media(max-width:640px){
+  .quiz-panel .question{font-size:clamp(22px,6vw,29px)}
+  .quiz-panel .option-btn{min-height:82px}
+  .question-progress-label{font-size:21px}
+}
